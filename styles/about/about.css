@@ -221,7 +221,7 @@ body::after {
 
 /* Logo outside the pill */
 .nav-logo {
-  height: 28px;
+  height: 40px;
   width: auto;
   display: block;
   opacity: 1;
@@ -612,7 +612,7 @@ body.menu-open {
   }
 
   .nav-logo {
-    height: 26px;
+    height: 36px;
   }
 
   footer {
@@ -906,7 +906,7 @@ footer {
   }
 
   .nav-logo {
-    height: 26px;
+    height: 36px;
   }
 
   footer {

@@ -43,8 +43,8 @@ export const PALETTES: { a: RGB; b: RGB; c: RGB }[] = [
 ];
 
 const MARKS = {
-  logotype: { src: '/Images/longlogo.svg', w: 1762, h: 446 },
-  monogram: { src: '/Images/shortlogo.svg', w: 933, h: 358 },
+  logotype: { src: '/Images/logo.svg', w: 2002, h: 494 },
+  monogram: { src: '/Images/logo-mark.svg', w: 584, h: 192 },
 } as const;
 
 /** Where the mark sits, in CSS pixels (its letters, not the padded texture). */
