@@ -53,7 +53,7 @@ export function logoBox(mark: Mark, vw: number, vh: number) {
   // A short screen (a phone on its side) keeps the logotype smaller and higher,
   // leaving room for the tagline and the readout under it.
   const short = vh < 520;
-  const w = mark === 'logotype' ? Math.min(vw * 0.84, 980, vh * (short ? 1.3 : 1.6)) : Math.min(vw * 0.34, 150, vh * 0.26);
+  const w = mark === 'logotype' ? Math.min(vw * 0.84, 980, vh * (short ? 1.3 : 1.6)) : Math.min(vw * 0.408, 180, vh * 0.312);
   const h = (w * m.h) / m.w;
   const cx = vw / 2, cy = vh * (mark === 'logotype' ? (short ? 0.4 : 0.45) : 0.46);
   return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
