@@ -374,6 +374,102 @@ export const DEV: DevProject[] = [
       'Platform rules shape the product: shipping outside Google Play meant building install and update into the app itself.',
     ],
   },
+  /* ─────────────────────────── LEONIDA SECRETS ─────────────────────────── */
+  {
+    kind: 'dev',
+    slug: 'leonida-secrets',
+    title: 'Leonida Secrets',
+    tagline: 'A 3D fan map of every GTA VI secret, easter egg, myth and collectible in Leonida, with routes drawn along the roads, a status on every secret and a source on every pin.',
+    kicker: 'Web App · 3D Fan Map',
+    cover: '/Images/projects/leonida-secrets/cover.webp',
+    accent: '#ff4fa0',
+    accent2: '#ffb03d',
+    facts: [
+      { label: 'Role', value: 'Concept · Design · Engineering' },
+      { label: 'Type', value: 'Interactive 3D map · web app' },
+      { label: 'Stack', value: 'TypeScript · three.js · Vite' },
+      { label: 'Data', value: 'Open-licensed only (CC BY 4.0)' },
+      { label: 'Hosting', value: 'Netlify' },
+      { label: 'Status', value: 'Live since Dec 2026' },
+    ],
+    links: [
+      { label: 'Open the map', href: 'https://gtavi-leonida-secrets.netlify.app' },
+      { label: 'Source on GitHub', href: 'https://github.com/ruchira-edirisinghe/leonida-secrets' },
+    ],
+    overview: [
+      'Somewhere in the Grassrivers swamps something big is eating deer, a UFO beams people up near the Starlet Motel, and a lab in Pelican Valley kept a monster crab. Some of it is real, some is a rumour that won’t die, and some was made up the week GTA VI came out.',
+      'Leonida Secrets puts all of it on one map, the real map of Leonida in 3D, and says honestly how sure anyone is about each one. 179 secrets carry a status from Verified to Debunked, 20 routes are drawn along the actual streets, and the whole island can be flown over by day or by night. It’s unofficial and fan-made, and it only imports data whose licence allows it.',
+    ],
+    problem: [
+      { icon: 'CircleHelp', title: 'Rumours look like facts', text: 'After a big launch, real secrets, guesses and pranks spread together. A map that just drops pins makes them all look equally true.' },
+      { icon: 'Compass', title: 'Straight lines aren’t routes', text: 'Collectible maps draw lines between pins, but you can’t drive in a straight line. A useful route has to follow the roads.' },
+      { icon: 'Scale', title: 'Most map data isn’t yours', text: 'Plenty of fan maps exist, but copying their databases isn’t allowed. Only openly licensed data could be imported, and every pin had to say where it came from.' },
+      { icon: 'Gauge', title: 'A 3D island in a browser', text: 'Thousands of buildings, tens of thousands of map tiles and 13,000 pins have to stay smooth on a laptop and a phone.' },
+    ],
+    features: [
+      { icon: 'Ghost', title: 'Every secret, with a status', text: '179 secrets, easter eggs and myths grouped by theme, each marked verified, multiple sources, single source, myth or debunked. One moves to Verified only when a clip shows it in the game.' },
+      { icon: 'MapPin', title: 'Routes along the roads', text: 'Pick one of 20 routes (banks, stores, flamingos, all 270 hidden packages) and it’s drawn along the streets with numbered stops and the distance by road.' },
+      { icon: 'Moon', title: 'Leonida after dark', text: 'Tilt, turn and fly over 2,797 buildings traced from the map, flip to a flat 2D map, or switch the whole island to night.' },
+      { icon: 'DoorOpen', title: 'Every door you can open', text: 'The Enterable tab shows only the buildings you can walk into, grouped by town.' },
+      { icon: 'Search', title: 'Search and layers', text: 'Search across places, secrets and collectibles with /, and 47 layers in 6 groups, each with counts and a full list.' },
+      { icon: 'CircleCheck', title: 'Track your progress', text: 'Mark things found, see progress per category, re-plan routes to skip what you’ve got, and save or load a progress file.' },
+      { icon: 'FileText', title: 'Pin cards', text: 'How to find it, a video, nearby pins in metres, the real-life inspiration, your own notes and a share link on every pin.' },
+      { icon: 'Smartphone', title: 'In your pocket', text: 'On a phone the panel becomes a bottom sheet you swipe up and down, and the map works with your fingers.' },
+    ],
+    screens: [
+      {
+        label: 'The map',
+        orientation: 'landscape',
+        shots: shots('/Images/projects/leonida-secrets', [
+          ['secrets', 'The Secrets tab - 179 secrets and myths'],
+          ['pin', 'A pin card - Jet Ski Dog to the rescue'],
+          ['route', 'The Payday Loans route, drawn along the roads'],
+          ['night', 'Leonida after dark'],
+          ['guide', 'The quick guide'],
+        ]),
+      },
+    ],
+    architecture: {
+      summary: 'A static TypeScript and three.js app built with Vite. A data step merges the open datasets and the curated secrets into pins, a tile step fetches the map tiles, and the browser renders the island on demand.',
+      parts: [
+        { icon: 'Database', title: 'A data build', text: 'npm run data merges Open GTA 6 Map and gtadb.org (both CC BY 4.0, pinned to one commit each) with the curated secrets into 13,036 pins and place names, every one with its source.' },
+        { icon: 'Mountain', title: 'The 3D ground', text: 'gtadb’s map tiles become the ground of the 3D map, loaded nearest first with stale requests aborted and capped uploads per frame.' },
+        { icon: 'Building2', title: 'Traced buildings', text: 'A Python script traces 2,797 buildings from the tiles and extrudes them, so the island has real shape without any copied 3D models.' },
+        { icon: 'Compass', title: 'Roads from pixels', text: 'Roads are picked out of the tiles by colour, thinned to centre lines and joined across bridges, then A* finds the shortest way between stops.' },
+        { icon: 'Type', title: 'Labels that never overlap', text: '2,666 place names are drawn on one 2D canvas over the scene and appear as you zoom in without overlapping.' },
+        { icon: 'Zap', title: 'Render on demand', text: 'The scene only re-renders when something changes, there’s no backdrop blur over the map, and the device pixel ratio is capped, so it stays light on phones.' },
+      ],
+    },
+    stack: [
+      { group: 'App', items: ['TypeScript', 'three.js', 'Vite'] },
+      { group: 'Data', items: ['Open GTA 6 Map (CC BY 4.0)', 'gtadb.org (CC BY 4.0)', 'Curated secrets JSON'] },
+      { group: 'Pipeline', items: ['Node data scripts', 'Python (road and building tracing)', 'A* routing'] },
+      { group: 'Hosting', items: ['Netlify', 'Deploy previews per PR'] },
+    ],
+    challenges: [
+      { problem: 'Routes drawn as straight lines between pins are useless for driving.', solution: 'The road network is traced from the map tiles themselves (colour mask, thinning, gap joining for bridges) and routes are found with A* along it, then smoothed.' },
+      { problem: 'The dev server served tiles slowly and the map looked blurry.', solution: 'The file watcher was crawling about 31,000 tiles. Ignoring the tile folders fixed it, and the loader now fetches nearest tiles first and fades them in.' },
+      { problem: 'A fan map is tempting to fill with data from other maps.', solution: 'Only CC BY 4.0 datasets are imported, each pinned to a commit, other maps are linked and credited but never copied, and secrets with no known location are listed without made-up coordinates.' },
+    ],
+    results: {
+      metrics: [
+        { value: '179', label: 'secrets and myths, each with a status' },
+        { value: '13,036', label: 'pins with a source' },
+        { value: '20', label: 'routes drawn along the roads' },
+        { value: '2,797', label: 'buildings traced from the map' },
+      ],
+      points: [
+        'A live 3D map of Leonida with secrets, routes, enterable buildings, a night mode and a 2D view, on desktop and phone.',
+        'Built only on open-licensed data, with a source on every pin and a credits page for everything else.',
+        'Open source, deployed on Netlify with a deploy preview for every pull request.',
+      ],
+    },
+    learned: [
+      'Saying how sure you are is a feature. A status on every secret made the map more trustworthy than one with more pins.',
+      'A lot can be recovered from an image: roads and buildings traced from map tiles gave real routes and a 3D island.',
+      'Licences decide what a fan project can do, so I settled the data rules before writing any features.',
+    ],
+  },
   /* ──────────────────────────────── MERGIO ───────────────────────────────── */
   {
     kind: 'dev',
