@@ -79,7 +79,6 @@ function PathPanel({ p, i }: { p: Path; i: number }) {
       <span className="hx-glow" aria-hidden="true" />
 
       <span className="hx-top">
-        <span className="hx-num">{String(i + 1).padStart(2, '0')}</span>
         <span className="hx-count"><i aria-hidden="true" />{p.count}</span>
       </span>
 
