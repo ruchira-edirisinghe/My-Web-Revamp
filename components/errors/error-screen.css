@@ -71,7 +71,10 @@
 /* Logotype: the way home that's always in the same place */
 .err-logo {
   position: absolute;
-  top: 30px;
+  /* The padding gives the small mark a comfortable tap area; every top
+     offset below is 8px less than where the mark itself sits. */
+  top: 22px;
+  padding: 8px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -402,7 +405,7 @@
    vertical rhythm so everything fits without scrolling where it can. */
 @media (max-height: 560px) {
   .err-page { padding-top: 72px; padding-bottom: 28px; }
-  .err-logo { top: 20px; }
+  .err-logo { top: 12px; }
   .err-logo img { height: 22px; }
   .err-pill { margin-top: 16px; }
   .err-title { margin-top: 12px; font-size: clamp(20px, 3.4vw, 30px); }
@@ -413,7 +416,7 @@
 
 @media (max-width: 480px) {
   .err-page { padding-top: 92px; padding-bottom: 40px; }
-  .err-logo { top: 24px; }
+  .err-logo { top: 16px; }
   .err-logo img { height: 22px; }
   .err-pill { font-size: 10px; letter-spacing: 0.16em; }
   .err-actions { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; }
@@ -424,7 +427,7 @@
    picture so the words get a wider column and fewer lines. */
 @media (max-height: 440px) and (orientation: landscape) {
   .err-page { padding-top: 54px; padding-bottom: 14px; }
-  .err-logo { top: 14px; }
+  .err-logo { top: 6px; }
   .err-logo img { height: 20px; }
   .err-art { width: min(300px, 30vw, 60svh); }
   .err-hero,
@@ -440,7 +443,7 @@
    code so the buttons stay on the first screen. */
 @media (max-width: 480px) and (max-height: 700px) {
   .err-page { padding-top: 72px; padding-bottom: 20px; }
-  .err-logo { top: 20px; }
+  .err-logo { top: 12px; }
   .err-art { width: min(280px, 58vw, 22svh); }
   .err-hero,
   .err-hero--wide { font-size: 68px; }
