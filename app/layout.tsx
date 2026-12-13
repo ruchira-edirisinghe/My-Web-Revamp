@@ -89,16 +89,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/Images/favicon/favicon.ico?v=2', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/Images/favicon/icon.svg?v=2', type: 'image/svg+xml' },
-      { url: '/Images/favicon/favicon-16x16.png?v=2', sizes: '16x16', type: 'image/png' },
-      { url: '/Images/favicon/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },
-      { url: '/Images/favicon/android-chrome-192x192.png?v=2', sizes: '192x192', type: 'image/png' },
-      { url: '/Images/favicon/android-chrome-512x512.png?v=2', sizes: '512x512', type: 'image/png' },
+      { url: '/Images/favicon/favicon.ico?v=3', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/Images/favicon/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/Images/favicon/favicon-16x16.png?v=3', sizes: '16x16', type: 'image/png' },
+      { url: '/Images/favicon/favicon-32x32.png?v=3', sizes: '32x32', type: 'image/png' },
+      { url: '/Images/favicon/favicon-48x48.png?v=3', sizes: '48x48', type: 'image/png' },
+      { url: '/Images/favicon/android-chrome-192x192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/Images/favicon/android-chrome-512x512.png?v=3', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/Images/favicon/apple-touch-icon.png?v=2', sizes: '180x180' }],
+    apple: [{ url: '/Images/favicon/apple-touch-icon.png?v=3', sizes: '180x180' }],
   },
-  manifest: '/Images/favicon/site.webmanifest',
+  manifest: '/Images/favicon/site.webmanifest?v=3',
 };
 
 export const viewport: Viewport = {
