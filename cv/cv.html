@@ -5,287 +5,286 @@
 <title>Ruchira Edirisinghe - UI/UX Engineer &amp; Game Developer - CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   :root {
-    --navy: #0e1527; --navy-2: #16203a; --side-ink: #dbe3f4; --side-muted: #97a3c2; --side-line: rgba(255,255,255,0.10);
-    --ink: #151a2b; --body: #343b52; --muted: #646d88; --rule: #e3e7f1;
-    --cyan: #18b4e4; --violet: #8a5cf6; --grad: linear-gradient(90deg, #38d0ff, #a26bff);
-    --tag-bg: #f1f3ff; --tag-line: #dde2fb; --tag-ink: #3c4290;
+    --ink: #1f1f22; --body: #34343a; --muted: #6e6e76; --line: #2f2f33;
+    --gold: #f6b23a; --gold-deep: #c98612; --head: #2c2c2f;
+    --cream: #f7f2e7; --cream-line: #e9dfc8;
+    --tag-bg: #fff6e6; --tag-line: #f1d7a3; --tag-ink: #7a4f06;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #dfe3ec; }
-  body { font-family: 'Inter', 'Segoe UI', sans-serif; color: var(--body); font-size: 8.7pt; line-height: 1.42;
+  html, body { margin: 0; padding: 0; background: #e9e9ec; }
+  body { font-family: 'Lexend', 'Segoe UI', sans-serif; color: var(--body); font-size: 8.9pt; line-height: 1.4;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: inherit; text-decoration: none; }
-  p { margin: 0; }
-  .page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 64mm 1fr; grid-template-areas: "side main"; }
+  a { color: inherit; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden; }
   @media print { html, body { background: #fff; } .page { margin: 0; page-break-after: always; } .page:last-child { page-break-after: auto; } }
+  .pad { padding: 0 13.5mm; }
 
-  /* ---------- Sidebar ---------- */
-  aside { grid-area: side; background: var(--navy); color: var(--side-ink); padding: 10mm 6.5mm 8mm 7.5mm; position: relative; overflow: hidden; }
-  aside::before { content: ""; position: absolute; width: 90mm; height: 90mm; left: -30mm; top: -34mm; border-radius: 50%;
-    background: radial-gradient(circle, rgba(56,208,255,0.20), rgba(162,107,255,0.10) 45%, transparent 70%); }
-  aside::after { content: ""; position: absolute; width: 80mm; height: 80mm; right: -40mm; bottom: -36mm; border-radius: 50%;
-    background: radial-gradient(circle, rgba(162,107,255,0.18), transparent 65%); }
-  aside > * { position: relative; z-index: 1; }
-  .photo { width: 42mm; height: 42mm; margin: 0 auto 6mm; border-radius: 50%; padding: 1.1mm; background: var(--grad); }
-  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1mm solid var(--navy); }
-  .s-h { font-family: 'Sora', sans-serif; font-size: 8.4pt; font-weight: 700; letter-spacing: 0.16em; color: #fff; text-transform: uppercase;
-    margin: 0 0 2.6mm; display: flex; align-items: center; gap: 2.2mm; }
-  .s-h::before { content: ""; width: 4mm; height: 1mm; border-radius: 1mm; background: var(--grad); flex: none; }
-  .s-sec { margin-bottom: 5.6mm; }
-  .contact a { display: flex; align-items: center; gap: 2.4mm; padding: 1.15mm 0; font-size: 8.1pt; color: var(--side-ink); border-bottom: 1px solid var(--side-line); }
-  .contact a:last-child { border-bottom: 0; }
-  .contact .ico { width: 5.6mm; height: 5.6mm; border-radius: 1.6mm; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.10);
-    display: grid; place-items: center; flex: none; }
-  .contact svg { width: 3.1mm; height: 3.1mm; }
-  .contact span { overflow-wrap: anywhere; }
-  .skill { margin-bottom: 2.5mm; }
-  .skill:last-child { margin-bottom: 0; }
-  .skill b { display: block; font-size: 7.4pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8fdcff; margin-bottom: 1.1mm; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.9mm; }
-  .chip { font-size: 7.1pt; color: #e9eefb; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); border-radius: 99px; padding: 0.2mm 1.7mm; white-space: nowrap; }
-  .edu b { display: block; color: #fff; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 8.6pt; line-height: 1.3; }
-  .edu span { display: block; font-size: 7.9pt; color: var(--side-muted); margin-top: 0.8mm; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
-  .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 2.4mm; padding: 2.2mm 2.4mm; }
-  .stat b { display: block; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 12pt; color: #fff; line-height: 1.1; }
-  .stat span { display: block; font-size: 7pt; color: var(--side-muted); white-space: nowrap; margin-top: 0.4mm; }
-  .beyond { display: block; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 2.4mm; padding: 2.4mm 2.8mm; }
-  .beyond b { display: block; color: #fff; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 8.6pt; }
-  .beyond span { display: block; font-size: 7.8pt; color: var(--side-muted); margin-top: 0.6mm; line-height: 1.4; }
-  .ref { padding: 2.6mm 0; border-bottom: 1px solid var(--side-line); }
-  .ref:first-of-type { padding-top: 0; }
-  .ref:last-child { border-bottom: 0; }
-  .ref b { display: block; color: #fff; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 8.5pt; }
-  .ref .t { font-size: 7.8pt; color: #8fdcff; }
-  .ref .o { font-size: 7.8pt; color: var(--side-muted); }
-  .ref a { display: inline-flex; align-items: center; gap: 1.4mm; font-size: 7.8pt; color: var(--side-ink); margin-top: 0.6mm; border-bottom: 1px solid rgba(143,220,255,0.35); }
-  .ref svg { width: 2.8mm; height: 2.8mm; }
+  /* Header */
+  .hdr { background: var(--head); color: #fff; height: 56mm; position: relative; padding: 10mm 13.5mm 0; }
+  .hdr::before { content: ""; position: absolute; inset: 0; opacity: 0.35;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.2px); background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 100%); mask-image: linear-gradient(90deg, transparent 35%, #000 100%); }
+  .hdr::after { content: ""; position: absolute; left: 0; bottom: 0; width: 62%; height: 2mm;
+    background: linear-gradient(90deg, var(--gold), rgba(246,178,58,0.75) 55%, rgba(246,178,58,0)); }
+  .name { position: relative; font-weight: 700; font-size: 27pt; line-height: 1; color: var(--gold); letter-spacing: 0.01em; margin: 0; }
+  .role { position: relative; font-weight: 400; font-size: 12.5pt; letter-spacing: 0.04em; margin: 2mm 0 5mm; color: #f2f2f2; }
+  .contact { position: relative; font-size: 9.4pt; font-weight: 300; line-height: 1.75; color: #ececec; }
+  .contact .sep { color: var(--gold); font-weight: 600; margin: 0 1.6mm; }
+  .contact b { color: var(--gold); font-weight: 600; }
+  .contact a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.45); text-underline-offset: 2px; }
+  .photo { position: absolute; right: 13mm; top: 5mm; width: 46mm; height: 46mm; border-radius: 50%;
+    border: 1px solid rgba(246,178,58,0.55); padding: 2.2mm; }
+  .photo span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1.3mm solid var(--gold); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* ---------- Main ---------- */
-  main { grid-area: main; padding: 10mm 10mm 8mm 9mm; }
-  .name { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 25pt; line-height: 1; letter-spacing: -0.01em; color: var(--ink); margin: 1mm 0 0; }
-  .role { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 10.6pt; letter-spacing: 0.14em; text-transform: uppercase; margin: 2.4mm 0 0; color: #6b4ee0; }
-  .bar { height: 1mm; width: 22mm; border-radius: 1mm; background: var(--grad); margin: 3.4mm 0 4.6mm; }
-  .profile { font-size: 8.9pt; line-height: 1.55; color: var(--body); }
+  /* Sections */
+  .sec { margin-top: 6.6mm; }
+  .sec-h { display: flex; align-items: center; gap: 3mm; margin: 0 0 2.6mm; }
+  .sec-h i { width: 2.6mm; height: 2.6mm; background: var(--gold); transform: rotate(45deg); flex: none; margin: 0 1.2mm 0 0.6mm; }
+  .sec-h h2 { margin: 0; font-size: 12.6pt; font-weight: 600; letter-spacing: 0.04em; color: #3a3a3e; white-space: nowrap; }
+  .sec-h .more { font-size: 9.4pt; font-weight: 500; color: #3a3a3e; letter-spacing: 0.02em; white-space: nowrap; }
+  .sec-h::after { content: ""; flex: 1; height: 0.6mm; background: var(--line); border-radius: 1px; }
+  p { margin: 0; }
+  .profile { font-size: 9pt; line-height: 1.5; color: var(--body); }
   .profile b { color: var(--ink); font-weight: 600; }
-  .m-h { display: flex; align-items: center; gap: 2.6mm; margin: 6mm 0 3mm; }
-  .m-h h2 { margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 11pt; letter-spacing: 0.12em; color: var(--ink); text-transform: uppercase; white-space: nowrap; }
-  .m-h .num { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 8pt; color: #fff; background: var(--grad); border-radius: 1.4mm; padding: 0.3mm 1.6mm; }
-  .m-h::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-  .m-h .more { font-size: 7.6pt; font-weight: 600; color: var(--violet); letter-spacing: 0.04em; white-space: nowrap; border-bottom: 1px solid rgba(138,92,246,0.4); order: 3; }
-  .m-h.has-more::after { order: 2; }
 
-  .tl { position: relative; padding-left: 5.2mm; }
-  .tl::before { content: ""; position: absolute; left: 1.3mm; top: 1.6mm; bottom: 2mm; width: 0.45mm; background: linear-gradient(#38d0ff, #a26bff); opacity: 0.35; border-radius: 1mm; }
-  .job { position: relative; margin-bottom: 3.6mm; }
+  /* Timeline */
+  .tl { position: relative; padding-left: 6mm; }
+  .tl::before { content: ""; position: absolute; left: 1.45mm; top: 1.5mm; bottom: 1mm; width: 0.5mm; background: #e2e2e6; }
+  .job { position: relative; margin-bottom: 4mm; }
   .job:last-child { margin-bottom: 0; }
-  .job::before { content: ""; position: absolute; left: -5.2mm; top: 0.8mm; width: 3mm; height: 3mm; border-radius: 50%; background: #fff; border: 0.55mm solid var(--violet); }
-  .job.now::before { background: var(--grad); border-color: #fff; box-shadow: 0 0 0 0.5mm rgba(138,92,246,0.45); }
-  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  .job h3 { margin: 0; font-family: 'Sora', sans-serif; font-size: 9.4pt; font-weight: 700; color: var(--ink); }
-  .when { font-size: 7.6pt; font-weight: 600; color: var(--violet); white-space: nowrap; letter-spacing: 0.02em; }
-  .job.now .when { color: #0d8fbd; }
-  .org { font-size: 8.2pt; font-weight: 500; color: var(--muted); margin: 0.3mm 0 1mm; }
-  .org i { font-style: normal; color: #b3b9cc; margin: 0 1.2mm; }
+  .job::before { content: ""; position: absolute; left: -6mm; top: 0.9mm; width: 3.4mm; height: 3.4mm; border-radius: 50%;
+    background: #fff; border: 0.5mm solid var(--gold); box-sizing: border-box; }
+  .job.now::before { background: var(--gold); box-shadow: 0 0 0 1mm rgba(246,178,58,0.22); }
+  .job h3 { margin: 0; font-size: 9.8pt; font-weight: 600; color: var(--ink); letter-spacing: 0.02em; text-transform: uppercase; }
+  .meta { font-size: 8.4pt; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; margin: 0.3mm 0 0.9mm; }
+  .meta .sep { color: var(--gold); font-weight: 700; margin: 0 1.6mm; }
+  .now-pill { display: inline-block; font-size: 7.2pt; font-weight: 600; letter-spacing: 0.06em; color: #1f7a3a; background: #e7f6ec;
+    border: 1px solid #bfe6cb; border-radius: 99px; padding: 0.2mm 2mm; margin-left: 1.6mm; vertical-align: 1px; }
   ul.b { margin: 0; padding: 0; list-style: none; }
-  ul.b li { position: relative; padding-left: 3.4mm; margin: 0.45mm 0; font-size: 8.6pt; }
-  ul.b li::before { content: ""; position: absolute; left: 0.3mm; top: 1.75mm; width: 1.2mm; height: 1.2mm; border-radius: 0.3mm; transform: rotate(45deg); background: var(--cyan); }
+  ul.b li { position: relative; padding-left: 4mm; margin: 0.35mm 0; font-size: 8.9pt; }
+  ul.b li::before { content: ""; position: absolute; left: 0.4mm; top: 1.7mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--gold); }
   ul.b b { color: var(--ink); font-weight: 600; }
 
-  .proj { border: 1px solid var(--rule); border-radius: 2.6mm; padding: 2.6mm 3.2mm 2.8mm; margin-bottom: 2.8mm; position: relative; overflow: hidden; }
-  .proj::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1mm; background: var(--grad); }
+  /* Page 1 has a little more room than page 2: share it out evenly. */
+  .page:first-child .sec { margin-top: 7.6mm; }
+  .page:first-child .job { margin-bottom: 5mm; }
+  .page:first-child ul.b li { margin: 0.6mm 0; }
+
+  /* Education */
+  .edu h3 { margin: 0; font-size: 9.8pt; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; }
+  .edu .meta { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 8.9pt; margin-bottom: 0; }
+
+  /* Projects */
+  .proj { border-left: 1mm solid var(--gold); padding: 0.2mm 0 0.4mm 3.2mm; margin-bottom: 3.8mm; }
   .proj:last-child { margin-bottom: 0; }
-  .proj-top { display: flex; align-items: center; justify-content: space-between; gap: 2mm; }
-  .proj h3 { margin: 0; font-family: 'Sora', sans-serif; font-size: 9.2pt; font-weight: 700; color: var(--ink); }
-  .proj h3 a { border-bottom: 1px solid rgba(21,26,43,0.35); }
-  .proj h3 .si { font-family: 'Noto Sans Sinhala', 'Sora', sans-serif; font-weight: 700; }
-  .proj .kind { font-size: 7.6pt; color: var(--muted); font-weight: 500; margin-top: 0.3mm; }
-  .badge { font-size: 6.9pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 99px; padding: 0.35mm 2mm; white-space: nowrap; }
-  .badge.live { color: #127a3d; background: #e6f7ed; border: 1px solid #bde8cd; }
-  .badge.live::before { content: ""; display: inline-block; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: #22b35a; margin-right: 1.1mm; vertical-align: 0.15mm; }
-  .badge.oss { color: #5b3fc4; background: #f1edff; border: 1px solid #ddd3ff; }
-  .badge.design { color: #a03a7a; background: #fdeef7; border: 1px solid #f6d2e8; }
-  .badge.game { color: #0b6f96; background: #e6f6fd; border: 1px solid #c3e8f7; }
-  .proj p { margin: 1.1mm 0 1.6mm; font-size: 8.5pt; line-height: 1.45; }
-  .stack { display: flex; flex-wrap: wrap; gap: 1mm; }
-  .tag { font-size: 7pt; font-weight: 600; color: var(--tag-ink); background: var(--tag-bg); border: 1px solid var(--tag-line); border-radius: 1.2mm; padding: 0.25mm 1.6mm; white-space: nowrap; }
+  .proj-top { display: flex; align-items: center; gap: 2.4mm; flex-wrap: wrap; }
+  .proj h3 { margin: 0; font-size: 9.7pt; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; }
+  .proj h3 a { text-decoration: underline; text-decoration-thickness: 0.35mm; text-underline-offset: 2.2px; }
+  .proj h3 .si { font-family: 'Noto Sans Sinhala', 'Lexend', sans-serif; font-weight: 700; text-transform: none; }
+  .badge { font-size: 7.4pt; font-weight: 600; border-radius: 99px; padding: 0.3mm 2.2mm; white-space: nowrap; }
+  .badge.live { color: #1f7a3a; background: #e7f6ec; border: 1px solid #bfe6cb; }
+  .badge.live::before { content: ""; display: inline-block; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #2fae55; margin-right: 1.2mm; vertical-align: 0.2mm; }
+  .badge.oss { color: #4a4436; background: var(--cream); border: 1px solid var(--cream-line); }
+  .badge.design { color: #5b3e9c; background: #f1ecfb; border: 1px solid #ddd2f5; }
+  .badge.game { color: #1d5f8a; background: #e8f3fb; border: 1px solid #c8e1f3; }
+  .proj p { margin: 0.8mm 0 1.2mm; font-size: 8.8pt; line-height: 1.42; }
+  .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm 1.2mm; }
+  .tag { font-size: 7.3pt; font-weight: 500; color: var(--tag-ink); background: var(--tag-bg); border: 1px solid var(--tag-line);
+    border-radius: 1.4mm; padding: 0.35mm 1.8mm; white-space: nowrap; }
+  .links { margin-left: auto; font-size: 8.2pt; color: var(--muted); white-space: nowrap; }
+  .links b { color: var(--ink); font-weight: 600; }
+  .links a { color: var(--ink); }
+  .links .sep { color: var(--gold); font-weight: 700; margin: 0 1.2mm; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: 1.8mm 3mm; align-items: center; }
+  .skills dt { font-weight: 600; color: var(--ink); font-size: 8.8pt; }
+  .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.9mm; }
+  .pill { font-size: 7.6pt; color: #3c3a35; background: var(--cream); border: 1px solid var(--cream-line); border-radius: 99px; padding: 0.3mm 1.75mm; white-space: nowrap; }
+
+  /* References */
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .ref { background: var(--cream); border: 1px solid var(--cream-line); border-radius: 3mm; padding: 3mm 3.6mm; position: relative; overflow: hidden; }
+  .ref::after { content: ""; position: absolute; right: -9mm; bottom: -9mm; width: 20mm; height: 20mm; border-radius: 50%; border: 2.2mm solid rgba(246,178,58,0.18); }
+  .ref-top { display: flex; align-items: center; gap: 3mm; padding-bottom: 2.2mm; margin-bottom: 2mm; border-bottom: 1px solid rgba(246,178,58,0.7); min-height: 11mm; }
+  .ref-ico { width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--head); flex: none; display: grid; place-items: center; }
+  .ref-ico svg { width: 4mm; height: 4mm; }
+  .ref h4 { margin: 0; font-size: 9.4pt; font-weight: 600; color: var(--ink); text-transform: uppercase; line-height: 1.2; }
+  .ref .t { font-size: 8.4pt; color: var(--muted); }
+  .ref .org { font-size: 8.1pt; font-weight: 500; color: var(--ink); }
+  .ref .mail { font-size: 8.1pt; display: flex; align-items: center; gap: 1.6mm; margin-top: 0.8mm; }
+  .ref .mail svg { width: 3.2mm; height: 3.2mm; flex: none; }
+  .foot { position: absolute; left: 13.5mm; right: 13.5mm; bottom: 7mm; font-size: 7.6pt; color: #a3a3aa; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
 
-<!-- ================= PAGE 1 ================= -->
+<!-- ============ PAGE 1 ============ -->
 <section class="page">
-  <main>
-    <h1 class="name">Ruchira Edirisinghe</h1>
-    <div class="role">UI/UX Engineer &amp; Game Developer</div>
-    <div class="bar"></div>
-    <p class="profile">UI/UX Engineer and Game Developer with <b>4+ years</b> of experience taking web, mobile and game products from user research and wireframes to shipped, production-ready code. I design in <b>Figma</b> and build with <b>React, Next.js, TypeScript, Kotlin and Unity (C#)</b>, using AI-assisted development to ship fast without cutting corners. A BSc (Hons) in Computer Security from the University of Plymouth means security, privacy and performance come built in.</p>
-
-    <div class="m-h"><h2>Experience</h2></div>
-    <div class="tl">
-      <div class="job now">
-        <div class="job-top"><h3>UI/UX Engineer &amp; Game Developer</h3><span class="when">AUG 2025 – PRESENT</span></div>
-        <div class="org">747 LIVE (FunExtreme Technology LLC)<i>•</i>Dubai, UAE</div>
-        <ul class="b">
-          <li>Design and build the <b>gamified interfaces</b> for 747 LIVE, turning standard screens into player-centric experiences.</li>
-          <li>Develop <b>Unity and browser games</b> with server-verified, provably fair rounds to boost engagement and retention.</li>
-          <li>Solve tricky UX problems and debug front-end issues, using AI-assisted development to ship faster.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-top"><h3>UI/UX Consultant (Part-time)</h3><span class="when">DEC 2025 – NOV 2026</span></div>
-        <div class="org">Trex Labs<i>•</i>Nugegoda, Sri Lanka</div>
-        <ul class="b">
-          <li><b>Led the UI/UX design</b> work, from user flows and wireframes to polished, development-ready screens.</li>
-          <li>Consulted the <b>design and development teams</b> on the designs, guiding how each screen should look, behave and be built.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-top"><h3>Contract UI/UX Engineer</h3><span class="when">SEP 2024 – NOV 2024</span></div>
-        <div class="org">Ruach Holdings<i>•</i>Colombo, Sri Lanka</div>
-        <ul class="b">
-          <li>Collaborated with the design team on the UI/UX of <b>InsiderHub</b>, a social media platform for creators, contributing user flows and interfaces tailored to a local audience.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-top"><h3>Associate UI/UX Engineer</h3><span class="when">NOV 2023 – AUG 2024</span></div>
-        <div class="org">ZUSE Technologies<i>•</i>Nugegoda, Sri Lanka</div>
-        <ul class="b">
-          <li>Designed the UI/UX for the <b>Lyceum</b> products, including the Lyceum Learning Management System (LMS).</li>
-          <li>Supported the UI/UX of <b>Project MAGIYA</b> and built educational games for the company’s learning products.</li>
-        </ul>
-      </div>
-      <div class="job now">
-        <div class="job-top"><h3>Freelance UI/UX Engineer &amp; UX Consultant</h3><span class="when">JUL 2022 – PRESENT</span></div>
-        <div class="org">Self-employed<i>•</i>Sri Lanka (Remote)</div>
-        <ul class="b">
-          <li>Turn client requirements into development-ready designs, including work for <b>TransPerfect</b> (New York).</li>
-          <li>Produce high-quality renderings and animations that make concepts clear to stakeholders.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-top"><h3>AR/VR Game Development Engineer (Intern)</h3><span class="when">JUN 2022 – JUL 2023</span></div>
-        <div class="org">Pearson Sri Lanka<i>•</i>Narahenpita, Sri Lanka</div>
-        <ul class="b">
-          <li>Designed and developed <b>Project MetaLingo</b>, an interactive virtual reality application for language learning.</li>
-          <li>Won <b>first place</b> in Pearson’s global inter-company VR learning application development challenge.</li>
-        </ul>
-      </div>
+  <header class="hdr">
+    <h1 class="name">RUCHIRA EDIRISINGHE</h1>
+    <div class="role">UI/UX ENGINEER &amp; GAME DEVELOPER</div>
+    <div class="contact">
+      <a href="tel:+94774009851">+94 77 400 9851</a><span class="sep">//</span>Giriulla, Sri Lanka<span class="sep">//</span><a href="mailto:ruchira.ed@proton.me">ruchira.ed@proton.me</a><br>
+      <b>Portfolio:</b> <a href="https://ruchiraedirisinghe.vercel.app/">ruchiraedirisinghe.vercel.app</a><span class="sep">//</span><b>GitHub:</b> <a href="https://github.com/ruchira-edirisinghe">github.com/ruchira-edirisinghe</a><br>
+      <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/ruchiraedirisinghe/">linkedin.com/in/ruchiraedirisinghe</a>
     </div>
-  </main>
+    <div class="photo"><span><img src="photo.jpg" alt="Ruchira Edirisinghe"></span></div>
+  </header>
 
-  <aside>
-    <div class="photo"><img src="photo.jpg" alt="Ruchira Edirisinghe"></div>
-
-    <div class="s-sec contact">
-      <div class="s-h">Contact</div>
-      <a href="mailto:ruchira.ed@proton.me"><span class="ico">{{I_MAIL}}</span><span>ruchira.ed@proton.me</span></a>
-      <a href="tel:+94774009851"><span class="ico">{{I_PHONE}}</span><span>+94 77 400 9851</span></a>
-      <a href="https://ruchiraedirisinghe.vercel.app/"><span class="ico">{{I_WEB}}</span><span>ruchiraedirisinghe.vercel.app</span></a>
-      <a href="https://www.linkedin.com/in/ruchiraedirisinghe/"><span class="ico">{{I_IN}}</span><span>in/ruchiraedirisinghe</span></a>
-      <a href="https://github.com/ruchira-edirisinghe"><span class="ico">{{I_GH}}</span><span>github.com/ruchira-edirisinghe</span></a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Giriulla%2C+Sri+Lanka"><span class="ico">{{I_PIN}}</span><span>Giriulla, Sri Lanka</span></a>
+  <div class="pad">
+    <div class="sec">
+      <div class="sec-h"><i></i><h2>PROFILE</h2></div>
+      <p class="profile">UI/UX Engineer and Game Developer with <b>4+ years</b> of experience taking web, mobile and game products from user research and wireframes to shipped, production-ready code. I design in <b>Figma</b> and build with <b>React, Next.js, TypeScript, Kotlin and Unity (C#)</b>, using AI-assisted development to ship fast without cutting corners. A BSc (Hons) in Computer Security from the University of Plymouth means security, privacy and performance come built in.</p>
     </div>
 
-    <div class="s-sec">
-      <div class="s-h">Skills</div>
-      <div class="skill"><b>Design</b><div class="chips"><span class="chip">Figma</span><span class="chip">User research</span><span class="chip">Wireframes</span><span class="chip">Prototyping</span><span class="chip">Design systems</span><span class="chip">Gamified UI</span><span class="chip">Accessibility</span><span class="chip">Framer</span><span class="chip">Spline</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">After Effects</span></div></div>
-      <div class="skill"><b>Languages</b><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">C#</span><span class="chip">Kotlin</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">Rust</span><span class="chip">SQL</span><span class="chip">HTML &amp; CSS</span><span class="chip">HLSL shaders</span></div></div>
-      <div class="skill"><b>Web &amp; Backend</b><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">Drizzle ORM</span><span class="chip">WebSockets</span><span class="chip">REST APIs</span><span class="chip">PWA</span></div></div>
-      <div class="skill"><b>Mobile</b><div class="chips"><span class="chip">Android</span><span class="chip">Jetpack Compose</span><span class="chip">Material 3</span><span class="chip">Glance widgets</span><span class="chip">Keyboards (IME)</span><span class="chip">Location &amp; alarms</span></div></div>
-      <div class="skill"><b>Games &amp; 3D</b><div class="chips"><span class="chip">Unity 6</span><span class="chip">URP</span><span class="chip">UI Toolkit</span><span class="chip">Blender</span><span class="chip">WebGL</span><span class="chip">SignalR multiplayer</span><span class="chip">Provably fair (HMAC / SHA-256)</span><span class="chip">AR/VR</span></div></div>
+    <div class="sec">
+      <div class="sec-h"><i></i><h2>EXPERIENCE</h2></div>
+      <div class="tl">
+        <div class="job now">
+          <h3>UI/UX Engineer &amp; Game Developer <span class="now-pill">CURRENT</span></h3>
+          <div class="meta">747 LIVE (FunExtreme Technology LLC)<span class="sep">//</span>Dubai, UAE<span class="sep">//</span>Aug 2025 – Present</div>
+          <ul class="b">
+            <li>Design and build the <b>gamified interfaces</b> for 747 LIVE, turning standard screens into player-centric experiences.</li>
+            <li>Develop <b>Unity and browser games</b> with server-verified, provably fair rounds to boost engagement and retention.</li>
+            <li>Solve tricky UX problems and debug front-end issues, using AI-assisted development to ship faster.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>UI/UX Consultant (Part-time)</h3>
+          <div class="meta">Trex Labs<span class="sep">//</span>Nugegoda, Sri Lanka<span class="sep">//</span>Dec 2025 – Nov 2026</div>
+          <ul class="b">
+            <li><b>Led the UI/UX design</b> work, from user flows and wireframes to polished, development-ready screens.</li>
+            <li>Consulted the <b>design and development teams</b> on the designs, guiding how each screen should look and be built.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Contract UI/UX Engineer</h3>
+          <div class="meta">Ruach Holdings<span class="sep">//</span>Colombo, Sri Lanka<span class="sep">//</span>Sep 2024 – Nov 2024</div>
+          <ul class="b">
+            <li>Collaborated with the design team on the UI/UX of <b>InsiderHub</b>, a social media platform for creators, contributing user flows and interfaces tailored to a local audience.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Associate UI/UX Engineer</h3>
+          <div class="meta">ZUSE Technologies<span class="sep">//</span>Nugegoda, Sri Lanka<span class="sep">//</span>Nov 2023 – Aug 2024</div>
+          <ul class="b">
+            <li>Designed the UI/UX for the <b>Lyceum</b> products, including the Lyceum Learning Management System (LMS).</li>
+            <li>Supported the UI/UX of <b>Project MAGIYA</b> and built educational games for the company’s learning products.</li>
+          </ul>
+        </div>
+        <div class="job now">
+          <h3>Freelance UI/UX Engineer, Creative Designer &amp; UX Consultant</h3>
+          <div class="meta">Self-employed<span class="sep">//</span>Sri Lanka (Remote)<span class="sep">//</span>Jul 2022 – Present</div>
+          <ul class="b">
+            <li>Turn client requirements into development-ready designs, including work for <b>TransPerfect</b> (New York).</li>
+            <li>Produce high-quality renderings and animations that make concepts clear to stakeholders.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>AR/VR Game Development Engineer (Intern)</h3>
+          <div class="meta">Pearson Sri Lanka<span class="sep">//</span>Narahenpita, Sri Lanka<span class="sep">//</span>Jun 2022 – Jul 2023</div>
+          <ul class="b">
+            <li>Designed and developed <b>Project MetaLingo</b>, an interactive virtual reality application for language learning.</li>
+            <li>Won <b>first place</b> in Pearson’s global inter-company Virtual Reality learning application development challenge.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </aside>
+
+    <div class="sec">
+      <div class="sec-h"><i></i><h2>EDUCATION</h2></div>
+      <div class="edu">
+        <h3>BSc (Hons) Computer Security – Second Class</h3>
+        <div class="meta">University of Plymouth (UK), studied at NSBM Green University<span class="sep">//</span>Sri Lanka<span class="sep">//</span>Dec 2020 – Dec 2023</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ================= PAGE 2 ================= -->
+<!-- ============ PAGE 2 ============ -->
 <section class="page">
-  <main>
-    <div class="m-h has-more" style="margin-top: 1mm"><h2>Projects</h2><a class="more" href="https://ruchiraedirisinghe.vercel.app/projects">View more on my portfolio →</a></div>
+  <div class="pad" style="padding-top: 9mm">
+    <div class="sec" style="margin-top: 0">
+      <div class="sec-h"><i></i><h2>PROJECTS &amp; CASE STUDIES</h2><a class="more" href="https://ruchiraedirisinghe.vercel.app/projects">(VIEW MORE ON MY PORTFOLIO)</a></div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/catalogie/">Catalogie</a></h3><span class="badge live">Live · open to all</span></div>
-      <div class="kind">Movies, TV, games &amp; books tracker · Full-stack, team of three</div>
-      <p>A live tracker that keeps movies, TV series, games and books in one catalogue and tracks each the way it should be, with ratings, social features, stats, a yearly wrap and importers. Self-hosted on our own server, with 6+ releases since June 2026.</p>
-      <div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express 5</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle ORM</span><span class="tag">pg-boss</span><span class="tag">PWA</span><span class="tag">Docker</span></div>
-    </div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/catalogie/">Catalogie – Movies, TV, Games &amp; Books Tracker</a></h3><span class="badge live">Live – open to all users</span></div>
+        <p>A live full-stack tracker for movies, TV series, games and books, each tracked its own way, with ratings, social features, stats, a yearly wrap and importers. Self-hosted by a team of three, with 6+ releases since June 2026.</p>
+        <div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express 5</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle ORM</span><span class="tag">PWA</span><span class="tag">GitHub Actions</span></div>
+      </div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/sihela/">Sihela (<span class="si">සිhela</span>)</a></h3><span class="badge oss">Open source</span></div>
-      <div class="kind">Sinhala &amp; Singlish keyboard for Android · Design &amp; development</div>
-      <p>Type Sinhala the way it sounds: <i>kohomadha</i> becomes කොහොමද. OTP codes from SMS, WhatsApp and email appear right above the keys, alongside Singlish shorthand, swipe typing, predictions, emoji search and on-device AI writing tools in Sinhala and English. Nothing typed leaves the phone unless the user chooses.</p>
-      <div class="stack"><span class="tag">Kotlin</span><span class="tag">Android IME</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span><span class="tag">Gemini Nano</span><span class="tag">JUnit</span><span class="tag">Robolectric</span></div>
-    </div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/sihela/">Sihela (<span class="si">සිhela</span>) – Sinhala &amp; Singlish Keyboard for Android</a></h3><span class="badge oss">Open source</span></div>
+        <p>Type Sinhala the way it sounds: <i>kohomadha</i> becomes කොහොමද. OTP codes from SMS, WhatsApp and email appear right above the keys, alongside Singlish shorthand, swipe typing, predictions, emoji search and on-device AI writing tools in Sinhala and English. Nothing typed leaves the phone unless the user chooses.</p>
+        <div class="stack"><span class="tag">Kotlin</span><span class="tag">Android IME</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span><span class="tag">Gemini Nano</span><span class="tag">Robolectric</span></div>
+      </div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/mergio/">Mergio</a></h3><span class="badge oss">Open source</span></div>
-      <div class="kind">All-in-one live-stream overlay suite for OBS · Desktop &amp; Android</div>
-      <p>A free toolkit of OBS overlays for streamers: one merged chat for YouTube, Twitch, Kick, TikTok and Facebook, fifteen game-style alerts, live viewer counts and follower goals, break screens, cross-platform polls, Q&amp;A and giveaways, and a Discord post the moment the stream goes live. Runs on the streamer’s own PC, with an Android app to go live from the phone.</p>
-      <div class="stack"><span class="tag">Node.js</span><span class="tag">WebSockets</span><span class="tag">OBS WebSocket</span><span class="tag">Discord API</span><span class="tag">Android</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">GitHub Actions</span></div>
-    </div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/funxt/">FunExtreme Technology LLC – Corporate Website</a></h3><span class="badge design">UI/UX design</span></div>
+        <p>A 9+ page corporate site for a gaming-technology firm, energetic enough for gaming and credible enough for enterprise buyers, designed for desktop and mobile on one bold red-gradient design system.</p>
+        <div class="stack"><span class="tag">Figma</span><span class="tag">Design system</span><span class="tag">User research</span><span class="tag">Responsive web</span></div>
+      </div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/void-armada/">Void Armada</a></h3><span class="badge game">Game</span></div>
-      <div class="kind">Space battleship game · Game design &amp; development, built solo</div>
-      <p>Battleship among the asteroids for mobile and browser, with five weapon systems, two AI commanders and real-time online rooms. The server runs every rule and the Unity client only draws what it’s told, so the game can’t be cheated.</p>
-      <div class="stack"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">TypeScript rules server</span><span class="tag">SignalR</span><span class="tag">WebGL</span><span class="tag">Android</span></div>
-    </div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/747social/">747 Social – Social Casino Platform</a></h3><span class="badge design">UI/UX design</span></div>
+        <p>A social network and a casino designed as one premium product: profiles, stories, posts and comments side by side with games and prizes, on a green-and-gold token system for desktop and mobile.</p>
+        <div class="stack"><span class="tag">Figma</span><span class="tag">Gamified UI</span><span class="tag">Web + Mobile</span><span class="tag">Prototyping</span></div>
+      </div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/funxt/">FunExtreme Technology LLC</a></h3><span class="badge design">UI/UX design</span></div>
-      <div class="kind">Corporate website · Web &amp; mobile, now live</div>
-      <p>A 9+ page site for a gaming-technology firm, energetic enough for gaming and credible enough for enterprise buyers, designed for desktop and mobile on one bold red-gradient design system.</p>
-      <div class="stack"><span class="tag">Figma</span><span class="tag">Design system</span><span class="tag">User research</span><span class="tag">Responsive web</span></div>
-    </div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/void-armada/">Void Armada – Space Battleship Game</a></h3><span class="badge game">Game design &amp; development</span></div>
+        <p>Battleship among the asteroids, built solo for mobile and browser, with five weapon systems, two AI commanders and real-time online rooms. The server runs every rule, so the game can’t be cheated.</p>
+        <div class="stack"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">SignalR</span><span class="tag">WebSockets</span><span class="tag">WebGL</span><span class="tag">Android</span></div>
+      </div>
 
-    <div class="proj">
-      <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/747social/">747 Social</a></h3><span class="badge design">UI/UX design</span></div>
-      <div class="kind">Social casino platform · Web &amp; mobile</div>
-      <p>A social network and a casino designed as one premium product: profiles, stories, posts and comments side by side with games and prizes, on a green-and-gold token system for desktop and mobile.</p>
-      <div class="stack"><span class="tag">Figma</span><span class="tag">Gamified UI</span><span class="tag">Prototyping</span><span class="tag">Web + Mobile</span></div>
-    </div>
-  </main>
-
-  <aside>
-    <div class="s-sec">
-      <div class="s-h">Education</div>
-      <div class="edu"><b>BSc (Hons) Computer Security – Second Class</b><span>University of Plymouth (UK), studied at NSBM Green University · Dec 2020 – Dec 2023</span></div>
-    </div>
-
-    <div class="s-sec">
-      <div class="s-h">GitHub</div>
-      <div class="stats">
-        <div class="stat"><b>6,300+</b><span>Contributions</span></div>
-        <div class="stat"><b>760+</b><span>Pull requests</span></div>
-        <div class="stat"><b>60+</b><span>Repositories</span></div>
-        <div class="stat"><b>1st</b><span>Pearson VR award</span></div>
+      <div class="proj">
+        <div class="proj-top"><h3><a href="https://ruchiraedirisinghe.vercel.app/projects/development/mergio/">Mergio – All-in-One Live-Stream Overlay Suite for OBS</a></h3><span class="badge oss">Open source</span></div>
+        <p>A free desktop and Android suite of OBS overlays: one chat for YouTube, Twitch, Kick, TikTok and Facebook, game-style alerts, viewer counts, follower goals, break screens, polls, Q&amp;A, giveaways and Discord go-live posts.</p>
+        <div class="stack"><span class="tag">Node.js</span><span class="tag">WebSockets</span><span class="tag">OBS WebSocket</span><span class="tag">Discord API</span><span class="tag">Android</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">GitHub Actions</span></div>
       </div>
     </div>
 
-    <div class="s-sec">
-      <div class="s-h">More skills</div>
-      <div class="skill"><b>DevOps &amp; Quality</b><div class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Vercel</span><span class="chip">Netlify</span><span class="chip">Caddy</span><span class="chip">Vitest</span><span class="chip">JUnit</span><span class="chip">Robolectric</span><span class="chip">App security</span></div></div>
-      <div class="skill"><b>Streaming &amp; APIs</b><div class="chips"><span class="chip">OBS WebSocket</span><span class="chip">Twitch &amp; YouTube APIs</span><span class="chip">Discord API</span><span class="chip">Gemini API</span></div></div>
-      <div class="skill"><b>AI Workflow</b><div class="chips"><span class="chip">Vibe coding</span><span class="chip">Prompt engineering</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Cursor</span></div></div>
+    <div class="sec">
+      <div class="sec-h"><i></i><h2>SKILLS</h2></div>
+      <dl class="skills">
+        <dt>UI/UX Design:</dt><dd><span class="pill">User research &amp; flows</span><span class="pill">Wireframes &amp; prototyping</span><span class="pill">Design systems</span><span class="pill">Gamified UI</span><span class="pill">Accessibility</span></dd>
+        <dt>Design &amp; 3D Tools:</dt><dd><span class="pill">Figma</span><span class="pill">Framer</span><span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">After Effects</span><span class="pill">Spline</span><span class="pill">Blender</span></dd>
+        <dt>Languages:</dt><dd><span class="pill">TypeScript</span><span class="pill">JavaScript</span><span class="pill">C#</span><span class="pill">Kotlin</span><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Rust</span><span class="pill">SQL</span><span class="pill">HTML &amp; CSS</span></dd>
+        <dt>Web &amp; Backend:</dt><dd><span class="pill">React</span><span class="pill">Next.js</span><span class="pill">Vite</span><span class="pill">Tailwind CSS</span><span class="pill">Three.js</span><span class="pill">Node.js &amp; Express</span><span class="pill">PostgreSQL</span><span class="pill">WebSockets</span></dd>
+        <dt>Mobile Development:</dt><dd><span class="pill">Android</span><span class="pill">Jetpack Compose</span><span class="pill">Material 3</span><span class="pill">Glance widgets</span><span class="pill">Custom keyboards (IME)</span></dd>
+        <dt>Game Development:</dt><dd><span class="pill">Unity 6 (URP, UI Toolkit)</span><span class="pill">HLSL shaders</span><span class="pill">WebGL</span><span class="pill">AR/VR</span><span class="pill">SignalR multiplayer</span><span class="pill">Provably fair</span></dd>
+        <dt>DevOps &amp; Tooling:</dt><dd><span class="pill">Git</span><span class="pill">GitHub Actions</span><span class="pill">Docker</span><span class="pill">Vercel</span><span class="pill">Netlify</span><span class="pill">Vitest</span><span class="pill">JUnit</span><span class="pill">OBS &amp; Discord APIs</span></dd>
+        <dt>AI Workflow:</dt><dd><span class="pill">Vibe coding</span><span class="pill">Prompt engineering</span><span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Gemini</span><span class="pill">Cursor</span></dd>
+      </dl>
     </div>
 
-    <div class="s-sec">
-      <div class="s-h">Beyond work</div>
-      <a class="beyond" href="https://www.youtube.com/@zenitrongaming"><b>Zenitron Gaming</b><span>Gaming content creator and live streamer on YouTube, Twitch and TikTok.</span></a>
+    <div class="sec">
+      <div class="sec-h"><i></i><h2>REFERENCES</h2></div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-top"><span class="ref-ico">{{PERSON}}</span><div><h4>Pahan Rodrigo</h4><div class="t">Technology Specialist</div></div></div>
+          <div class="org">747 LIVE, Manila, Philippines</div>
+          <div class="mail">{{MAIL}}<a href="mailto:pahan@747.live">pahan@747.live</a></div>
+        </div>
+        <div class="ref">
+          <div class="ref-top"><span class="ref-ico">{{PERSON}}</span><div><h4>Gayan Jayasinghe</h4><div class="t">Lead Consultant</div></div></div>
+          <div class="org">Infosys Australia, Docklands VIC</div>
+          <div class="mail">{{MAIL}}<a href="mailto:gayan.jayasinghe@infosys.com">gayan.jayasinghe@infosys.com</a></div>
+        </div>
+        <div class="ref">
+          <div class="ref-top"><span class="ref-ico">{{PERSON}}</span><div><h4>Sandakelum Senevirathna</h4><div class="t">Senior Technical Lead</div></div></div>
+          <div class="org">ZUSE Technologies, Nugegoda</div>
+          <div class="mail">{{MAIL}}<a href="mailto:iamsandakelum@gmail.com">iamsandakelum@gmail.com</a></div>
+        </div>
+      </div>
     </div>
-
-    <div class="s-sec">
-      <div class="s-h">References</div>
-      <div class="ref"><b>Pahan Rodrigo</b><div class="t">Technology Specialist</div><div class="o">747 LIVE, Manila, Philippines</div><a href="mailto:pahan@747.live">{{I_MAIL_S}}pahan@747.live</a></div>
-      <div class="ref"><b>Gayan Jayasinghe</b><div class="t">Lead Consultant</div><div class="o">Infosys Australia, Docklands VIC</div><a href="mailto:gayan.jayasinghe@infosys.com">{{I_MAIL_S}}gayan.jayasinghe@infosys.com</a></div>
-      <div class="ref"><b>Sandakelum Senevirathna</b><div class="t">Senior Technical Lead</div><div class="o">ZUSE Technologies, Nugegoda</div><a href="mailto:iamsandakelum@gmail.com">{{I_MAIL_S}}iamsandakelum@gmail.com</a></div>
-    </div>
-  </aside>
+  </div>
 </section>
 </body>
 </html>
