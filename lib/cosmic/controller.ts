@@ -31,6 +31,9 @@ export function reveal() {
   fns.forEach((fn) => fn());
 }
 
+/** Whether an overlay is hiding the page right now. */
+export function isCovered() { return covered; }
+
 /** Runs fn once the page is on show (at once if it already is). */
 export function whenRevealed(fn: () => void): () => void {
   if (!covered) { fn(); return () => {}; }

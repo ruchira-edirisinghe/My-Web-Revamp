@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { isCovered, whenRevealed } from '@/lib/cosmic/controller';
 
 /**
  * Site-wide scroll and load motion, for every page without each page wiring
@@ -46,8 +47,6 @@ export default function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
-    const html = document.documentElement;
-    const covered = () => html.classList.contains('intro') || html.classList.contains('pt-busy') || html.classList.contains('pt-cover');
 
     const done = (el: HTMLElement) => {
       el.removeAttribute('data-rv');
@@ -70,6 +69,7 @@ export default function ScrollReveal() {
 
     /** Hidden while the page is covered, waiting to be observed once it isn't. */
     let held: HTMLElement[] = [];
+    let unwait: (() => void) | null = null;
 
     const skip = (el: HTMLElement) => {
       if (el.closest(OFF)) return true;
@@ -83,7 +83,7 @@ export default function ScrollReveal() {
       const main = document.querySelector('main');
       if (!main) return;
       const vh = window.innerHeight;
-      const isCovered = covered();
+      const covered = isCovered();
       main.querySelectorAll<HTMLElement>(BLOCKS).forEach((el) => {
         if (el.hasAttribute('data-rv-seen')) return;
         el.setAttribute('data-rv-seen', '');
@@ -95,11 +95,13 @@ export default function ScrollReveal() {
         // instead), or a screen-reader-only label that never comes into view.
         if (r.height > vh * 0.75 || r.width < 4 || r.height < 4) return;
         const below = r.top > vh * 0.96;
-        if (!below && !isCovered) return; // on screen and visible already: leave it be
+        if (!below && !covered) return; // on screen and visible already: leave it be
         el.setAttribute('data-rv', 'wait');
-        if (isCovered && !below) held.push(el);
+        if (covered && !below) held.push(el);
         else io.observe(el);
       });
+      // Held blocks come in as the cover opens, with the page's own entrances.
+      if (held.length && !unwait) unwait = whenRevealed(release);
       // Images fade in as they load (those not already handled as a block).
       main.querySelectorAll<HTMLImageElement>('img:not([data-img-seen])').forEach((img) => {
         img.setAttribute('data-img-seen', '');
@@ -117,7 +119,7 @@ export default function ScrollReveal() {
     }
 
     function release() {
-      if (covered() || !held.length) return;
+      unwait = null;
       const list = held; held = [];
       list.forEach((el) => io.observe(el));
     }
@@ -127,15 +129,13 @@ export default function ScrollReveal() {
     const later = () => { if (!pending) pending = window.setTimeout(() => { pending = 0; scan(); }, 120); };
     const mo = new MutationObserver(later);
     mo.observe(document.body, { childList: true, subtree: true });
-    const cover = new MutationObserver(release);
-    cover.observe(html, { attributes: true, attributeFilter: ['class'] });
 
     // After fonts and the first layout settle.
     const start = window.setTimeout(scan, 60);
 
     return () => {
       clearTimeout(start); clearTimeout(pending);
-      mo.disconnect(); cover.disconnect(); io.disconnect();
+      unwait?.(); mo.disconnect(); io.disconnect();
       document.querySelectorAll<HTMLElement>('[data-rv]').forEach(done);
       document.querySelectorAll('[data-img]').forEach((i) => i.removeAttribute('data-img'));
     };
