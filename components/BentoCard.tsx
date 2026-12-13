@@ -19,11 +19,11 @@ export const BRAND = {
 
 export interface Channel { id: keyof typeof BRAND; name: string; handle: string; href: string; color: string; stat: string; unit: string; kind: string; cta?: string; live?: boolean }
 export const ZEN_CHANNELS: Channel[] = [
-  { id: 'youtube', name: 'YouTube', handle: '@zenitrongaming', href: 'https://www.youtube.com/@zenitrongaming', color: '#ff4040', stat: '375+', unit: 'subscribers', kind: 'Videos', cta: 'Subscribe' },
-  { id: 'tiktok', name: 'TikTok', handle: '@zenitrongaming', href: 'https://www.tiktok.com/@zenitrongaming', color: '#25f4ee', stat: '1.2K', unit: 'followers', kind: 'Clips' },
-  { id: 'facebook', name: 'Facebook', handle: '@zenitrongaming', href: 'https://www.facebook.com/gaming/zenitrongaming', color: '#4b93ff', stat: '440+', unit: 'followers', kind: 'Gaming', live: true },
-  { id: 'twitch', name: 'Twitch', handle: '@zenitrongaminglive', href: 'https://www.twitch.tv/zenitrongaminglive', color: '#a970ff', stat: '20+', unit: 'followers', kind: 'Streams', live: true },
-  { id: 'kick', name: 'Kick', handle: '@zenitrongaminglive', href: 'https://kick.com/zenitrongaminglive', color: '#53fc18', stat: '20+', unit: 'followers', kind: 'Streams', live: true },
+  { id: 'youtube', name: 'YouTube', handle: '@zenitrongaming', href: 'https://www.youtube.com/@zenitrongaming', color: '#ff4040', stat: '410+', unit: 'subscribers', kind: 'Videos', cta: 'Subscribe' },
+  { id: 'tiktok', name: 'TikTok', handle: '@zenitrongaming', href: 'https://www.tiktok.com/@zenitrongaming', color: '#25f4ee', stat: '1.1K+', unit: 'followers', kind: 'Clips' },
+  { id: 'facebook', name: 'Facebook', handle: '@zenitrongaming', href: 'https://www.facebook.com/gaming/zenitrongaming', color: '#4b93ff', stat: '430+', unit: 'followers', kind: 'Gaming', live: true },
+  { id: 'twitch', name: 'Twitch', handle: '@zenitrongaminglive', href: 'https://www.twitch.tv/zenitrongaminglive', color: '#a970ff', stat: '19', unit: 'followers', kind: 'Streams', live: true },
+  { id: 'kick', name: 'Kick', handle: '@zenitrongaminglive', href: 'https://kick.com/zenitrongaminglive', color: '#53fc18', stat: '28', unit: 'followers', kind: 'Streams', live: true },
 ];
 
 const ARROW = <path d="M7 17 17 7M8 7h9v9" />;
