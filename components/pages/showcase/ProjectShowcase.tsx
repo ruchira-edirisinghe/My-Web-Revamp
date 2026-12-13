@@ -47,7 +47,7 @@ function Steps({ items }: { items: Item[] }) {
     <ol className="gs-loop">
       {items.map((s, i) => (
         <li key={s.title}>
-          <div className="gs-loop-step">{i + 1}</div>
+          <div className="gs-loop-step">{String(i + 1).padStart(2, '0')}</div>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </li>
