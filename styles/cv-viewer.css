@@ -1,0 +1,114 @@
+/* ══════════════════════════════════════
+   CV viewer (components/about/CvViewer.tsx): the PDF read on the site.
+   A full-screen layer under the site's popups (so the leaving-the-site check
+   still shows on top of it), a bar along the top with the file, zoom,
+   Download and Close, and the pages stacked in a column that scrolls.
+   ══════════════════════════════════════ */
+.cvv {
+  position: fixed; inset: 0; z-index: 99980;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(140, 210, 255, 0.08), transparent 60%),
+    rgba(4, 6, 16, 0.94);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: 'Montserrat', sans-serif; color: #fff;
+  animation: cvv-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cvv-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cvv.is-out { animation: cvv-out 0.24s cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes cvv-out { to { opacity: 0; transform: translateY(10px); } }
+
+.cvv-bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(8, 10, 24, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.cvv-file { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cvv-file-icon { flex: none; width: 22px; height: 22px; fill: none; stroke: #8cd2ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cvv-file-text { min-width: 0; }
+.cvv-name { margin: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvv-meta { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.5); }
+
+.cvv-tools { flex: none; display: flex; align-items: center; gap: 8px; }
+.cvv-zoom { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); }
+.cvv-zoom .cvv-btn { border-color: transparent; background: transparent; }
+.cvv-zoom-val { min-width: 44px; text-align: center; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
+
+.cvv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 40px; height: 40px; padding: 0 12px; border-radius: 12px;
+  font: 700 13px/1 'Montserrat', sans-serif; color: rgba(255, 255, 255, 0.85); text-decoration: none;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.3s, opacity 0.2s;
+}
+.cvv-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.26); }
+.cvv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cvv-btn:disabled { opacity: 0.35; pointer-events: none; }
+.cvv-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cvv-zoom .cvv-btn { min-width: 34px; height: 34px; padding: 0; border-radius: 10px; }
+.cvv-dl { color: #05060f; border-color: transparent; background: linear-gradient(135deg, #c5e9ff, #8cd2ff); }
+.cvv-dl:hover { color: #05060f; background: linear-gradient(135deg, #d8f0ff, #a2dbff); border-color: transparent; }
+.cvv-x { width: 40px; padding: 0; border-radius: 50%; }
+.cvv-x:hover { transform: rotate(90deg); }
+
+/* The pages. */
+.cvv-scroll {
+  flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 28px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+  outline: none;
+}
+.cvv-pages { display: flex; flex-direction: column; gap: 22px; width: min(880px, calc(100% - 64px)); margin: 0 auto; }
+.cvv-page {
+  position: relative; width: 100%; overflow: hidden; border-radius: 4px;
+  background: #1a1e33;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.cvv-page.is-ready { background: #fff; }
+.cvv-page:not(.is-ready)::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%) 0 0 / 220% 100%;
+  animation: cvv-shimmer 1.4s linear infinite;
+}
+@keyframes cvv-shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+.cvv-canvas, .cvv-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cvv-link { position: absolute; z-index: 1; border-radius: 2px; transition: background 0.15s; }
+.cvv-link:hover { background: rgba(70, 150, 255, 0.14); }
+.cvv-link:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+
+.cvv-spin {
+  position: absolute; z-index: 1; left: 50%; top: 40%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.12); border-top-color: #8cd2ff;
+  animation: cvv-turn 0.8s linear infinite;
+}
+@keyframes cvv-turn { to { transform: rotate(1turn); } }
+
+.cvv-state { max-width: 420px; margin: 12vh auto 0; padding: 0 20px; text-align: center; }
+.cvv-state-title { margin: 0; font-size: 17px; font-weight: 700; }
+.cvv-state-text { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: rgba(255, 255, 255, 0.6); }
+.cvv-state-actions { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+
+@media (max-width: 600px) {
+  .cvv-bar { gap: 8px; }
+  .cvv-file-icon { display: none; }
+  .cvv-dl { width: 40px; padding: 0; }
+  .cvv-dl span { display: none; }
+  .cvv-zoom-val { min-width: 38px; font-size: 11px; }
+  .cvv-scroll { padding-top: 14px; }
+  .cvv-pages { gap: 12px; width: calc(100% - 24px); }
+}
+@media (max-width: 360px) {
+  .cvv-zoom-val { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvv, .cvv-page::after, .cvv-spin { animation: none !important; }
+}
+
+/* The custom cursor stands out against the dark layer, as over a popup. */
+body:has(.cvv) .cursor-face {
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 18px rgba(140, 200, 255, 0.45) !important;
+}
