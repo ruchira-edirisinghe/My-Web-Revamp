@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════════
    DEVELOPMENT PROJECTS INDEX (components/pages/DevelopmentProjectsClient.tsx)
-   Hero with counts, a rotating spotlight, a sticky type-filter / search /
+   Hero with counts, a sticky type-filter / search /
    layout bar, then numbered chapters per kind of work shown as a gallery or
    an index with a hover preview. Each kind carries one accent colour.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -125,7 +125,6 @@
   background: color-mix(in srgb, var(--pj-a) 14%, transparent);
 }
 
-.px-h { margin-bottom: 18px; }
 .px-dev { --pj-a: #8cd2ff; }
 .px-design { --pj-a: #c39bff; }
 .px-game { --pj-a: #ffb84d; }
@@ -150,89 +149,7 @@
 .px-btn i { font-style: normal; transition: transform 0.25s ease; }
 .px-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--pj-a, #8cd2ff) 75%, transparent); }
 .px-btn:hover i { transform: translateX(4px); }
-.px-btn-ghost { color: #fff; background: rgba(255, 255, 255, 0.04); border-color: color-mix(in srgb, var(--pj-a) 50%, transparent); }
 .px-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-/* ── Spotlight ── */
-.px-spot { margin-bottom: 84px; }
-.px-spot-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  border-radius: 28px;
-  overflow: hidden;
-  border: 1px solid var(--pj-border);
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--pj-a) 15%, transparent), transparent 60%),
-    rgba(10, 12, 24, 0.88);
-}
-.px-spot-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #070810; }
-.px-spot-media img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  opacity: 0; transform: scale(1.06);
-  transition: opacity 0.8s ease, transform 7.5s linear;
-}
-.px-spot-media img.on { opacity: 1; transform: scale(1); }
-.px-spot-media::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, transparent 70%, rgba(10, 12, 24, 0.55));
-}
-.px-spot-copy {
-  display: flex; flex-direction: column; gap: 12px;
-  min-width: 0;
-  padding: 32px 34px;
-  animation: px-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes px-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.px-spot-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.px-chip {
-  padding: 5px 11px; border-radius: 999px;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #0a0b14; background: var(--pj-a);
-}
-.px-spot-count { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: var(--pj-muted); font-variant-numeric: tabular-nums; }
-.px-kicker { margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pj-a); }
-.px-spot-title { margin: 0; font-size: clamp(28px, 2.8vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: #fff; }
-.px-spot-desc {
-  margin: 0; font-size: 14px; line-height: 1.7; color: var(--pj-muted);
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-}
-.px-facts {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px; margin: 4px 0 0;
-  border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--pj-border); background: var(--pj-border);
-}
-.px-facts div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px; background: rgba(8, 10, 20, 0.92); }
-.px-facts dt { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pj-muted); }
-.px-facts dd { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #fff; }
-.px-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
-
-.px-spot-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.px-rail-item {
-  position: relative;
-  display: flex; align-items: center; gap: 12px;
-  min-width: 0;
-  padding: 10px;
-  border-radius: 16px;
-  border: 1px solid var(--pj-border);
-  background: rgba(10, 12, 24, 0.6);
-  font-family: 'Montserrat', sans-serif; text-align: left;
-  cursor: pointer; overflow: hidden;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-.px-rail-item img { flex: none; width: 64px; height: 40px; object-fit: cover; border-radius: 8px; opacity: 0.6; transition: opacity 0.25s ease; }
-.px-rail-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.px-rail-text b { font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.px-rail-text small { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pj-a); }
-.px-rail-item:hover { border-color: rgba(255, 255, 255, 0.2); }
-.px-rail-item.on { border-color: color-mix(in srgb, var(--pj-a) 55%, transparent); background: color-mix(in srgb, var(--pj-a) 8%, rgba(10, 12, 24, 0.85)); }
-.px-rail-item.on img, .px-rail-item:hover img { opacity: 1; }
-.px-rail-item:focus-visible { outline: 2px solid var(--pj-a); outline-offset: 2px; }
-.px-rail-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
-.px-rail-bar span { display: block; height: 100%; background: var(--pj-a); transform: scaleX(0); transform-origin: left; animation: px-fill 7s linear forwards; }
-.px-rail-item.on .px-rail-bar { background: color-mix(in srgb, var(--pj-a) 18%, transparent); }
-@keyframes px-fill { to { transform: scaleX(1); } }
 
 /* ── Sticky bar ── */
 .px-anchor { scroll-margin-top: 110px; }
@@ -459,111 +376,167 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
 /* ── Gallery ── */
 .px-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 
-/* Project card: cover → what it is → one outcome → role & stack → actions.
-   Body grows so every card's spec rows and footer line up across a row. */
+/* Project card - ambient poster. The cover, blurred and darkened, is the
+   card's own backdrop, so every card glows in its banner's colours; the
+   banner itself sits on it uncropped (16:9 covers in a 16:9 frame) with
+   nothing over it but the go-ring on hover. The body grows so cards in a row
+   end level. */
 .pc {
+  --st-code: #7fb6ff;
+  --st-data: #5fe0d0;
+  --st-platform: #8be37a;
+  --st-ai: #c9a2ff;
+  --st-tools: #ff9f6b;
+  --st-fair: #ff8fa8;
+  --st-design: #ffd166;
+  --st-other: #aab2c8;
   position: relative;
-  display: flex; flex-direction: column;
+  isolation: isolate;
+  display: flex; flex-direction: column; gap: 16px;
   min-width: 0;
-  border-radius: 22px;
+  padding: 12px 12px 20px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 1px solid var(--pj-border);
-  background: linear-gradient(180deg, rgba(20, 24, 40, 0.82), rgba(10, 12, 22, 0.88));
-  /* box-shadow is not transitioned: animating a blurred shadow repaints the whole card every frame. */
-  transition: border-color 0.35s ease, transform 0.35s ease;
-  animation: px-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0e19;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease;
 }
+/* Scroll-in (useCardReveal): the card rises, its banner settles from a slight
+   zoom and the text follows a beat later. `translate` and `scale` add to the
+   hover `transform` rather than replacing it. */
+.pc[data-pc="wait"] { opacity: 0; }
+.pc[data-pc="in"] { animation: pc-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
+.pc[data-pc="in"] .pc-media img { animation: pc-in-img 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
+.pc[data-pc="in"] .pc-body { animation: pc-in-body 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pc-d, 0s) + 0.18s) both; }
+@keyframes pc-in { from { opacity: 0; translate: 0 40px; scale: 0.96; } }
+@keyframes pc-in-img { from { scale: 1.12; } }
+@keyframes pc-in-body { from { opacity: 0; translate: 0 14px; } }
+/* The glow: the same cover, blurred well past recognition. */
 .pc::before {
-  content: ''; position: absolute; inset: 0 0 auto; height: 2px; z-index: 2;
-  background: linear-gradient(90deg, var(--pj-a), transparent 75%);
-  opacity: 0; transition: opacity 0.35s ease;
+  content: ''; position: absolute; inset: -40px; z-index: -2;
+  background: var(--img) center / cover no-repeat;
+  filter: blur(34px) saturate(1.5);
+  transform: scale(1.15);
 }
-.pc:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--pj-a) 50%, transparent);
-  box-shadow: 0 28px 56px -30px color-mix(in srgb, var(--pj-a) 70%, transparent);
+.pc::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 8, 16, 0.35), rgba(6, 8, 16, 0.82) 52%, rgba(6, 8, 16, 0.93));
 }
-.pc:hover::before { opacity: 1; }
+.pc:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--pj-a) 45%, rgba(255, 255, 255, 0.12)); }
 .pc:has(.px-stretch:focus-visible) { outline: 2px solid var(--pj-a); outline-offset: 3px; }
 
-.pc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0c18; }
-.pc-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.pc:hover .pc-media img { transform: scale(1.05); }
-.pc-media::after {
-  content: ''; position: absolute; inset: auto 0 0; height: 40%; pointer-events: none;
-  background: linear-gradient(transparent, rgba(10, 12, 22, 0.55));
+.pc-media {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
+  overflow: hidden; border-radius: 15px;
+  background: #0a0c18;
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.9);
 }
-.pc-kind, .pc-status {
-  position: absolute; top: 12px; z-index: 1;
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 11px; border-radius: 999px;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #fff;
-  background: rgba(6, 8, 16, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.pc-kind { left: 12px; }
-.pc-kind i { width: 7px; height: 7px; border-radius: 50%; background: var(--pj-a); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--pj-a) 28%, transparent); }
-.pc-status { right: 12px; }
-.pc-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6dff8a; box-shadow: 0 0 0 2.5px rgba(109, 255, 138, 0.28); }
-.pc-status-play::before { animation: pc-pulse 1.8s ease-in-out infinite; }
-@keyframes pc-pulse { 50% { opacity: 0.35; } }
+.pc-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pc:hover .pc-media img { transform: scale(1.04); }
 
-.pc-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 0; }
-.pc-eyebrow { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pj-a); }
-.pc-title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: #fff; }
+/* The way in: a ring in the banner's top-right corner, only on hover or focus.
+   The whole card is the link (.px-stretch), so the ring is a sign, not a control. */
+.pc-go {
+  position: absolute; top: 24px; right: 24px; z-index: 2; pointer-events: none;
+  display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  color: #0a0b14; background: #fff;
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.7), 0 0 0 6px rgba(255, 255, 255, 0.16);
+  opacity: 0; scale: 0.6; rotate: -45deg;
+  transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pc-go svg { width: 20px; height: 20px; }
+.pc:hover .pc-go, .pc:has(.px-stretch:focus-visible) .pc-go { opacity: 1; scale: 1; rotate: 0deg; }
+
+.pc-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 8px; min-width: 0; }
+
+/* Chips above the title. They sit over the stretched link so they can be
+   pressed on their own: the kind chip shows every project of that kind, and a
+   playable game's chip starts the game. */
+.pc-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pc-chip {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 12px;
+  border-radius: 999px;
+  font: 700 10.5px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap;
+  color: rgba(238, 240, 247, 0.85);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: color 0.3s ease, border-color 0.3s ease, padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* A fill that sweeps in from the left on hover. */
+.pc-chip::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--pj-a);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button.pc-chip, a.pc-chip { cursor: pointer; isolation: isolate; }
+button.pc-chip:hover, a.pc-chip:hover, button.pc-chip:focus-visible, a.pc-chip:focus-visible { color: #0a0b14; border-color: var(--pj-a); }
+button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visible::before, a.pc-chip:focus-visible::before { transform: scaleX(1); }
+.pc-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.pc-chip-kind { color: var(--pj-a); border-color: color-mix(in srgb, var(--pj-a) 40%, transparent); background: color-mix(in srgb, var(--pj-a) 10%, transparent); }
+.pc-chip-ico { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pc-chip-kind:hover .pc-chip-ico { rotate: -12deg; }
+/* "Show all" arrow slides out of the chip's right edge on hover. */
+.pc-chip-go {
+  width: 13px; height: 13px; flex: none; margin-right: -20px; opacity: 0;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+.pc-chip-kind:hover .pc-chip-go, .pc-chip-kind:focus-visible .pc-chip-go { margin-right: 0; opacity: 1; }
+
+/* Status: a green light that pings while the card is hovered. Playable turns
+   its light into a play mark when you point at it. */
+.pc-chip-live {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #6dff8a; color: #0a0b14;
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+.pc-chip-live::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(109, 255, 138, 0.6);
+}
+.pc:hover .pc-chip-status .pc-chip-live::after, .pc:hover .pc-chip-play .pc-chip-live::after { animation: pc-ping 1.4s ease-out infinite; }
+@keyframes pc-ping { to { box-shadow: 0 0 0 7px rgba(109, 255, 138, 0); } }
+.pc-chip-live svg { width: 8px; height: 8px; opacity: 0; transition: opacity 0.2s ease; }
+.pc-chip-play { color: #b8ffc6; border-color: rgba(109, 255, 138, 0.35); background: rgba(109, 255, 138, 0.08); }
+.pc-chip-play::before { background: #6dff8a; }
+.pc-chip-play:hover .pc-chip-live, .pc-chip-play:focus-visible .pc-chip-live { width: 16px; height: 16px; background: #0a0b14; color: #6dff8a; }
+.pc-chip-play:hover .pc-chip-live svg, .pc-chip-play:focus-visible .pc-chip-live svg { opacity: 1; }
+.pc-chip-play:hover .pc-chip-live::after { animation: none; }
+.pc-chip-status:not(.is-live) .pc-chip-live { background: color-mix(in srgb, var(--pj-a) 80%, #fff); }
+.pc-chip-status:not(.is-live) .pc-chip-live::after { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pj-a) 60%, transparent); }
+
+.pc-title { margin: 2px 0 0; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: #fff; }
 .pc-desc {
-  margin: 0; font-size: 13px; line-height: 1.65; color: var(--pj-muted);
+  margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(238, 240, 247, 0.74);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-/* Role and Stack: a small icon heading over a row of tags. The role tags carry
-   the card's accent; the stack tags stay neutral so the two read apart. */
-.pc-spec { display: grid; gap: 12px; margin: auto 0 0; padding: 16px 0 0; }
-.pc-spec dt {
-  display: flex; align-items: center; gap: 7px;
-  margin-bottom: 7px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-}
-.pc-spec dt svg {
-  width: 14px; height: 14px;
-  fill: none; stroke: var(--pj-a); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-}
-.pc-spec dd { margin: 0; }
-.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.pc-tags li {
-  padding: 4px 10px; border-radius: 999px;
-  font-size: 11px; font-weight: 600; line-height: 1.35;
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.pc-tags-role li {
-  color: color-mix(in srgb, var(--pj-a) 70%, #fff);
-  background: color-mix(in srgb, var(--pj-a) 10%, transparent);
-  border-color: color-mix(in srgb, var(--pj-a) 30%, transparent);
-}
 
-.pc-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 16px; padding: 14px 22px 16px;
-  border-top: 1px solid var(--pj-border);
+/* Stack tags, coloured by what each tool is (see the legend under the bar). */
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 6px 0 0; list-style: none; }
+.st-code { --c: var(--st-code); } .st-data { --c: var(--st-data); }
+.st-platform { --c: var(--st-platform); } .st-ai { --c: var(--st-ai); }
+.st-tools { --c: var(--st-tools); } .st-fair { --c: var(--st-fair); }
+.st-design { --c: var(--st-design); } .st-other { --c: var(--st-other); }
+.pc-tags li {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; line-height: 1.3;
+  color: color-mix(in srgb, var(--c) 78%, #fff);
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
 }
-.pc-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--pj-a); }
-.pc-cta i { font-style: normal; transition: transform 0.3s ease; }
-.pc:hover .pc-cta i { transform: translateX(5px); }
-.pc-play {
-  position: relative; z-index: 2;
-  padding: 8px 15px; border-radius: 999px;
-  font: 800 12px 'Montserrat', sans-serif; text-decoration: none;
-  color: #0a0b14; background: var(--pj-a);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.pc-play:hover { transform: scale(1.05); box-shadow: 0 0 22px color-mix(in srgb, var(--pj-a) 60%, transparent); }
-.pc-play:focus-visible, .px-row-play:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pc-tags li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: none; }
+.px-row-play:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── Index ── */
+@keyframes px-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .px-index { --cols: 56px minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.3fr) 130px; position: relative; }
 .px-index-head {
   display: grid; grid-template-columns: var(--cols); gap: 16px;
@@ -637,15 +610,11 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
   /* Not sticky here, and `top` would push a relative bar down over the
      heading under it, so it goes too. */
   .px-bar { position: relative; top: auto; z-index: 1; }
-  .px-spot-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .px-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .px-index { --cols: 48px minmax(0, 1.6fr) minmax(0, 0.9fr) 110px; }
   .px-index-head span:nth-child(4), .px-row-tags { display: none; }
 }
 @media (max-width: 900px) {
-  .px-spot-stage { grid-template-columns: minmax(0, 1fr); }
-  .px-spot-media::after { display: none; }
-  .px-spot-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .px-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
   .px-chips::-webkit-scrollbar { display: none; }
   .px-chip-btn { flex: none; }
@@ -665,19 +634,11 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
   .px-row-thumb { display: block; width: 92px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
   .px-peek { display: none; }
 }
-@media (max-width: 768px) {
-  .px-h, .px-spot { display: none; }
-}
 @media (max-width: 600px) {
-  .px-spot-copy { padding: 22px 20px; }
-  .px-facts { grid-template-columns: minmax(0, 1fr); }
-  .px-facts div { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .px-facts dd { text-align: right; }
-  .px-spot-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 210px; overflow-x: auto; scrollbar-width: none; }
-  .px-spot-rail::-webkit-scrollbar { display: none; }
   .px-gallery { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .pc-body { padding: 18px 18px 0; }
-  .pc-foot { padding: 12px 18px 14px; }
+  .pc { padding: 10px 10px 18px; gap: 14px; }
+  .pc-body { padding: 0 6px; }
+  .pc-title { font-size: 20px; }
   .px-view button { padding: 0 12px; }
   .px-view-label { display: none; }
   .px-chapter-head, .px-chapter-head-sm { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
@@ -688,8 +649,9 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
   .px-row-thumb { width: 76px; }
   .px-row-arrow { display: none; }
 }
-@media (hover: none) { .px-peek { display: none; } }
+@media (hover: none) { .px-peek { display: none; } .pc-go { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .pc, .px-row, .px-spot-copy, .pc-status-play::before { animation: none; }
-  .px-spot-media img, .pc, .pc-media img { transition: none; }
+  .pc, .pc *, .px-row, .pc:hover .pc-chip-live::after { animation: none; }
+  .pc, .pc-media img, .pc-go, .pc-chip, .pc-chip::before, .pc-chip-ico, .pc-chip-go, .pc-chip-live { transition: none; }
+  .pc:hover { transform: none; }
 }

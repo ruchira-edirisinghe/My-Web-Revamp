@@ -5,6 +5,7 @@ import StandardShell from '@/components/StandardShell';
 import { initProjects } from '@/lib/scripts/projects';
 import { Icon } from '@/components/ui/Icon';
 import { DEVELOPMENT_PROJECTS, type DevelopmentProject } from '@/components/pages/developmentProjects';
+import { whenRevealed } from '@/lib/cosmic/controller';
 
 /**
  * How many covers are fetched up front: the featured row plus the first row
@@ -41,15 +42,6 @@ type Platform = 'all' | 'mobile';
 
 const isMobile = (p: DevelopmentProject) => p.cat.split(' ').includes('mobile');
 
-/** The spotlight: one live product, one design study, one Unity game, one web game. */
-const SPOTLIGHT: { href: string; kicker: string; facts: [string, string][] }[] = [
-  { href: '/projects/development/catalogie', kicker: 'Live product · Ongoing', facts: [['Role', 'Design + build'], ['Team', '3 people'], ['Stack', 'PERN · TypeScript']] },
-  { href: '/projects/development/747social', kicker: 'Social casino · Web + mobile', facts: [['Role', 'UI/UX design'], ['Screens', '90+ high-fidelity'], ['Themes', 'Light & dark']] },
-  { href: '/projects/development/void-armada', kicker: 'Unity 6 · Online multiplayer', facts: [['Engine', 'Unity 6 · C#'], ['Online', 'SignalR rooms'], ['AI', 'Veteran · Warlord']] },
-  { href: '/projects/development/collapse-factor', kicker: 'Playable · Blueprint Jenga cash-out', facts: [['Engine', 'Next.js · three.js'], ['Return', '97% every step'], ['Tower', '48 blocks']] },
-];
-
-const coverOf = (p: DevelopmentProject) => p.img.replace('-thumb.webp', '-card.webp');
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const matchesQuery = (p: DevelopmentProject, q: string) => {
@@ -67,127 +59,75 @@ const CAT_ICONS: Record<Cat, ReactNode> = {
   game: <><path d="M6.5 6h7A3.5 3.5 0 0 1 17 9.5l.5 3.6a1.9 1.9 0 0 1-3.3 1.5L12.5 13h-5l-1.7 1.6a1.9 1.9 0 0 1-3.3-1.5L3 9.5A3.5 3.5 0 0 1 6.5 6Z" /><path d="M7 8.3v3M5.5 9.8h3" /><circle cx="13" cy="9" r=".6" /><circle cx="14.5" cy="10.6" r=".6" /></>,
 };
 
-/* ── Spotlight carousel ────────────────────────────────────────────────────── */
-
-/** Advances when the active rail item's progress bar finishes, so pausing the
- *  bar (hover / focus) pauses the rotation with it. No auto-advance under
- *  reduced motion. */
-function Spotlight() {
-  const items = SPOTLIGHT.map((s) => ({ ...s, p: DEVELOPMENT_PROJECTS.find((x) => x.href === s.href)! })).filter((s) => s.p);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [still, setStill] = useState(false);
-  useEffect(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
-
-  const cur = items[active];
-  const kind = kindOf(cur.p);
-  const next = () => setActive((a) => (a + 1) % items.length);
-
-  return (
-    <section
-      className={`px-spot px-${kind}`}
-      aria-roledescription="carousel"
-      aria-label="Featured projects"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false); }}
-    >
-      <div className="px-spot-stage">
-        <div className="px-spot-media">
-          {items.map((s, i) => (
-            <img key={s.href} src={coverOf(s.p)} alt={i === active ? s.p.alt : ''} aria-hidden={i !== active}
-              className={i === active ? 'on' : ''} loading="eager" decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
-          ))}
-        </div>
-        <div className="px-spot-copy" key={active} aria-live={paused ? 'polite' : 'off'}>
-          <div className="px-spot-top">
-            <span className="px-chip">{KIND[kind].badge}</span>
-            <span className="px-spot-count">{pad(active + 1)} / {pad(items.length)}</span>
-          </div>
-          <span className="px-kicker">{cur.kicker}</span>
-          <h3 className="px-spot-title">{cur.p.title}</h3>
-          <p className="px-spot-desc">{cur.p.desc}</p>
-          <dl className="px-facts">
-            {cur.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-          <div className="px-actions">
-            <Link href={cur.p.href} className="px-btn">{KIND[kind].cta} <i><Icon name="ArrowRight" /></i></Link>
-            {cur.p.play && (
-              <a href={cur.p.play} target="_blank" rel="noopener" className="px-btn px-btn-ghost" aria-label={`Play ${cur.p.title} (opens in a new tab)`}>
-                <Icon name="Play" fill="currentColor" /> Play now
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-      <div className="px-spot-rail" role="tablist" aria-label="Choose a featured project">
-        {items.map((s, i) => (
-          <button key={s.href} type="button" role="tab" aria-selected={i === active}
-            className={`px-rail-item px-${kindOf(s.p)}${i === active ? ' on' : ''}`} onClick={() => setActive(i)}>
-            <img src={s.p.img} alt="" loading="eager" decoding="async" />
-            <span className="px-rail-text"><b>{s.p.title}</b><small>{KIND[kindOf(s.p)].short}</small></span>
-            <span className="px-rail-bar" aria-hidden="true">
-              {i === active && !still && (
-                <span key={active} className="run" style={{ animationPlayState: paused ? 'paused' : 'running' }} onAnimationEnd={next} />
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ── Gallery card ──────────────────────────────────────────────────────────── */
 
-/** "UI/UX Designing & Development" reads as a role, not a skill list. */
-const roleOf = (p: DevelopmentProject) => p.tag.replace(/Designing/g, 'Design').replace(/ \+ /g, ' · ');
+/** What each stack tag is, so its colour says it at a glance. Anything not
+ *  listed (a new tool) shows in the neutral "other" colour until it's added. */
+type StackKind = 'code' | 'data' | 'platform' | 'ai' | 'tools' | 'fair' | 'design' | 'other';
+const STACK_KINDS: { id: StackKind; label: string }[] = [
+  { id: 'code', label: 'Framework & language' },
+  { id: 'data', label: 'Data & network' },
+  { id: 'platform', label: 'Platform' },
+  { id: 'ai', label: 'AI' },
+  { id: 'tools', label: 'Tools & pipeline' },
+  { id: 'fair', label: 'Fairness & security' },
+  { id: 'design', label: 'Design' },
+  { id: 'other', label: 'Project' },
+];
+const STACK_KIND_LABEL = Object.fromEntries(STACK_KINDS.map((k) => [k.id, k.label])) as Record<StackKind, string>;
+const STACK: Record<string, StackKind> = Object.fromEntries(([
+  ['code', ['Unity 6', 'Unity', 'C#', 'React', 'React.js', 'Vue.js', 'Kotlin', 'Compose', 'three.js', 'TypeScript', 'TS', 'Next.js', 'Express 5', 'Rust', 'Node.js', 'Django', 'Glance Widgets']],
+  ['data', ['PostgreSQL', 'SignalR', 'SignalR Arenas', 'WebSocket', 'WebSockets', 'OpenStreetMap', 'Open Data', 'Online Multiplayer', 'Shared Table']],
+  ['platform', ['Android', 'IME', 'WebGL', 'Web', 'Web + Mobile', 'Windows', 'macOS', 'Netlify', 'Live Website', 'Web Portal', 'OBS Overlays']],
+  ['ai', ['Gemini AI', 'Machine Learning', 'Monte Carlo AI', 'Alpha-Beta AI']],
+  ['tools', ['Figma', 'Blender Pipeline', 'Procedural Blender', 'Custom Shaders', 'Synthesised Audio', 'Rope Physics', 'Zero Image Files', 'Herdr']],
+  ['fair', ['HMAC Fairness', 'SHA-256 Fairness', 'Provably Fair', 'Commit-Reveal', 'Derived Paytable', 'Security']],
+  ['design', ['UI/UX', 'Research', 'Dark + Light']],
+] as [StackKind, string[]][]).flatMap(([k, list]) => list.map((t) => [t, k])));
+const stackKind = (t: string): StackKind => STACK[t] ?? 'other';
+const stackOf = (p: DevelopmentProject) => p.tags.flatMap((t) => t.split(' · '));
 
 /**
- * Cover → what it is → who did what with which tools →
- * what you can do next. Every card answers the same questions in the same
- * place, so a row can be scanned across as easily as one card read down.
+ * Ambient poster: the cover, blurred, is the card's own backdrop, and the
+ * cover itself sits on it in full - nothing is laid over the banner except the
+ * go-ring, and that only on hover. Above the title, the kind chip filters the
+ * page to that kind and a playable game's chip starts it; under the
+ * description the stack tags are coloured by what each tool is.
  */
-function Card({ p, i }: { p: DevelopmentProject; i: number }) {
+function Card({ p, onKind }: { p: DevelopmentProject; onKind: (k: Kind) => void }) {
   const kind = kindOf(p);
   return (
-    <article className={`pc pc-${kind} px-${kind}`} style={{ '--i': i } as CSSProperties}>
+    <article className={`pc pc-${kind} px-${kind}`} data-rv-off="" style={{ '--img': `url(${p.img})` } as CSSProperties}>
       <div className="pc-media">
         <img src={p.img} alt={p.alt} loading={p.idx < EAGER_CARDS ? 'eager' : 'lazy'} decoding="async" />
-        <span className="pc-kind"><i aria-hidden="true" />{KIND[kind].badge}</span>
-        {(p.play || p.status) && (
-          <span className={`pc-status${p.play ? ' pc-status-play' : ''}`}>{p.play ? 'Playable' : p.status}</span>
-        )}
       </div>
+      <span className="pc-go" aria-hidden="true"><Icon name="ArrowUpRight" /></span>
       <div className="pc-body">
-        <p className="pc-eyebrow">{p.label}</p>
+        <div className="pc-chips">
+          <button type="button" className="pc-chip pc-chip-kind" onClick={() => onKind(kind)}
+            aria-label={`Show all ${KIND[kind].label}`} title={`Show all ${KIND[kind].label}`}>
+            <svg className="pc-chip-ico" viewBox="0 0 20 20" aria-hidden="true">{CAT_ICONS[kind]}</svg>
+            <span>{KIND[kind].badge}</span>
+            <svg className="pc-chip-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" /></svg>
+          </button>
+          {p.play ? (
+            <a href={p.play} target="_blank" rel="noopener" className="pc-chip pc-chip-play" aria-label={`Play ${p.title} (opens in a new tab)`}>
+              <span className="pc-chip-live" aria-hidden="true"><Icon name="Play" fill="currentColor" /></span>Playable
+            </a>
+          ) : p.status && (
+            <span className={`pc-chip pc-chip-status${p.status === 'Live' ? ' is-live' : ''}`}>
+              <span className="pc-chip-live" aria-hidden="true" />{p.status}
+            </span>
+          )}
+        </div>
         <h3 className="pc-title"><Link href={p.href} className="px-stretch">{p.title}</Link></h3>
         <p className="pc-desc">{p.desc}</p>
-        <dl className="pc-spec">
-          <div>
-            <dt>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" /><path d="M3.8 17c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2" /></svg>
-              Role
-            </dt>
-            <dd><ul className="pc-tags pc-tags-role">{roleOf(p).split(' · ').map((r) => <li key={r}>{r}</li>)}</ul></dd>
-          </div>
-          <div>
-            <dt>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 17 6.4 10 10 3 6.4Z" /><path d="m3 10 7 3.6 7-3.6" /><path d="m3 13.6 7 3.6 7-3.6" /></svg>
-              Stack
-            </dt>
-            <dd><ul className="pc-tags">{p.tags.flatMap((t) => t.split(' · ')).map((t) => <li key={t}>{t}</li>)}</ul></dd>
-          </div>
-        </dl>
-      </div>
-      <div className="pc-foot">
-        <span className="pc-cta" aria-hidden="true">{KIND[kind].cta} <i><Icon name="ArrowRight" /></i></span>
-        {p.play && (
-          <a href={p.play} target="_blank" rel="noopener" className="pc-play" aria-label={`Play ${p.title} (opens in a new tab)`}>
-            <Icon name="Play" fill="currentColor" /> Play
-          </a>
-        )}
+        <ul className="pc-tags" aria-label="Built with">
+          {stackOf(p).map((t) => {
+            const k = stackKind(t);
+            return <li key={t} className={`st-${k}`} title={STACK_KIND_LABEL[k]}>{t}</li>;
+          })}
+        </ul>
       </div>
     </article>
   );
@@ -238,8 +178,47 @@ function IndexList({ items }: { items: DevelopmentProject[] }) {
   );
 }
 
-function Results({ items, index }: { items: DevelopmentProject[]; index: boolean }) {
-  return index ? <IndexList items={items} /> : <div className="px-gallery">{items.map((p, i) => <Card key={p.href} p={p} i={i} />)}</div>;
+/**
+ * Cards rise in as they scroll into view, those arriving together one after
+ * another. The site-wide ScrollReveal leaves them alone (data-rv-off) so this
+ * can also animate the new set after a filter change. On the page's first
+ * render (`ready` still false) the cards already on screen stay as they are,
+ * unless the intro or a page transition covers the page: then they come in as
+ * it lifts.
+ */
+function useCardReveal(box: React.RefObject<HTMLDivElement | null>, key: string, ready: boolean) {
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const html = document.documentElement;
+    const covered = ['intro', 'pt-busy', 'pt-cover'].some((c) => html.classList.contains(c));
+    const vh = window.innerHeight;
+    const todo = Array.from(el.querySelectorAll<HTMLElement>('.pc')).filter((c) => {
+      if (c.dataset.pc === 'in' || c.dataset.pc === 'shown') return false;
+      if (!ready && !covered && c.getBoundingClientRect().top < vh * 0.96) { c.dataset.pc = 'shown'; return false; }
+      c.dataset.pc = 'wait';
+      return true;
+    });
+    if (!todo.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, n) => {
+        const c = e.target as HTMLElement;
+        io.unobserve(c);
+        c.style.setProperty('--pc-d', `${Math.min(n, 5) * 90}ms`);
+        c.dataset.pc = 'in';
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    const unwait = whenRevealed(() => todo.forEach((c) => io.observe(c)));
+    return () => { unwait(); io.disconnect(); };
+  }, [box, key]);
+}
+
+function Results({ items, index, ready, onKind }: { items: DevelopmentProject[]; index: boolean; ready: boolean; onKind: (k: Kind) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useCardReveal(box, `${index}|${items.map((p) => p.href).join()}`, ready);
+  return index
+    ? <IndexList items={items} />
+    : <div ref={box} className="px-gallery">{items.map((p) => <Card key={p.href} p={p} onKind={onKind} />)}</div>;
 }
 
 /* ── Page ──────────────────────────────────────────────────────────────────── */
@@ -256,6 +235,10 @@ export default function DevelopmentProjectsClient() {
   const [stuck, setStuck] = useState(false);
 
   useEffect(() => initProjects(), []);
+  // Past the first render: galleries mounted from now on (a filter or layout
+  // change) animate every card in, on screen or not.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   // The glowing pill behind the active type chip slides to whichever chip is
   // on. Measured after layout, and again on resize because chip widths follow
@@ -405,9 +388,6 @@ export default function DevelopmentProjectsClient() {
           </div>
         </header>
 
-        <h2 className="pj-section-h px-h">Spotlight</h2>
-        <Spotlight />
-
         <div ref={resultsTop} className="px-anchor" />
         <div className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
           <div className="px-bar-status">
@@ -460,7 +440,7 @@ export default function DevelopmentProjectsClient() {
                 </div>
                 <span className="px-chapter-count">{byKind[k.id].length} projects</span>
               </header>
-              <Results items={byKind[k.id]} index={index} />
+              <Results items={byKind[k.id]} index={index} ready={ready} onKind={jumpTo} />
             </section>
           ))
         ) : results.length ? (
@@ -484,7 +464,7 @@ export default function DevelopmentProjectsClient() {
                 <span className="px-chapter-count">{results.length} projects</span>
               </div>
             </header>
-            <Results items={results} index={index} />
+            <Results items={results} index={index} ready={ready} onKind={jumpTo} />
           </section>
         ) : (
           <div className="pj-empty">
