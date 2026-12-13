@@ -10,7 +10,7 @@ import data from '@/components/about/github-stats.json';
 
 /* About: life on GitHub. Six stat tiles and the contribution calendar, for all
    time or one year at a time. The numbers come from a snapshot made at build
-   time (scripts/github-stats.mjs), since the page can't call GitHub itself.
+   time from the same feed as my GitHub profile README (scripts/github-stats.mjs).
    Styles: styles/about/github.css (.gh-). */
 
 type Year = { total: number; prs: number; issues: number; repos: number; start: string; days: number[] };
@@ -149,7 +149,7 @@ export default function AboutGithub() {
   const tiles: Tile[] = all
     ? [
         { key: 'c', label: 'Lifetime contributions', value: data.totals.contributions, icon: Activity, c: '#5ce0ff' },
-        { key: 'r', label: 'Public repositories', value: data.totals.repos, icon: FolderGit2, c: '#a78bfa' },
+        { key: 'r', label: 'Repositories', value: data.totals.repos, icon: FolderGit2, c: '#a78bfa' },
         { key: 's', label: 'Stars earned', value: data.totals.stars, icon: Star, c: '#ffcc66' },
         { key: 'p', label: 'Pull requests', value: data.totals.prs, icon: GitPullRequest, c: '#4ade80' },
         { key: 'i', label: 'Issues opened', value: data.totals.issues, icon: CircleDot, c: '#ff7ab6' },
