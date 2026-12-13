@@ -1,0 +1,2 @@
+/projects/web /projects/development/ 301
+/projects/web/* /projects/development/:splat 301

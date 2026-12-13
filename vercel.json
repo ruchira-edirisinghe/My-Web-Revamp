@@ -56,5 +56,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/projects/web",
+      "destination": "/projects/development/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/web/:path*",
+      "destination": "/projects/development/:path*",
+      "permanent": true
+    }
   ]
 }
