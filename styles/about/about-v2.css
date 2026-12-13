@@ -113,14 +113,13 @@
   box-shadow: inset 0 0 50px rgba(8, 9, 26, 0.7), 0 0 60px rgba(120, 100, 255, 0.2);
   -webkit-mask: linear-gradient(180deg, #000 60%, transparent 92%); mask: linear-gradient(180deg, #000 60%, transparent 92%);
 }
-/* The painting, shaded down so the photo keeps the focus, turning slowly
-   (the fade at the disc's foot stays put). */
+/* The artwork, shaded a little at the rim so the portrait stays in front,
+   turning slowly (the fade at the disc's foot stays put). */
 .ab-halo-core::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(8, 9, 26, 0.38) 35%, rgba(8, 9, 26, 0.72) 100%),
-    url('/Images/about/halo-paint.webp') center / cover no-repeat;
-  filter: saturate(0.8);
+    radial-gradient(circle, transparent 45%, rgba(8, 9, 26, 0.45) 100%),
+    url('/Images/about/halo-art.webp') center / cover no-repeat;
   animation: ab-spin 90s linear infinite;
 }
 /* A rim of light running round the disc. It's a ring, so spinning the
