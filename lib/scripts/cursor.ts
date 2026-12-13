@@ -40,18 +40,34 @@ export function initCursor(bag: Bag, hoverSel: string = HOVER, states: CursorSta
   const fine = window.matchMedia('(pointer: fine)');
   if (!fine.matches) return;
 
+  // The ring is moved and sized by the compositor (transform only), which
+  // stretches whatever was drawn rather than redrawing it. So it's drawn at the
+  // largest size it ever grows to (MAX times SIZE) and scaled down from there:
+  // growing over a link or the home photo then stays sharp instead of smearing
+  // a 52 px drawing, label included.
+  const MAX = Math.max(1.4, ...states.map((s) => s.scale));
+  const BOX = SIZE * MAX;
   const ring = document.createElement('div');
   ring.className = 'cursor-ring';
   ring.setAttribute('aria-hidden', 'true');
   Object.assign(ring.style, {
-    position: 'fixed', left: '0', top: '0', width: SIZE + 'px', height: SIZE + 'px',
+    position: 'fixed', left: '0', top: '0', width: BOX + 'px', height: BOX + 'px',
     borderRadius: '50%', pointerEvents: 'none', zIndex: Z,
+    opacity: '0', transition: 'opacity 0.3s ease', willChange: 'transform',
+    transform: 'translate3d(-400px, -400px, 0)',
+  } as Partial<CSSStyleDeclaration>);
+  // The ring as designed at SIZE, enlarged to BOX. A plain transform inside the
+  // ring's layer is painted at full resolution, so this costs nothing in sharpness.
+  const face = document.createElement('div');
+  face.className = 'cursor-face';
+  Object.assign(face.style, {
+    position: 'absolute', left: '0', top: '0', width: SIZE + 'px', height: SIZE + 'px',
+    borderRadius: '50%', transform: `scale(${MAX})`, transformOrigin: '0 0',
     border: '1.5px solid rgba(225, 240, 255, 0.55)',
     background: 'radial-gradient(circle, rgba(200, 230, 255, 0.03) 55%, rgba(150, 200, 255, 0.09) 100%)',
     boxShadow: '0 0 16px rgba(120, 180, 255, 0.12), inset 0 0 6px rgba(255, 255, 255, 0.07)',
-    opacity: '0', transition: 'opacity 0.3s ease', willChange: 'transform',
-    transform: 'translate3d(-200px, -200px, 0)',
   } as Partial<CSSStyleDeclaration>);
+  ring.appendChild(face);
   // The bright specular arc across its top-left, as the canvas ring had.
   const shine = document.createElement('span');
   Object.assign(shine.style, {
@@ -59,14 +75,14 @@ export function initCursor(bag: Bag, hoverSel: string = HOVER, states: CursorSta
     border: '2px solid transparent', borderTopColor: 'rgba(255, 255, 255, 0.6)',
     transform: 'rotate(-48deg)',
   } as Partial<CSSStyleDeclaration>);
-  ring.appendChild(shine);
+  face.appendChild(shine);
   const label = document.createElement('span');
   Object.assign(label.style, {
     position: 'absolute', inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center',
     color: '#fff', font: '700 5.2px Montserrat, sans-serif', letterSpacing: '0.04em',
     textShadow: '0 1px 6px rgba(0, 0, 0, 0.9)', opacity: '0', transition: 'opacity 0.2s ease',
   } as Partial<CSSStyleDeclaration>);
-  ring.appendChild(label);
+  face.appendChild(label);
   document.body.appendChild(ring);
   bag.add(() => ring.remove());
   // The home page's markup has no dot (its canvas used to paint one).
@@ -90,7 +106,7 @@ export function initCursor(bag: Bag, hoverSel: string = HOVER, states: CursorSta
   let active: CursorState | undefined;
 
   const place = () => {
-    ring.style.transform = `translate3d(${rx - SIZE / 2}px, ${ry - SIZE / 2}px, 0) scale(${scale})`;
+    ring.style.transform = `translate3d(${rx - BOX / 2}px, ${ry - BOX / 2}px, 0) scale(${scale / MAX})`;
   };
   const tick = (now: number) => {
     raf = 0;

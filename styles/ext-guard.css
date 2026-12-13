@@ -131,7 +131,7 @@ a.xg-btn { text-decoration: none; }
 
 /* While a popup is open the custom cursor (lib/scripts/cursor.ts, drawn on
    top of everything) gets brighter, so it stands out against the card. */
-body:has(.xg) .cursor-ring {
+body:has(.xg) .cursor-face {
   border: 2px solid rgba(255, 255, 255, 0.95) !important;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 18px rgba(140, 200, 255, 0.45) !important;
 }
