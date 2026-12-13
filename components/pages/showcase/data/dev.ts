@@ -553,6 +553,117 @@ export const DEV: DevProject[] = [
       'Some work is best shown at a distance: describing the problem and the guarantees, not the mechanism.',
     ],
   },
+  /* ──────────────────────────────── ZENDR ──────────────────────────────── */
+  {
+    kind: 'dev',
+    slug: 'zendr',
+    title: 'Zendr',
+    tagline: 'A calm home for your terminals and coding agents, built on Herdr and reshaped around the way I work: every session in one list, a drawer that says who needs you, and a code reviewer beside the agent writing the code.',
+    kicker: 'Desktop + Android App · Built on Herdr',
+    cover: '/Images/projects/zendr/cover.webp',
+    accent: '#3ddc6e',
+    accent2: '#e3814f',
+    facts: [
+      { label: 'Role', value: 'Product · UI design · Engineering' },
+      { label: 'Base', value: 'Herdr (Apache 2.0), customised' },
+      { label: 'Platforms', value: 'Windows x64 + ARM64 · macOS · Android' },
+      { label: 'Stack', value: 'Rust · mods in JS · Kotlin (Android)' },
+      { label: 'Version', value: 'v0.2.3 · Nov 2026' },
+      { label: 'Licence', value: 'Open source · Apache 2.0' },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/ruchira-edirisinghe/zendr' },
+      { label: 'Download', href: 'https://github.com/ruchira-edirisinghe/zendr/releases/latest' },
+      { label: 'Herdr', href: 'https://herdr.dev' },
+    ],
+    overview: [
+      'Zendr is built on Herdr. I took the Herdr desktop app as the core, the part that does the hard work of keeping terminals alive in a background core, tracking agent status and running a mod system on a GPU-rendered UI, and then changed it to suit the way I work: a new name and face, my own panels and layouts, and the features I kept wishing it had.',
+      'You start three Claude Code sessions, a Codex run and a dev server, and an hour later one agent is waiting on a question in a tab you forgot about. Zendr shows all of it at a glance. The sidebar lists every session and what it’s doing, the toolbar counts who needs you, and one click takes you there. Beside the terminals sit a VS Code-style explorer and code view for reviewing what the agent changed, a source control graph, and an Android app to answer your agents from your phone.',
+    ],
+    problem: [
+      { icon: 'Bot', title: 'Agents wait in silence', text: 'An agent that stops to ask a question just sits there. With several running, the one that needs you is easy to miss for an hour.' },
+      { icon: 'Code', title: 'Reviewing means switching apps', text: 'Checking what an agent changed meant jumping to an editor or a diff tool and back. The review belongs right next to the agent.' },
+      { icon: 'Settings', title: 'A great core, not my workflow', text: 'Herdr already kept terminals alive and knew what agents were doing. What I wanted was its engine with my own layout, panels and habits on top.' },
+      { icon: 'Smartphone', title: 'Away from the desk', text: 'Long agent runs finish or ask for permission while you’re away, and there was no good way to answer from a phone.' },
+    ],
+    features: [
+      { icon: 'LayoutDashboard', title: 'The Sessions list', text: 'Every space and session in one sidebar, each saying what it is, what it’s doing in one line read from its screen, and whether it needs you, with the ports and pull request of each space.' },
+      { icon: 'Bell', title: 'Notifications drawer', text: 'What needs you is pinned at the top with Go to it and Dismiss, and everything else follows as a quiet timeline grouped by day, with do not disturb.' },
+      { icon: 'Code', title: 'A code view beside the agent', text: 'A VS Code-style explorer with changed files on top, tabs, Review mode with changes inline and a real editor that asks whose version wins if the agent edits the same file.' },
+      { icon: 'History', title: 'Source control graph', text: 'Each commit on its branch line with merges, forks and branch pills. Click a commit for its files and a file for that commit’s change.' },
+      { icon: 'Search', title: 'One search for everything', text: 'Alt Space searches sessions, files, commands, settings and notifications, and Ctrl F searches the code across the repo.' },
+      { icon: 'Zap', title: 'Warp-style tools', text: 'Command suggestions from your own history, command search, workflows with placeholders, Ask AI and launch configurations that bring your agents back tomorrow.' },
+      { icon: 'Blocks', title: 'Add-ons and themes', text: 'Arrange the blocks by drag and drop, use your VS Code colour themes, and switch on any of 47 community add-ons from the Herdr gallery.' },
+      { icon: 'Smartphone', title: 'Zendr on your phone', text: 'An Android app that lists every session, buzzes when an agent needs you, shows the terminal and turns an agent’s questions into buttons, over Tailscale.' },
+    ],
+    screens: [
+      {
+        label: 'Zendr on Windows',
+        orientation: 'landscape',
+        shots: shots('/Images/projects/zendr', [
+          ['code', 'The explorer and code review beside Claude Code'],
+          ['agent', 'A Claude Code session in the work area'],
+          ['notifications', 'The notifications drawer'],
+          ['graph', 'The source control graph'],
+          ['palette', 'The command palette'],
+          ['settings', 'Settings - appearance'],
+          ['win98', 'The Windows 98 layout'],
+        ]),
+      },
+    ],
+    architecture: {
+      summary: 'Zendr keeps Herdr’s architecture and builds on top of it. Herdr’s background core owns the terminals, so they keep running when the window closes, and the desktop app draws the UI and loads mods. Zendr is that desktop app with a new face and a set of its own mods, layouts and settings, plus a separate Android companion.',
+      parts: [
+        { icon: 'Server', title: 'Herdr core', text: 'The background core (hc) keeps every terminal and agent alive on Microsoft’s ConPTY, so closing or updating the app never kills a running session.' },
+        { icon: 'AppWindow', title: 'The desktop app', text: 'Herdr’s GPU-rendered desktop app, renamed and reskinned as Zendr, with its internal names kept so Herdr setups and tools keep working.' },
+        { icon: 'Puzzle', title: 'Zendr’s mods', text: 'The Sessions list, toolbar, hub, notifications drawer, explorer, code view, graph and settings pages are mods loaded by the app, each switchable under Settings → Features.' },
+        { icon: 'LayoutGrid', title: 'Layouts', text: 'Each space remembers which panels it has open, and Arrange blocks saves your own arrangement to the layout, including fun ones like the Windows 98 look.' },
+        { icon: 'Smartphone', title: 'Android companion', text: 'The phone pairs from Settings → Phone and reaches the computer over Tailscale, an encrypted private network, so nothing on the computer is opened to the internet.' },
+        { icon: 'Package', title: 'Builds and installers', text: 'GitHub Actions builds the Windows x64 and ARM64 zips, the macOS build and the Android APK, with build attestations to prove where each came from.' },
+      ],
+    },
+    stack: [
+      { group: 'Core (from Herdr)', items: ['Rust', 'ConPTY', 'GPU-rendered UI', 'Mod system'] },
+      { group: 'Zendr', items: ['Mods (JavaScript)', 'Layouts', 'Settings pages', 'PowerShell and shell installers'] },
+      { group: 'Phone', items: ['Android (Kotlin)', 'Tailscale', 'Push alerts'] },
+      { group: 'Release', items: ['GitHub Actions', 'Build attestations', 'Windows x64 + ARM64', 'macOS'] },
+    ],
+    extras: [
+      {
+        id: 'herdr',
+        title: 'Built on Herdr',
+        lede: 'Zendr isn’t written from scratch, and it says so everywhere: it’s Herdr’s desktop app, taken as the core and changed to my own preferences.',
+        items: [
+          { icon: 'Handshake', title: 'What Herdr gives it', text: 'Terminals that keep running in a background core, agent status, spaces and tabs, the mod system and the GPU-rendered UI.' },
+          { icon: 'Paintbrush', title: 'What I changed', text: 'A new name, icon and face, my own panels and layouts, the notifications drawer, the code view, the graph, the Warp-style tools, the settings pages and the Android app.' },
+          { icon: 'Lightbulb', title: 'Inspired by', text: 'cmux for the notifications and attention rings, and Warp for command suggestions, search, workflows and launch configurations. No code from either is included.' },
+        ],
+      },
+    ],
+    challenges: [
+      { problem: 'Building on someone else’s app means every update of theirs could break my changes.', solution: 'Zendr’s features are mods and layouts on top of Herdr rather than edits inside it, and its internal names stay Herdr’s, so the core can be updated without rewriting the rest.' },
+      { problem: 'A dashboard of agents is only useful if it tells the truth about which one needs you.', solution: 'Each session’s status and one-line summary come from its own screen and its agent’s hooks, and what needs you is pinned and counted rather than lost in a feed.' },
+      { problem: 'Answering an agent from a phone usually means opening a port on your computer.', solution: 'The Android app reaches the computer over Tailscale only, paired once with a code, so nothing is exposed to the internet.' },
+    ],
+    results: {
+      metrics: [
+        { value: '3', label: 'desktop builds: Windows x64, ARM64, macOS' },
+        { value: '47', label: 'community add-ons in Settings' },
+        { value: '1', label: 'Android companion app' },
+        { value: 'Apache 2.0', label: 'licence, the same as Herdr' },
+      ],
+      points: [
+        'A desktop app I use every day to run several coding agents side by side, with review and source control beside them.',
+        'Released for Windows (x64 and ARM64), macOS and Android, built and attested by GitHub Actions.',
+        'Credits Herdr, cmux and Warp plainly, and keeps Herdr’s licence and names.',
+      ],
+    },
+    learned: [
+      'Starting from a strong core and shaping it to my own workflow got me much further than starting from scratch.',
+      'Changes built as mods on top of a project age much better than edits inside it.',
+      'Attention is the scarce resource when running agents, so the UI should spend its space on who needs you.',
+    ],
+  },
   /* ──────────────────────────────── MERGIO ───────────────────────────────── */
   {
     kind: 'dev',
