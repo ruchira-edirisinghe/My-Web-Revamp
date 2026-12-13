@@ -383,7 +383,7 @@ export default function ExperienceClient() {
     <StandardShell
       active="experience"
       dataPage="experience"
-      tagline={<>Exploring the journey of<br className="tagline-br" /><span className="tagline-name">Ruchira Edirisinghe</span></>}
+      tagline={<>Exploring the journey of<br className="tagline-br" /> <span className="tagline-name">Ruchira Edirisinghe</span></>}
     >
       <main className="page xp">
         {/* ══ HERO ══ */}
