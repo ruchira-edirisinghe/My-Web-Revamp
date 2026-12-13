@@ -29,7 +29,7 @@ const ROLES: Role[] = [
   {
     co: 'Trex Labs', role: 'UI/UX Consultant', from: '2025 Dec', to: '2026 Nov', place: 'Nugegoda, Sri Lanka',
     logo: 'trexlabs.webp', c: '#8cd2ff', tags: ['Part time'],
-    desc: <>For a year I worked part time with Trex Labs on InsiderHub, a social media platform, where I looked after the UI/UX from start to finish. That covered everything from mapping out how people move through the app to designing the screens themselves, with the aim of keeping it simple to use while still hitting what the platform needed to achieve.</>,
+    desc: <>For a year I worked part time with Trex Labs as their UI/UX consultant. I led the design work and advised both the design and development teams on the designs: how each screen should look and behave, and how to build it so that what shipped stayed true to the design.</>,
   },
   {
     co: 'Techwire Lanka', role: 'UI/UX Engineer', from: '2025 Aug', to: 'Present', place: 'Colombo, Sri Lanka',
