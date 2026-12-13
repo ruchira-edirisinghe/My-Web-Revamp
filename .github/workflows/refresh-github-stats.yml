@@ -1,0 +1,40 @@
+name: Refresh GitHub stats
+
+# The About page's GitHub numbers come from the profile README's stats feed,
+# which is pulled in at build time (scripts/github-stats.mjs). The feed updates
+# hourly, but the site only picks it up when it is rebuilt, so trigger a fresh
+# production deploy twice a day. 00:50 and 12:50 UTC land just after the
+# feed's hourly run at :41.
+on:
+  schedule:
+    - cron: '50 0,12 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-github-stats
+  cancel-in-progress: false
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the stats feed is reachable
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 -o stats.json \
+            https://raw.githubusercontent.com/ruchira-edirisinghe/ruchira-edirisinghe/output/stats.json
+          jq -e '.updated and .totals.contributions' stats.json > /dev/null
+          echo "Feed updated: $(jq -r .updated stats.json)"
+
+      - name: Trigger a production deploy
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl -fsS --retry 3 --retry-delay 10 -X POST "$HOOK" -o /dev/null
+          echo "Deploy requested"
