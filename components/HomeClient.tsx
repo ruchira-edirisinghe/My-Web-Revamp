@@ -86,7 +86,7 @@ export default function HomeClient() {
             <h1 className="name">Ruchira Edirisinghe</h1>
           </div>
           <div className="cta-row">
-            <button type="button" className="btn btn-outline" id="btn-explore">Explore</button>
+            <button type="button" className="btn btn-outline" id="btn-explore" aria-expanded="false" aria-controls="menu-overlay">Explore</button>
             <Link href="/projects" className="btn btn-solid" id="btn-work">
               See My Work
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -145,6 +145,7 @@ export function initScatterMenuCursor(): () => void {
   function triggerMenu() {
     overlay.classList.add('visible'); overlay.style.opacity = '1';
     closeBtn.classList.add('visible');
+    btnEx?.setAttribute('aria-expanded', 'true');
     // Move keyboard focus into the open menu (a11y: focus follows the visible UI)
     closeBtn && closeBtn.focus();
     items.forEach((item, i) => {
@@ -158,6 +159,7 @@ export function initScatterMenuCursor(): () => void {
   function closeMenu() {
     // Return focus to the control that opened the menu (a11y)
     if (btnEx && typeof btnEx.focus === 'function') btnEx.focus();
+    btnEx?.setAttribute('aria-expanded', 'false');
     const total = items.length;
     items.forEach((item, i) => {
       item.style.animation = 'none';
