@@ -29,6 +29,15 @@ let away    = false;                        // paused only because the page is h
 let fadeRaf = 0;                            // active volume-fade rAF handle
 const listeners = new Set<(playing: boolean) => void>();
 
+// sessionStorage throws when site data is blocked (some private modes, strict
+// cookie settings), and the music has to keep working without it.
+function readStore(key: string): string | null {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+}
+function writeStore(key: string, value: string) {
+  try { sessionStorage.setItem(key, value); } catch {}
+}
+
 /** True while the track is audibly playing - drives the spectrum + button glow. */
 export function isAmbientPlaying(): boolean {
   return !!audio && !muted && !audio.paused;
@@ -52,8 +61,8 @@ function getAudio(): HTMLAudioElement {
 
   // Restore the persisted state (only meaningful on a hard reload / deep-link;
   // during SPA navigation this element is reused untouched).
-  muted = sessionStorage.getItem(MUTED_KEY) === 'true';
-  const savedTime = parseFloat(sessionStorage.getItem(TIME_KEY) || '0');
+  muted = readStore(MUTED_KEY) === 'true';
+  const savedTime = parseFloat(readStore(TIME_KEY) || '0');
   if (savedTime > 0) {
     const seek = () => { try { audio!.currentTime = savedTime; } catch {} };
     if (audio.readyState >= 1) seek();
@@ -64,8 +73,8 @@ function getAudio(): HTMLAudioElement {
   // listeners intentionally live for the app's lifetime (the element must too).
   const save = () => {
     if (!audio) return;
-    sessionStorage.setItem(TIME_KEY, String(audio.currentTime));
-    sessionStorage.setItem(MUTED_KEY, String(muted));
+    writeStore(TIME_KEY, String(audio.currentTime));
+    writeStore(MUTED_KEY, String(muted));
   };
   window.addEventListener('pagehide', save);
   window.addEventListener('beforeunload', save);
@@ -142,11 +151,11 @@ export function toggleAmbient() {
   const a = getAudio();
   if (isAmbientPlaying()) {
     muted = true;
-    sessionStorage.setItem(MUTED_KEY, 'true');
+    writeStore(MUTED_KEY, 'true');
     fadeTo(0, 600, true);
   } else {
     muted = false;
-    sessionStorage.setItem(MUTED_KEY, 'false');
+    writeStore(MUTED_KEY, 'false');
     a.play().then(() => fadeTo(MUSIC_VOLUME, 600)).catch(() => {});
   }
   notify();
