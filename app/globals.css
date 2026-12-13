@@ -584,3 +584,7 @@ a:hover > .nav-logo, a:focus-visible > .nav-logo,
 .mobile-logo-link:hover > .mobile-logo, .mobile-logo-link:focus-visible > .mobile-logo {
   filter: drop-shadow(0 0 8px rgba(0, 214, 235, 0.55)) drop-shadow(0 0 2px rgba(0, 214, 235, 0.4));
 }
+
+/* The footer signs off with the RE mark before the copyright line. */
+.copyright { display: inline-flex; align-items: center; gap: 10px; }
+.copyright-mark { height: 16px; width: auto; flex: none; opacity: 0.75; }
