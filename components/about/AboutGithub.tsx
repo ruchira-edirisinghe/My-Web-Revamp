@@ -35,20 +35,12 @@ const ALL_DAYS: Day[] = YEAR_KEYS.slice().reverse().flatMap((y) => {
 });
 
 function streaks(days: Day[]) {
-  let best = 0, run = 0, top: Day | null = null;
+  let best = 0, run = 0;
   for (const d of days) {
     run = d.c > 0 ? run + 1 : 0;
     if (run > best) best = run;
-    if (d.c > 0 && (!top || d.c > top.c)) top = d;
   }
-  // The current streak may still be alive today even if today has none yet.
-  let cur = 0;
-  for (let i = days.length - 1; i >= 0; i--) {
-    if (days[i].c > 0) cur++;
-    else if (i === days.length - 1) continue;
-    else break;
-  }
-  return { best, cur, top, active: days.filter((d) => d.c > 0).length };
+  return { best, active: days.filter((d) => d.c > 0).length };
 }
 
 type Range = 'all' | string;
@@ -312,12 +304,6 @@ export default function AboutGithub() {
             <div ref={tip} className="gh-tip" role="presentation" />
           </div>
 
-          <ul className="gh-facts">
-            <li><Flame size={15} aria-hidden="true" /> Longest streak <b>{s.best} day{s.best === 1 ? '' : 's'}</b></li>
-            {s.top && <li><Star size={15} aria-hidden="true" /> Best day <b>{fmt(s.top.c)}</b> on {fmtDate(s.top.t)}</li>}
-            {all && <li><Activity size={15} aria-hidden="true" /> Current streak <b>{s.cur} day{s.cur === 1 ? '' : 's'}</b></li>}
-            <li className="gh-updated">Updated {fmtDate(TODAY)}</li>
-          </ul>
         </div>
       </div>
     </section>
