@@ -15,7 +15,7 @@
   color: rgba(255, 255, 255, 0.86);
   gap: 0;
 }
-body:has(.lb) { overflow-x: hidden; }
+body:has(.lb) { overflow-x: clip; }
 .lb .section-label { color: color-mix(in srgb, var(--g) 85%, #fff); }
 .lb h2, .lb h3 { margin: 0; }
 

@@ -27,7 +27,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      overflow-x: clip; /* clip, not hidden: hidden makes <body> a second scroll box */
       cursor: none;
     }
 

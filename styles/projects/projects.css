@@ -410,7 +410,7 @@ body[data-page="projects"] main {
    with `width: 100vw; margin-left: -50vw`. On a page with a vertical scrollbar,
    100vw is wider than the content box and triggers a horizontal scrollbar.
    Clip it - scoped via :has() so it only affects case-study routes. */
-body:has(.cs-wrap) { overflow-x: hidden; }
+body:has(.cs-wrap) { overflow-x: clip; }
 
 #hero-heading { text-align: center; margin-bottom: 30px; width: 100%; }
 
