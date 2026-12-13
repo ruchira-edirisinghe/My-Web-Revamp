@@ -321,15 +321,17 @@ function useBubbles(ref: { current: HTMLUListElement | null }) {
     ro.observe(ul);
     const move = (e: PointerEvent) => { const r = ul.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
     const leave = () => { px = py = -9999; };
+    const lift = (e: PointerEvent) => { if (e.pointerType !== 'mouse') leave(); };
     ul.addEventListener('pointermove', move, { passive: true });
     ul.addEventListener('pointerdown', move, { passive: true });
     ul.addEventListener('pointerleave', leave);
-    ul.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') leave(); });
+    ul.addEventListener('pointerup', lift);
     document.addEventListener('visibilitychange', wake);
     return () => {
       cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
       ul.removeEventListener('pointermove', move); ul.removeEventListener('pointerdown', move);
       ul.removeEventListener('pointerleave', leave);
+      ul.removeEventListener('pointerup', lift);
       document.removeEventListener('visibilitychange', wake);
     };
   }, [ref]);
