@@ -4,13 +4,13 @@ import { jsonLd } from '@/lib/jsonld';
 /**
  * schema.org data for a case study or game page: the work itself (a
  * CreativeWork by the site's Person, or a VideoGame) and its breadcrumb trail
- * (Home > Projects > Web & Games > the project), which search engines can show
+ * (Home > Projects > Development Projects > the project), which search engines can show
  * in place of the bare URL.
  */
 export default function ProjectJsonLd({ slug, name, description, kind }: {
   slug: string; name: string; description: string; kind: 'design' | 'dev' | 'game';
 }) {
-  const url = `${SITE_URL}/projects/web/${slug}/`;
+  const url = `${SITE_URL}/projects/development/${slug}/`;
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -31,7 +31,7 @@ export default function ProjectJsonLd({ slug, name, description, kind }: {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects/` },
-          { '@type': 'ListItem', position: 3, name: 'Web & Games', item: `${SITE_URL}/projects/web/` },
+          { '@type': 'ListItem', position: 3, name: 'Development Projects', item: `${SITE_URL}/projects/development/` },
           { '@type': 'ListItem', position: 4, name, item: url },
         ],
       },

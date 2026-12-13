@@ -283,7 +283,7 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
       <ProjectJsonLd slug={p.slug} name={p.title} description={p.tagline} kind={p.kind} />
       <main>
         <div className={`gs-page gs-kind-${p.kind}`} style={cssVars({ '--gs-a': p.accent, '--gs-b': p.accent2 })}>
-          <Link href="/projects/web" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
+          <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
 
           <header className="gs-hero">
             <div className="gs-hero-art" id="hero-banner">
@@ -317,7 +317,7 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
           ))}
 
           <ProjectPager items={siblings} slug={p.slug} label={KIND_LABEL[p.kind]}
-            listHref={`/projects/web/?type=${p.kind}`} />
+            listHref={`/projects/development/?type=${p.kind}`} />
         </div>
       </main>
 

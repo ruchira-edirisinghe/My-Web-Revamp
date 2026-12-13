@@ -24,7 +24,7 @@ function collectRoutes(dir: string, route: string, out: string[]) {
 function priority(route: string) {
   if (route === '/') return 1;
   if (route.split('/').length <= 3) return 0.8; // /about/, /projects/, ...
-  if (route.split('/').length === 4) return 0.7; // /projects/web/
+  if (route.split('/').length === 4) return 0.7; // /projects/development/
   return 0.6; // individual case studies
 }
 

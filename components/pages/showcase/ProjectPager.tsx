@@ -24,7 +24,7 @@ export default function ProjectPager({ items, slug, label, listHref }: {
       </header>
 
       <div className="gs-nu-grid">
-        <Link href={`/projects/web/${next.slug}`} className="gs-nu-next" style={cssVars({ '--nu-a': next.accent })}>
+        <Link href={`/projects/development/${next.slug}`} className="gs-nu-next" style={cssVars({ '--nu-a': next.accent })}>
           <img src={next.cover} alt="" loading="lazy" decoding="async" />
           <span className="gs-nu-next-body">
             <small><i aria-hidden="true" />Up next</small>
@@ -37,7 +37,7 @@ export default function ProjectPager({ items, slug, label, listHref }: {
           </span>
         </Link>
 
-        <Link href={`/projects/web/${prev.slug}`} className="gs-nu-prev" style={cssVars({ '--nu-a': prev.accent })}>
+        <Link href={`/projects/development/${prev.slug}`} className="gs-nu-prev" style={cssVars({ '--nu-a': prev.accent })}>
           <span className="gs-nu-prev-media"><img src={prev.thumb} alt="" loading="lazy" decoding="async" /></span>
           <span className="gs-nu-prev-body">
             <small>

@@ -3,6 +3,7 @@ import { type CSSProperties, type PointerEvent, useEffect, useRef } from 'react'
 import Link from 'next/link';
 import StandardShell from '@/components/StandardShell';
 import { initProjects } from '@/lib/scripts/projects';
+import { DEVELOPMENT_PROJECTS } from '@/components/pages/developmentProjects';
 
 /* Projects hub - the fork between the two halves of the portfolio, sized to
    one desktop screen. Two image panels share the width; the one under the
@@ -24,12 +25,12 @@ interface Path {
 
 const PATHS: Path[] = [
   {
-    href: '/projects/web',
-    img: '/Images/projects/web-projects.webp',
+    href: '/projects/development',
+    img: '/Images/projects/development-projects.webp',
     color: '#8cd2ff',
     label: 'Digital Systems',
-    title: ['Web Design &', 'Development'],
-    count: '31 projects',
+    title: ['Development', 'Projects'],
+    count: `${DEVELOPMENT_PROJECTS.length} projects`,
     desc: 'Websites, apps and games I’ve designed and built, with UI/UX case studies that explain how each one came together.',
     tags: ['UI/UX case studies', 'Full-stack apps', 'Unity games', 'Web games'],
     cta: 'Enter portfolio',
