@@ -14,7 +14,7 @@ export const PERSON = {
   image: '/Images/mynew.png',
   country: 'Sri Lanka',
   alumniOf: 'University of Plymouth',
-  worksFor: ['FunExtreme Technology LLC', 'Techwire Lanka', 'Trex Labs'],
+  worksFor: ['FunExtreme Technology LLC', 'Techwire Lanka'],
   knowsAbout: [
     'UI/UX Design',
     'Product Design',
