@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { NavKey } from './Navbar';
+import MobileMenuFocus from './MobileMenuFocus';
 
 /**
  * Mobile top bar (music + logo + hamburger) and the slide-in mobile menu panel.
@@ -56,6 +57,7 @@ export default function MobileMenu({ active = null }: { active?: NavKey }) {
           </svg>
         </button>
       </div>
+      <MobileMenuFocus />
     </>
   );
 }

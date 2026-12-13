@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { initComingSoon } from '@/lib/scripts/comingsoon';
 import ScrollTop from '@/components/ScrollTop';
 import Preloader from '@/components/Preloader';
+import MobileMenuFocus from '@/components/MobileMenuFocus';
 
 /**
  * Standalone "Coming Soon" page. Unlike the projects-family pages this is NOT
@@ -72,6 +73,7 @@ export default function ComingSoonClient() {
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
       </button>
+      <MobileMenuFocus />
 
       {/* Constellation SVG overlay */}
       <svg id="cs-constellation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
