@@ -48,6 +48,13 @@ body {
    until then, or if it never starts, the normal pointer stays. */
 html:not(.has-cursor), html:not(.has-cursor) *, html:not(.has-cursor) *::before, html:not(.has-cursor) *::after { cursor: revert !important; }
 
+/* ── Small icon links: a bigger hit area, same look ──
+   The footer's social icons are 20px and the error pages' logo 22px tall,
+   under the 24px a finger (and WCAG 2.5.8) needs. An invisible margin of
+   6px round each takes them past that without moving anything. */
+.social-links a { position: relative; } /* .err-logo is already absolutely placed */
+.social-links a::after, .err-logo::after { content: ''; position: absolute; inset: -6px; }
+
 /* ── Skip link (components/SkipLink.tsx) ──
    Off screen until it's focused, then a pill in the top-left corner, above
    the covers and the cursor. */
