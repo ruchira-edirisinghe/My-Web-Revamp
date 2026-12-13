@@ -84,10 +84,12 @@
 @keyframes ab-halo-in { from { opacity: 0; transform: translateX(var(--dx)); filter: blur(6px); } }
 @keyframes ab-halo-pop { from { opacity: 0; transform: scale(0.9); } }
 
+/* His hair reaches the very top of the portrait, so the hero sits a little
+   below the "About Me" title rather than tucked up under it. */
 .ab-halo {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(460px, 50.6vh)) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(420px, 46vh)) minmax(0, 1fr);
   grid-template-areas: 'l pic r' 'ctas ctas ctas'; column-gap: 64px; align-items: center;
-  width: min(1180px, 100%); margin: -34px auto 0;
+  width: min(1180px, 100%); margin: 14px auto 0;
 }
 
 /* The photo and its disc: a street-art roundel of brushed bands and paint
