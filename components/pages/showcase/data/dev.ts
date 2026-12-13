@@ -256,6 +256,118 @@ export const DEV: DevProject[] = [
       'Ringing early is always better than ringing late, and building that bias into every calculation kept the rules simple.',
     ],
   },
+  /* ──────────────────────────────── සිhela ──────────────────────────────── */
+  {
+    kind: 'dev',
+    slug: 'sihela',
+    title: 'සිhela',
+    tagline: 'Type Sinhala the way it sounds. A Singlish keyboard for Android with OTP codes in the keyboard, swipe typing, clipboard history and glass themes.',
+    kicker: 'Android Keyboard · Open Source',
+    cover: '/Images/projects/sihela/cover.webp',
+    accent: '#ff9a4d',
+    accent2: '#7c5cff',
+    facts: [
+      { label: 'Role', value: 'Product · UI design · Android engineering' },
+      { label: 'Platform', value: 'Android (installed with ADB)' },
+      { label: 'Type', value: 'Keyboard (IME) + settings app' },
+      { label: 'Stack', value: 'Kotlin · Jetpack Compose · on-device AI' },
+      { label: 'Version', value: 'v1.5.5 · Dec 2026' },
+      { label: 'Licence', value: 'Open source · GPL-3.0' },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/ruchira-edirisinghe/sihela-keyboard' },
+      { label: 'Download the APK', href: 'https://github.com/ruchira-edirisinghe/sihela-keyboard/releases/latest' },
+    ],
+    overview: [
+      'Most Sri Lankans text Sinhala in English letters, so a keyboard that makes you hunt for Sinhala letters gets in the way. With සිhela you type kohomadha and get කොහොමද, spelled the way people actually chat, and the EN | සිං switch at the top left flips to English.',
+      'It’s a full keyboard: OTP codes from SMS, WhatsApp and email appear as a chip above the keys ready to type with one tap, there’s swipe typing in English and Singlish, next-word prediction, emoji, clipboard history, a Wijesekara layout, voice typing, and ten glass themes or your own photo behind the keys. Nothing you type, copy or receive leaves the phone.',
+    ],
+    problem: [
+      { icon: 'Keyboard', title: 'Sinhala is typed in English letters', text: 'People spell Sinhala loosely in Latin letters, so the keyboard has to understand chat spelling, add yansaya and rakaransaya for you and still find the word when the spelling is off.' },
+      { icon: 'KeyRound', title: 'OTP codes break your flow', text: 'Logging in means leaving the app, opening the message, copying the code and coming back. A keyboard is the one place that could put the code where you’re typing.' },
+      { icon: 'Lock', title: 'Keyboards see everything', text: 'A keyboard reads every password and message, so it has to be private by design: no network, no analytics, and nothing learned from password fields.' },
+      { icon: 'Ban', title: 'Google Play won’t allow it', text: 'Play’s rules don’t let a keyboard read SMS for OTP codes, and Play Protect blocks the APK, so it had to ship outside the store and install with ADB.' },
+    ],
+    features: [
+      { icon: 'Type', title: 'Singlish → සිංහල', text: 'Letters turn into Sinhala as you type, with 60,000 Sinhala and 40,000 English words behind the suggestions, so loose spelling still finds the word.' },
+      { icon: 'KeyRound', title: 'OTP codes in the keyboard', text: 'New codes from SMS, app notifications (WhatsApp, Gmail, Outlook, banks) and copied text show as a chip above the keys for ten minutes. Tap it to type the code.' },
+      { icon: 'Pointer', title: 'Swipe and predictions', text: 'Swipe typing in English and Singlish, next-word prediction after each space, autocorrect with backspace to undo, and slide left from delete to remove whole words.' },
+      { icon: 'Palette', title: 'Glass themes', text: 'Ten themes, frosted or see-through glass keys, your own photo background, key colours, height, gaps, roundness and a live preview of the real keyboard as you change it.' },
+      { icon: 'ClipboardList', title: 'Clipboard history', text: 'Copies with pins, a one-tap paste chip for a fresh copy, and copies that password managers mark as sensitive are never saved.' },
+      { icon: 'Mic', title: 'Wijesekara and voice', text: 'Prefer the typewriter layout? Pick Wijesekara. Or tap the mic and speak Sinhala or English and watch the words appear.' },
+      { icon: 'WandSparkles', title: 'Writing tools', text: 'Rewrite English in another tone, proofread or summarise, using the AI built into the phone (Gemini Nano). Off until you turn it on.' },
+      { icon: 'RadioTower', title: 'Updates built in', text: 'The app checks GitHub for a new release, downloads it, checks it against the published SHA-256 and opens Android’s install screen.' },
+    ],
+    screens: [
+      {
+        label: 'The keyboard',
+        orientation: 'landscape',
+        shots: shots('/Images/projects/sihela', [
+          ['kb-otp', 'An OTP code from WhatsApp, ready to type'],
+          ['kb-swipe', 'Swiping කොහොමද in Singlish'],
+          ['kb-predictions', 'Next-word predictions in English'],
+          ['kb-photo', 'Your own photo behind glass keys'],
+          ['kb-neon', 'The සිhela Neon theme'],
+          ['kb-wijesekara', 'The Wijesekara layout'],
+          ['kb-emoji', 'Emoji'],
+          ['kb-rewrite', 'Writing tools - rewrite in another tone'],
+        ]),
+      },
+      {
+        label: 'The app',
+        orientation: 'portrait',
+        shots: shots('/Images/projects/sihela', [
+          ['intro', 'Your Sinhala keyboard for everything'],
+          ['home', 'Home - the one step to do next'],
+          ['themes', 'Themes and keys'],
+          ['otp', 'OTP codes - where to look'],
+          ['guide', 'Type how it sounds - the Singlish guide'],
+          ['writing-tools', 'Writing tools, on the phone’s own AI'],
+        ]),
+      },
+    ],
+    architecture: {
+      summary: 'An Android input method written in Kotlin, with the keyboard drawn by its own view for speed and the settings app in Jetpack Compose. Transliteration, dictionaries and learning all run on the phone, and the keyboard process never goes online.',
+      parts: [
+        { icon: 'Type', title: 'Transliteration engine', text: 'Turns Latin letters into Sinhala as you type, following chat spelling, adds yansaya and rakaransaya, and keeps the Latin buffer so a suggestion can replace the whole word.' },
+        { icon: 'Library', title: 'Dictionaries', text: '60,000 Sinhala and 40,000 English words drive suggestions and fuzzy matching, and learned words stay on the phone and are never taken from password fields.' },
+        { icon: 'KeyRound', title: 'OTP sources', text: 'Codes come straight from incoming SMS, from notifications through a notification listener, and from the clipboard, and are kept in memory only.' },
+        { icon: 'Paintbrush', title: 'Theme engine', text: 'Glass keys, photo backgrounds, colours, sizes and outlines are one theme model shared by the keyboard and the live preview in settings.' },
+        { icon: 'Brain', title: 'On-device AI', text: 'The writing tools use Gemini Nano through Android’s AICore and ML Kit, so text is processed on the phone. They’re off until you turn them on.' },
+        { icon: 'Shield', title: 'Install and update', text: 'Shipped as an APK installed with ADB, with an in-app updater that verifies the release’s SHA-256 before handing it to Android’s installer.' },
+      ],
+    },
+    stack: [
+      { group: 'Keyboard', items: ['Kotlin', 'InputMethodService', 'Custom key view', 'Haptics and sounds'] },
+      { group: 'App', items: ['Jetpack Compose', 'Material 3', 'Coroutines'] },
+      { group: 'On-device', items: ['Gemini Nano (AICore)', 'ML Kit', 'Speech recognizer', 'SMS and notification listeners'] },
+      { group: 'Quality & tooling', items: ['JUnit', 'Robolectric render tests', 'GitHub Releases updater'] },
+    ],
+    challenges: [
+      { problem: 'Chat Sinhala has no fixed spelling: the same word is written three or four ways.', solution: 'Fuzzy matching over large Sinhala and English word lists finds the intended word from loose spelling, and the keyboard learns your own words over time.' },
+      { problem: 'Android 15 hides OTP notifications from apps it doesn’t trust.', solution: 'SMS codes are read straight from incoming messages, copied codes come from the clipboard, and the OTP screen shows a Recent activity list and the one-off ADB grant for WhatsApp and email codes.' },
+      { problem: 'Google Play wouldn’t accept a keyboard that reads SMS.', solution: 'It ships as an open source APK installed with ADB, with a built-in updater that checks every download against its published SHA-256.' },
+      { problem: 'A themeable keyboard has hundreds of combinations to keep readable.', solution: 'Robolectric renders the real keyboard and settings in every theme in tests, which is also where the screenshots on this page come from.' },
+    ],
+    results: {
+      metrics: [
+        { value: '100k', label: 'Sinhala and English words' },
+        { value: '10', label: 'themes, plus your own photo' },
+        { value: '0', label: 'network calls from the keyboard' },
+        { value: 'GPL-3.0', label: 'open source licence' },
+      ],
+      points: [
+        'A complete keyboard: Singlish and Wijesekara, English, swipe, predictions, autocorrect, emoji, clipboard, voice, number pads and one-handed mode.',
+        'OTP codes from SMS, notifications and the clipboard, right above the keys.',
+        'Private by design: no accounts, no analytics, and the only request is the update check, which can be turned off.',
+      ],
+    },
+    learned: [
+      'A keyboard for a language has to follow how people really write it, not how a textbook spells it.',
+      'Privacy is easier to promise when the keyboard simply never has network access.',
+      'Platform rules shape the product: shipping outside Google Play meant building install and update into the app itself.',
+    ],
+  },
   /* ──────────────────────────────── MERGIO ───────────────────────────────── */
   {
     kind: 'dev',
