@@ -204,7 +204,6 @@ footer {
   background:transparent; border:none;
   white-space:nowrap; text-align:center;
   transition:transform 0.38s cubic-bezier(0.34,1.56,0.64,1);
-  will-change:transform,opacity,filter;
 }
 .menu-item:hover { transform:translateY(-3px) scale(1.04); }
 .menu-item-title {
