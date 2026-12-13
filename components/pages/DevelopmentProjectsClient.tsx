@@ -5,6 +5,7 @@ import StandardShell from '@/components/StandardShell';
 import { initProjects } from '@/lib/scripts/projects';
 import { Icon } from '@/components/ui/Icon';
 import { DEVELOPMENT_PROJECTS, type DevelopmentProject } from '@/components/pages/developmentProjects';
+import { whenRevealed } from '@/lib/cosmic/controller';
 
 /**
  * How many covers are fetched up front: the featured row plus the first row
@@ -93,10 +94,10 @@ const stackOf = (p: DevelopmentProject) => p.tags.flatMap((t) => t.split(' · ')
  * page to that kind and a playable game's chip starts it; under the
  * description the stack tags are coloured by what each tool is.
  */
-function Card({ p, i, onKind }: { p: DevelopmentProject; i: number; onKind: (k: Kind) => void }) {
+function Card({ p, onKind }: { p: DevelopmentProject; onKind: (k: Kind) => void }) {
   const kind = kindOf(p);
   return (
-    <article className={`pc pc-${kind} px-${kind}`} style={{ '--i': i, '--img': `url(${p.img})` } as CSSProperties}>
+    <article className={`pc pc-${kind} px-${kind}`} data-rv-off="" style={{ '--img': `url(${p.img})` } as CSSProperties}>
       <div className="pc-media">
         <img src={p.img} alt={p.alt} loading={p.idx < EAGER_CARDS ? 'eager' : 'lazy'} decoding="async" />
       </div>
@@ -177,10 +178,47 @@ function IndexList({ items }: { items: DevelopmentProject[] }) {
   );
 }
 
-function Results({ items, index, onKind }: { items: DevelopmentProject[]; index: boolean; onKind: (k: Kind) => void }) {
+/**
+ * Cards rise in as they scroll into view, those arriving together one after
+ * another. The site-wide ScrollReveal leaves them alone (data-rv-off) so this
+ * can also animate the new set after a filter change. On the page's first
+ * render (`ready` still false) the cards already on screen stay as they are,
+ * unless the intro or a page transition covers the page: then they come in as
+ * it lifts.
+ */
+function useCardReveal(box: React.RefObject<HTMLDivElement | null>, key: string, ready: boolean) {
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const html = document.documentElement;
+    const covered = ['intro', 'pt-busy', 'pt-cover'].some((c) => html.classList.contains(c));
+    const vh = window.innerHeight;
+    const todo = Array.from(el.querySelectorAll<HTMLElement>('.pc')).filter((c) => {
+      if (c.dataset.pc === 'in' || c.dataset.pc === 'shown') return false;
+      if (!ready && !covered && c.getBoundingClientRect().top < vh * 0.96) { c.dataset.pc = 'shown'; return false; }
+      c.dataset.pc = 'wait';
+      return true;
+    });
+    if (!todo.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, n) => {
+        const c = e.target as HTMLElement;
+        io.unobserve(c);
+        c.style.setProperty('--pc-d', `${Math.min(n, 5) * 90}ms`);
+        c.dataset.pc = 'in';
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    const unwait = whenRevealed(() => todo.forEach((c) => io.observe(c)));
+    return () => { unwait(); io.disconnect(); };
+  }, [box, key]);
+}
+
+function Results({ items, index, ready, onKind }: { items: DevelopmentProject[]; index: boolean; ready: boolean; onKind: (k: Kind) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useCardReveal(box, `${index}|${items.map((p) => p.href).join()}`, ready);
   return index
     ? <IndexList items={items} />
-    : <div className="px-gallery">{items.map((p, i) => <Card key={p.href} p={p} i={i} onKind={onKind} />)}</div>;
+    : <div ref={box} className="px-gallery">{items.map((p) => <Card key={p.href} p={p} onKind={onKind} />)}</div>;
 }
 
 /* ── Page ──────────────────────────────────────────────────────────────────── */
@@ -197,6 +235,10 @@ export default function DevelopmentProjectsClient() {
   const [stuck, setStuck] = useState(false);
 
   useEffect(() => initProjects(), []);
+  // Past the first render: galleries mounted from now on (a filter or layout
+  // change) animate every card in, on screen or not.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   // The glowing pill behind the active type chip slides to whichever chip is
   // on. Measured after layout, and again on resize because chip widths follow
@@ -398,7 +440,7 @@ export default function DevelopmentProjectsClient() {
                 </div>
                 <span className="px-chapter-count">{byKind[k.id].length} projects</span>
               </header>
-              <Results items={byKind[k.id]} index={index} onKind={jumpTo} />
+              <Results items={byKind[k.id]} index={index} ready={ready} onKind={jumpTo} />
             </section>
           ))
         ) : results.length ? (
@@ -422,7 +464,7 @@ export default function DevelopmentProjectsClient() {
                 <span className="px-chapter-count">{results.length} projects</span>
               </div>
             </header>
-            <Results items={results} index={index} onKind={jumpTo} />
+            <Results items={results} index={index} ready={ready} onKind={jumpTo} />
           </section>
         ) : (
           <div className="pj-empty">

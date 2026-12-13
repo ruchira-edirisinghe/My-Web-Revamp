@@ -400,9 +400,17 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #0b0e19;
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease;
-  animation: px-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
 }
+/* Scroll-in (useCardReveal): the card rises, its banner settles from a slight
+   zoom and the text follows a beat later. `translate` and `scale` add to the
+   hover `transform` rather than replacing it. */
+.pc[data-pc="wait"] { opacity: 0; }
+.pc[data-pc="in"] { animation: pc-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
+.pc[data-pc="in"] .pc-media img { animation: pc-in-img 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
+.pc[data-pc="in"] .pc-body { animation: pc-in-body 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pc-d, 0s) + 0.18s) both; }
+@keyframes pc-in { from { opacity: 0; translate: 0 40px; scale: 0.96; } }
+@keyframes pc-in-img { from { scale: 1.12; } }
+@keyframes pc-in-body { from { opacity: 0; translate: 0 14px; } }
 /* The glow: the same cover, blurred well past recognition. */
 .pc::before {
   content: ''; position: absolute; inset: -40px; z-index: -2;
@@ -643,7 +651,7 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
 }
 @media (hover: none) { .px-peek { display: none; } .pc-go { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .pc, .px-row, .pc:hover .pc-chip-live::after { animation: none; }
+  .pc, .pc *, .px-row, .pc:hover .pc-chip-live::after { animation: none; }
   .pc, .pc-media img, .pc-go, .pc-chip, .pc-chip::before, .pc-chip-ico, .pc-chip-go, .pc-chip-live { transition: none; }
   .pc:hover { transform: none; }
 }
