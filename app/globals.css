@@ -553,27 +553,15 @@ body #mobile-topbar {
 }
 
 /* ── Site-wide motion (components/ScrollReveal.tsx) ──
-   Load: each page's top-level blocks fade in once the intro or a page
-   transition has lifted (the html classes are on while either covers it).
-   Opacity only here: a translate on a whole page wrapper would become the
-   containing block of its fixed children for the length of the animation.
-   Scroll: ScrollReveal marks blocks [data-rv="wait"] and switches them to
+   ScrollReveal marks blocks [data-rv="wait"] and switches them to
    "in" as they come into view; images [data-img] as they load. Animations,
    not transitions, so the blocks' own transitions are left alone, and
    `translate` / `scale`, which add to a block's own transform. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.intro):not(.pt-busy):not(.pt-cover) :where(main) > :where(*) {
-    animation: rvLoad 0.7s ease both;
-  }
-  html:not(.intro):not(.pt-busy):not(.pt-cover) :where(main) > :where(:nth-child(2)) { animation-delay: 0.08s; }
-  html:not(.intro):not(.pt-busy):not(.pt-cover) :where(main) > :where(:nth-child(3)) { animation-delay: 0.16s; }
-  html:not(.intro):not(.pt-busy):not(.pt-cover) :where(main) > :where(:nth-child(n + 4)) { animation-delay: 0.24s; }
-
   [data-rv="wait"] { opacity: 0; }
   [data-rv="in"] { animation: rvIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0s) both; }
   [data-img="wait"] { opacity: 0; }
   [data-img="in"] { animation: rvImg 0.7s ease both; }
 }
-@keyframes rvLoad { from { opacity: 0; } }
 @keyframes rvIn { from { opacity: 0; translate: 0 30px; scale: 0.98; } }
 @keyframes rvImg { from { opacity: 0; scale: 1.04; } }
