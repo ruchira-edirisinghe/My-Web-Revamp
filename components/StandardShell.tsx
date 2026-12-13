@@ -90,6 +90,11 @@ export default function StandardShell({ active = null, dataPage, tagline, childr
 
   return (
     <>
+      {/* Mark the page on <body> while the HTML is still being read, so the
+          styles keyed on it apply from the first paint instead of shifting
+          the layout once the scripts start (useBodyDataPage keeps it right
+          on client-side navigation). */}
+      {dataPage && <script dangerouslySetInnerHTML={{ __html: `document.body.setAttribute('data-page',${JSON.stringify(dataPage)})` }} />}
       {/* Non-fixed scroll target so Next's route auto-scroll doesn't iterate the fixed chrome */}
       <div aria-hidden="true" style={{ position: 'absolute', height: 0, width: 0 }} />
       <Preloader tagline={tagline} />
