@@ -50,7 +50,7 @@ export default function ComingSoonClient() {
           <canvas id="spectrum-canvas" width="26" height="18"></canvas>
         </button>
         <Link href="/" className="mobile-logo-link" aria-label="Home">
-          <img className="mobile-logo" src="/Images/logo-mark.svg" alt="Ruchira Edirisinghe" decoding="async" />
+          <img className="mobile-logo" src="/Images/logo.svg" alt="Ruchira Edirisinghe" width={1034} height={237} decoding="async" />
         </Link>
         <button id="menu-btn" className="glass-round-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
