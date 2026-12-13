@@ -209,13 +209,13 @@ body.page-transitioning #music-btn-desktop {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  /* A full-size touch target round the 24px logo. */
+  /* A full-size touch target round the 30px RE mark. */
   min-height: 44px;
   min-width: 44px;
   padding: 0 8px;
 }
 .mobile-logo {
-  height: 24px;
+  height: 30px;
   width: auto;
   display: block;
 }
