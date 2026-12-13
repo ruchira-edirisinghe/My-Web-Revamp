@@ -180,15 +180,6 @@ body::after {
    FLOATING NAV BAR
 ══════════════════════════════════════ */
 /* ── Top gradient that prevents scrolled content from bleeding into the navbar ── */
-.top-content-fade {
-  position: fixed;
-  top: 0; left: 0; width: 100%;
-  height: 160px;
-  background: linear-gradient(to bottom, #02030a 20%, rgba(2, 3, 10, 0.8) 50%, transparent 100%);
-  z-index: 250;
-  pointer-events: none;
-}
-
 /* ── Navbar wrapper (logo + pill side by side) ── */
 #navbar-wrap {
   position: fixed;

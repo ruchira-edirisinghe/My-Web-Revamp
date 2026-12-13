@@ -215,6 +215,18 @@ body.page-transitioning #music-btn-desktop {
   transform: translateY(-1px) scale(1.05);
 }
 
+/* A shade along the top of every inner page (StandardShell renders the
+   element), so text scrolling up under the floating header doesn't run into
+   the logo and buttons. It sits under the header (z-index 300 and up). */
+.top-content-fade {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: 160px;
+  background: linear-gradient(to bottom, #02030a 20%, rgba(2, 3, 10, 0.8) 50%, transparent 100%);
+  z-index: 250;
+  pointer-events: none;
+}
+
 /* Mobile top bar - fixed strip at top of viewport on mobile */
 #mobile-topbar {
   position: fixed;
