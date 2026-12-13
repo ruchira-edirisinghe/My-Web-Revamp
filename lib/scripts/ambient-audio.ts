@@ -29,6 +29,15 @@ let away    = false;                        // paused only because the page is h
 let fadeRaf = 0;                            // active volume-fade rAF handle
 const listeners = new Set<(playing: boolean) => void>();
 
+// sessionStorage throws when site data is blocked (some private modes, strict
+// cookie settings), and the music has to keep working without it.
+function readStore(key: string): string | null {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+}
+function writeStore(key: string, value: string) {
+  try { sessionStorage.setItem(key, value); } catch {}
+}
+
 /** True while the track is audibly playing - drives the spectrum + button glow. */
 export function isAmbientPlaying(): boolean {
   return !!audio && !muted && !audio.paused;
@@ -52,8 +61,8 @@ function getAudio(): HTMLAudioElement {
 
   // Restore the persisted state (only meaningful on a hard reload / deep-link;
   // during SPA navigation this element is reused untouched).
-  muted = sessionStorage.getItem(MUTED_KEY) === 'true';
-  const savedTime = parseFloat(sessionStorage.getItem(TIME_KEY) || '0');
+  muted = readStore(MUTED_KEY) === 'true';
+  const savedTime = parseFloat(readStore(TIME_KEY) || '0');
   if (savedTime > 0) {
     const seek = () => { try { audio!.currentTime = savedTime; } catch {} };
     if (audio.readyState >= 1) seek();
@@ -64,8 +73,8 @@ function getAudio(): HTMLAudioElement {
   // listeners intentionally live for the app's lifetime (the element must too).
   const save = () => {
     if (!audio) return;
-    sessionStorage.setItem(TIME_KEY, String(audio.currentTime));
-    sessionStorage.setItem(MUTED_KEY, String(muted));
+    writeStore(TIME_KEY, String(audio.currentTime));
+    writeStore(MUTED_KEY, String(muted));
   };
   window.addEventListener('pagehide', save);
   window.addEventListener('beforeunload', save);
@@ -125,16 +134,16 @@ function fadeTo(target: number, durationMs: number, pauseAtEnd = false) {
  * navigated in), this is a no-op beyond re-broadcasting the current state, so
  * the music never restarts.
  */
-export function startAmbient() {
+export function startAmbient(): Promise<boolean> {
   const a = getAudio();
-  if (muted || !a.paused) { notify(); return; }
+  if (muted || !a.paused) { notify(); return Promise.resolve(true); }
   // Started while hidden (e.g. the page finished loading in a background tab):
   // wait for the visitor to come back instead of playing to an empty room.
-  if (document.hidden) { away = true; return; }
+  if (document.hidden) { away = true; return Promise.resolve(true); }
   a.volume = 0;
-  a.play()
-    .then(() => { fadeTo(MUSIC_VOLUME, 900); notify(); })
-    .catch(() => {});
+  return a.play()
+    .then(() => { fadeTo(MUSIC_VOLUME, 900); notify(); return true; })
+    .catch(() => false);
 }
 
 /** Toggle play/pause. The choice persists across pages AND hard reloads. */
@@ -142,11 +151,11 @@ export function toggleAmbient() {
   const a = getAudio();
   if (isAmbientPlaying()) {
     muted = true;
-    sessionStorage.setItem(MUTED_KEY, 'true');
+    writeStore(MUTED_KEY, 'true');
     fadeTo(0, 600, true);
   } else {
     muted = false;
-    sessionStorage.setItem(MUTED_KEY, 'false');
+    writeStore(MUTED_KEY, 'false');
     a.play().then(() => fadeTo(MUSIC_VOLUME, 600)).catch(() => {});
   }
   notify();
@@ -177,27 +186,36 @@ export function wireAmbientControls(onChange?: (playing: boolean) => void): () =
     teardowns.push(() => btn.removeEventListener('click', onClick));
   });
 
-  const GESTURES = ['mousemove', 'mouseenter', 'pointerdown', 'touchstart', 'keydown', 'click'];
-  const onFirstGesture = () => {
-    GESTURES.forEach(ev => window.removeEventListener(ev, onFirstGesture));
-    // The track is 5.5 MB and the first gesture is usually a mousemove that
-    // lands within a second of navigation - i.e. right in the middle of the
-    // image fetches the visitor can actually see. Autoplay policy only requires
-    // that a gesture HAS happened, not that playback starts in the same tick,
-    // so wait for the page to finish loading before spending bandwidth on
-    // background music. `load` has already fired on a bfcache restore or a
-    // client-side route change, so fall through immediately in that case.
-    if (document.readyState === 'complete') startAmbient();
-    else window.addEventListener('load', () => startAmbient(), { once: true });
-  };
-  GESTURES.forEach(ev =>
-    window.addEventListener(ev, onFirstGesture, { once: true, passive: ev !== 'keydown' }),
+  // Only gestures that count as a user activation: browsers refuse play()
+  // after a mere mousemove, so starting on one would fail and never retry.
+  const GESTURES = ['pointerdown', 'keydown', 'touchend'];
+  const disarm = () => GESTURES.forEach(ev => window.removeEventListener(ev, onFirstGesture));
+  const arm = () => GESTURES.forEach(ev =>
+    window.addEventListener(ev, onFirstGesture, { passive: ev !== 'keydown' }),
   );
-  teardowns.push(() => GESTURES.forEach(ev => window.removeEventListener(ev, onFirstGesture)));
+  let gone = false;
+  const start = () => { if (!gone) startAmbient().then(ok => { if (!ok && !gone) arm(); }); };
+  function onFirstGesture(e: Event) {
+    // The music button toggles the track itself; starting it here as well
+    // would have that same click switch it straight back off.
+    if ((e.target as Element | null)?.closest?.(SELECTOR)) return;
+    disarm();
+    // The track is 5.5 MB, so wait for the page to finish loading before
+    // spending bandwidth on background music. The gesture only has to have
+    // happened; playback doesn't need to start in the same tick. `load` has
+    // already fired on a bfcache restore or a client-side route change.
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+  arm();
+  teardowns.push(() => { gone = true; disarm(); window.removeEventListener('load', start); });
 
   teardowns.push(
     subscribeAmbient(playing => {
-      document.querySelectorAll(SELECTOR).forEach(b => b.classList.toggle('playing', playing));
+      document.querySelectorAll(SELECTOR).forEach(b => {
+        b.classList.toggle('playing', playing);
+        b.setAttribute('aria-pressed', String(playing));
+      });
       onChange?.(playing);
     }),
   );
