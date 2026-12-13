@@ -27,9 +27,9 @@ const ROLES: Role[] = [
     desc: <>Here I design and build the gamified interfaces for <strong>747.LIVE</strong>, and I also develop games for the platform. A lot of the job is working through tricky UX problems and debugging on the front end, then turning ordinary screens into something players actually enjoy coming back to. The games I build are there to keep people engaged and give them more reasons to stick around.</>,
   },
   {
-    co: 'Trex Labs', role: 'UI/UX Consultant', from: '2025 Dec', to: 'Present', place: 'Nugegoda, Sri Lanka',
+    co: 'Trex Labs', role: 'UI/UX Consultant', from: '2025 Dec', to: '2026 Nov', place: 'Nugegoda, Sri Lanka',
     logo: 'trexlabs.webp', c: '#8cd2ff', tags: ['Part time'],
-    desc: <>I&rsquo;m working part time with Trex Labs on InsiderHub, a social media platform, where I look after the UI/UX from start to finish. That covers everything from mapping out how people move through the app to designing the screens themselves, with the aim of keeping it simple to use while still hitting what the platform needs to achieve.</>,
+    desc: <>For a year I worked part time with Trex Labs as their UI/UX consultant. I led the design work and advised both the design and development teams on the designs: how each screen should look and behave, and how to build it so that what shipped stayed true to the design.</>,
   },
   {
     co: 'Techwire Lanka', role: 'UI/UX Engineer', from: '2025 Aug', to: 'Present', place: 'Colombo, Sri Lanka',
@@ -39,7 +39,7 @@ const ROLES: Role[] = [
   {
     co: 'Ruach Holdings', role: 'Contract UI/UX Engineer', from: '2024 Sept', to: '2024 Nov', place: 'Colombo, Sri Lanka',
     logo: 'ruach.webp', c: '#c39bff', tags: ['Contract'],
-    desc: <>On this contract I handled the full UI/UX design for InsiderHub, a social media platform built for a Sri Lankan audience. I worked out how the app should flow and designed interfaces that felt familiar and easy for local users, while making sure they supported what the platform was trying to do.</>,
+    desc: <>On this contract I collaborated on InsiderHub, a social media platform built for a Sri Lankan audience. Working with the design team, I helped work out how the app should flow and designed interfaces that felt familiar and easy for local users, while supporting what the platform was trying to do.</>,
   },
   {
     co: 'ZUSE Technologies', role: 'UI/UX Engineer', from: '2023 Nov', to: '2024 Aug', place: 'Colombo, Sri Lanka',
