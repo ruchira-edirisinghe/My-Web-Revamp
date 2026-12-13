@@ -8,7 +8,7 @@ import { Fan, ICONS, pad2, useReveal } from '@/components/pages/galleries/parts'
 import { Icon } from '@/components/ui/Icon';
 
 /* Graphic Design: the way into the five collections. The hero counts the
-   work (a tile per collection with its count, like the Web Projects page),
+   work (a tile per collection with its count, like the Development Projects page),
    then each collection gets a showcase with three of its own pieces fanned
    out, and a strip of highlights drifts past at the end.
    Styles: styles/projects/graphic.css (+ projects-index.css for the tiles). */

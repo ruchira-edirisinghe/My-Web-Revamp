@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* ════════════════════════════════════════
-   case-study.ts - Shared engine for every /projects/web/<slug> case study.
+   case-study.ts - Shared engine for every /projects/development/<slug> case study.
    Faithful merge of projectui-modal.js + the two inline <script> blocks that
    every case-study page included (marquee pause, section reveal, cover parallax,
    animated counters, device gallery switcher, floating TOC, smooth scroll,

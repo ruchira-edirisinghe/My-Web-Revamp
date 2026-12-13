@@ -54,7 +54,7 @@ export default function GameShowcase({ slug }: { slug: string }) {
       <ProjectJsonLd slug={g.slug} name={g.title} description={g.tagline} kind="game" />
       <main>
         <div className="gs-page" style={cssVars({ '--gs-a': g.accent, '--gs-b': g.accent2 })}>
-          <Link href="/projects/web" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
+          <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
 
           {/* ── HERO ── */}
           <header className="gs-hero">
@@ -205,7 +205,7 @@ export default function GameShowcase({ slug }: { slug: string }) {
           <ProjectPager items={GAMES.map((o) => ({
             slug: o.slug, title: o.title, kicker: 'Unity game', tagline: o.tagline, accent: o.accent,
             cover: `/Images/projects/${o.slug}/cover-card.webp`, thumb: `/Images/projects/${o.slug}/cover-thumb.webp`,
-          }))} slug={g.slug} label="Unity games" listHref="/projects/web/?type=unity" />
+          }))} slug={g.slug} label="Unity games" listHref="/projects/development/?type=unity" />
         </div>
       </main>
 

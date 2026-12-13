@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════════
    GRAPHIC DESIGN (components/pages/GraphicProjectsClient.tsx and
-   components/pages/galleries/*). The landing page reuses the Web Projects
+   components/pages/galleries/*). The landing page reuses the Development Projects
    hero tiles (projects-index.css) and adds a showcase per collection; each
    gallery lays its work out to suit it (logo tiles, a masonry wall, poster
    squares, phones, justified rows) and opens pieces in a full-screen viewer.

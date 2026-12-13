@@ -49,7 +49,7 @@ and a few 3D surprises, built with Next.js and shipped as a fully static site.
     <td><img src="docs/readme/projects.webp" alt="Projects hub with two panels" /><br /><b>Projects hub</b>: pick web &amp; development or graphic design.</td>
   </tr>
   <tr>
-    <td><img src="docs/readme/web-projects.webp" alt="Web projects grid" /><br /><b>Web projects</b>: 30 projects you can filter and search.</td>
+    <td><img src="docs/readme/development-projects.webp" alt="Development projects grid" /><br /><b>Development projects</b>: 30 projects you can filter and search.</td>
     <td><img src="docs/readme/case-study.webp" alt="Catalogie case study" /><br /><b>Case studies</b>: the problem, the process and the result.</td>
   </tr>
   <tr>
@@ -146,7 +146,7 @@ app/                    One folder per page (Next.js App Router)
 ├─ page.tsx             Home  →  /
 ├─ about/ experience/ contact/ links/ coming-soon/
 └─ projects/            Projects hub  →  /projects
-   ├─ web/              Web projects + a case study per project  →  /projects/web/<name>
+   ├─ development/      Development projects + a case study per project  →  /projects/development/<name>
    └─ graphic/          Graphic design + 5 galleries  →  /projects/graphic/<name>
 
 components/             React components
