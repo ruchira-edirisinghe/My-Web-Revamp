@@ -2,7 +2,7 @@
 import { type ReactNode, useEffect } from 'react';
 import Link from 'next/link';
 import StandardShell from '@/components/StandardShell';
-import { cssVars, titleFit } from '@/lib/css';
+import { cssVars } from '@/lib/css';
 import { cardSrc } from '@/lib/cardSrc';
 import { initProjects } from '@/lib/scripts/projects';
 import { initCaseStudy } from '@/lib/scripts/case-study';
@@ -11,7 +11,7 @@ import { PROJECTS, projectBySlug } from './data/index';
 import DesignSystem from './DesignSystem';
 import SectionRail from './SectionRail';
 import ProjectJsonLd from '@/components/ProjectJsonLd';
-import Facts from './Facts';
+import TicketHero from './TicketHero';
 import TechLogo from './TechLogo';
 import ProjectPager from './ProjectPager';
 import { Icon } from '@/components/ui/Icon';
@@ -47,7 +47,7 @@ function Steps({ items }: { items: Item[] }) {
     <ol className="gs-loop">
       {items.map((s, i) => (
         <li key={s.title}>
-          <div className="gs-loop-step">{i + 1}</div>
+          <div className="gs-loop-step">{String(i + 1).padStart(2, '0')}</div>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </li>
@@ -285,26 +285,15 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
         <div className={`gs-page gs-kind-${p.kind}`} style={cssVars({ '--gs-a': p.accent, '--gs-b': p.accent2 })}>
           <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
 
-          <header className="gs-hero">
-            <div className="gs-hero-art" id="hero-banner">
-              <img src={p.cover} alt={`${p.title} cover`} id="hero-img" loading="eager" decoding="async" fetchPriority="high" />
-            </div>
-            <div className="gs-hero-copy">
-              <div className="gs-kicker">{p.kicker}</div>
-              <h1 className="gs-title" style={titleFit(p.title)}>{p.title}</h1>
-              <p className="gs-tagline">{p.tagline}</p>
-              <div className="gs-cta-row">
-                {p.links.map((l, i) => (
-                  <a key={l.href} className={`gs-btn${i === 0 ? ' gs-btn-primary' : ''}`} href={l.href} target="_blank" rel="noopener">
-                    {l.label} <Icon name="ArrowUpRight" />
-                  </a>
-                ))}
-                <a className="gs-btn" href="#gs-screens">{p.kind === 'design' ? 'See the screens' : 'Screenshots'}</a>
-              </div>
-            </div>
-          </header>
-
-          <Facts facts={p.facts} />
+          <TicketHero cover={p.cover} alt={`${p.title} cover`} title={p.title} kicker={p.kicker} tagline={p.tagline}
+            no={siblings.findIndex((x) => x.slug === p.slug) + 1} facts={p.facts}>
+            {p.links.map((l, i) => (
+              <a key={l.href} className={`gs-btn${i === 0 ? ' gs-btn-primary' : ''}`} href={l.href} target="_blank" rel="noopener">
+                {l.label} <Icon name="ArrowUpRight" />
+              </a>
+            ))}
+            <a className="gs-btn" href="#gs-screens">{p.kind === 'design' ? 'See the screens' : 'Screenshots'}</a>
+          </TicketHero>
 
           <SectionRail items={sections.map(({ id, title }) => ({ id, title }))} />
 
