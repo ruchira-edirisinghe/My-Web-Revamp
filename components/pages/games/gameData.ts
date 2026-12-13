@@ -54,6 +54,91 @@ const SHOWCASE = 'https://arcade.747sandbox.com/games';
 
 /* Newest first: add a new game at the top of this list, not the bottom. */
 export const GAMES: GameData[] = [
+  /* ═══════════════════════════════ FLIP WARS ═══════════════════════════════ */
+  {
+    slug: 'flip-wars',
+    title: 'Flip Wars',
+    tagline: 'A gang war settled five coins at a time: call SUN or MOON, flip five war coins and take Coin City back one district at a time.',
+    accent: '#ffb21e',
+    accent2: '#8b5cff',
+    orientation: 'portrait',
+    facts: [
+      { label: 'Engine', value: 'Unity 6 (URP)' },
+      { label: 'Platforms', value: 'WebGL · Windows' },
+      { label: 'Genre', value: 'Coin duel · campaign' },
+      { label: 'Orientation', value: 'Portrait, mobile-first' },
+      { label: 'Role', value: 'Solo developer' },
+      { label: 'Year', value: '2026' },
+    ],
+    links: [{ label: 'Play in the browser', href: `${SHOWCASE}/flip-wars` }],
+    pitch: [
+      'Coin City at night. The Iron Jackals and the Black Vipers settle every war by the Coin Code: two gang members step into a ring, five coins go up in a volley, and whoever called the coins right does the hitting. You pick a gang, and then take the city back from the rival gang’s bosses one district at a time, with comic-book scenes before and after every turf.',
+      'It’s a portrait coin duel built in Unity 6 for phones first, with the whole neon street modelled and baked in Blender. Each champion starts on 12 life, and the margin of a volley (1, 3 or 5 coins) is its damage. A stake is optional and rides on your call at one price for both faces, about 1.87× to 1.92×. XP is earned for playing whether you stake or not, and it buys the wardrobe. In the arcade, paid duels are drawn and settled by the game provider.',
+    ],
+    pillars: [
+      { title: 'A fighting game, with coins', text: 'One strip over the ring holds both fighters, with their faces, life bars and guards, and hits land with OUCH! and POOF! comic words. It reads like a fighting game, but every hit is decided by five fair coins.' },
+      { title: 'A campaign, not a slot', text: 'Eight districts, each with its own boss and comic pages before and after the duel. STORY replays every scene you’ve reached, and Street Duels are quick one-offs against a random rival.' },
+      { title: 'Cosmetics never touch the coins', text: 'Nine champions, hats, chains, shades, coin skins, trails and victory emotes are all bought with XP. None of them changes a coin, a price or a rule, and the wardrobe says so.' },
+    ],
+    loop: [
+      { title: 'Pick a gang', text: 'Iron Jackals or Black Vipers. Your gang sets your colours and your rivals, and never picks a face for you.' },
+      { title: 'Choose a turf', text: 'The district map shows the eight districts and their bosses. Take The Docks first and the next one opens.' },
+      { title: 'Call it', text: 'Set an optional stake, then call SUN or MOON on a 20-second shot clock. Five coins go up and each one lands badged.' },
+      { title: 'Strike or get hit', text: 'If your face lands most you strike, otherwise your rival does. NEXT VOLLEY keeps the duel going until one champion is down.' },
+    ],
+    features: [
+      { icon: 'Coins', title: 'Seven war coins', text: 'Each coin is its own Blender model with the sun on its face and the moon on its reverse, from the classic mint to a twelve-sided obsidian piece, and they spin, bounce and settle in the ring.' },
+      { icon: 'Shield', title: 'Guard and EXPOSED', text: 'Every coin that lands against a champion chips their guard. Under a third they’re EXPOSED, and a hit of 3 or more breaks the guard for double damage. The guard never changes the coins.' },
+      { icon: 'Crown', title: 'The throne', text: 'Win a duel and your gang’s throne puffs up in a cloud of smoke for your champion: gold and crimson with jackal ears, or black iron and emerald under a cobra’s hood.' },
+      { icon: 'BookOpen', title: 'Comic-page story', text: 'Nineteen comic panels tell the war between turfs, drawn for the game, with STORY to replay any scene reached.' },
+      { icon: 'Gamepad2', title: 'Arcade-cabinet interface', text: 'Orange capsule buttons that sink when pressed, steel windows with clamped title plaques and purple nav tiles with painted icons, all drawn in Python rather than by hand.' },
+      { icon: 'Smartphone', title: 'Every screen size', text: 'Phones from 320dp to 20:9, flip covers, foldables, tablets and desktop windows. On a wide window the game draws a centred portrait column and the neon street fills the rest.' },
+    ],
+    shots: [
+      { file: 'title', caption: 'Title screen - TURF WAR or STREET DUEL' },
+      { file: 'pick-gang', caption: 'Pick your gang' },
+      { file: 'comic', caption: 'The opening comic page' },
+      { file: 'map', caption: 'Coin City - eight districts, one boss each' },
+      { file: 'board', caption: 'The board: stake chips, then SUN or MOON' },
+      { file: 'flip', caption: 'A coin in the air' },
+      { file: 'landed', caption: 'Five coins land, each badged SUN or MOON' },
+      { file: 'volley', caption: 'SUN 4 · 1 MOON - you strike, big hit' },
+      { file: 'their-hit', caption: 'Their hit - a close one lost' },
+      { file: 'crew', caption: 'The crew - champions and the throne' },
+      { file: 'jobs', caption: 'Daily jobs and achievements' },
+      { file: 'history', caption: 'History of rounds on the game provider' },
+    ],
+    role: [
+      'I designed the volley, the guard, the campaign and the gang war, and wrote the story.',
+      'I programmed the game and every screen in C#, building the UI in code with UI Toolkit.',
+      'I wrote the rules, the board, the fair draw and XP as a plain C# package the game provider compiles and runs too.',
+      'I built the street, the coins, the wardrobe and the thrones with Blender Python scripts, and drew the interface kit in Python.',
+      'I directed the comic panels, murals and icons with Higgsfield, made the voices and sound, and wrote the device screenshot tests.',
+    ],
+    tech: [
+      { title: 'One rules engine, two homes', text: 'CoinDuelCore holds the rules, the board, the fair draw and XP progression as plain C#. The game runs it for demo play, and the game provider (engine flipwars, game code 1020) runs the same source for paid duels.' },
+      { title: 'Two streams, never mixed', text: 'The coins and the price of each volley are drawn from separate streams of the same sealed seed, so a price can never hint at how the coins will fall. A simulator checks that no way of playing returns more than the published rate.' },
+      { title: 'Sealed before the first flip', text: 'Every demo duel publishes the SHA-256 of a secret server seed, draws with HMAC-SHA256 over that seed, your client seed and a public chain value, and reveals the seed at the end. Fairness re-draws every flip of a finished duel.' },
+      { title: 'Built for the arcade', text: 'Paid requests are stamped by A.R.G.U.S., the anti-cheat SDK I wrote for the arcade, the web page runs under a strict Content-Security-Policy, and every label renders with rich text off so nothing from the network can inject markup.' },
+    ],
+    pipeline: [
+      { title: 'A street from scripts', text: 'build_arena.py builds the alley, the ring, the shopfronts, the fire escapes and the neon signs in Blender, renders the night light in Cycles and bakes it on, so the phone only draws textures.' },
+      { title: 'Coins, clothes and thrones', text: 'build_coins.py models the seven war coins, build_wardrobe.py the hats, chains and shades, and build_throne.py the two gang thrones. Mixamo gives the champions their bodies and moves.' },
+      { title: 'Art, voices and sound', text: 'Higgsfield (GPT Image 2.5) drew the comic panels, the murals and the colour icons from prompts kept in the repo, Kokoro-82M voices the champions locally, and the sounds come from Freesound and Kenney.' },
+    ],
+    challenges: [
+      { problem: 'A coin flip is over in a second, which is too little to build a game on.', solution: 'Five coins a volley, life bars, a guard that can break and a campaign of bosses turn the same fair flips into a duel that has tension and a story.' },
+      { problem: 'Players read meaning into anything shown before the coins, including the price.', solution: 'Each volley has one price for both faces, drawn from a stream kept apart from the coins, so the price never says anything about the result.' },
+      { problem: 'A baked 3D street, nine champions and a full UI have to run on cheap phones in a browser.', solution: 'The street is rendered once in Cycles and baked onto its textures, so on the phone it’s just textured geometry, and the screenshot tests check every screen on eight device shapes.' },
+    ],
+    stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender (Python)', 'Higgsfield', 'Mixamo', 'HMAC-SHA256 draw', 'A.R.G.U.S.', 'WebGL · Windows'],
+    learned: [
+      'The simplest bet can carry a whole game if the presentation gives it stakes of its own: life, guard, bosses and a throne.',
+      'Keeping cosmetics and XP completely apart from money made the progression easy to explain and easy to trust.',
+      'Baking a Cycles render onto the street gave a night look that real-time lights on a phone never could.',
+    ],
+    credits: 'The FLIP WARS logo, the neon street, the war coins, the wardrobe, the thrones and the interface kit were made for the game in Blender and Python. The comic panels, murals, neon signs and colour icons were made with Higgsfield (GPT Image 2.5). The champions and their moves are Adobe Mixamo characters, the street props and textures come from Poly Haven (CC0), the sounds from Freesound and Kenney, the music from Kevin MacLeod (incompetech.com, CC BY 4.0), the voices from Kokoro-82M, and the fonts are Russo One, Chakra Petch and Bangers (OFL). Everything is credited in the game under INFO › ABOUT.',
+  },
   /* ═══════════════════════════ PIXEL PERFECT POKER ═══════════════════════════ */
   {
     slug: 'pixel-poker',
