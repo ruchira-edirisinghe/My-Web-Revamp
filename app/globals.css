@@ -577,3 +577,10 @@ body #mobile-topbar {
 @keyframes rvLoad { from { opacity: 0; } }
 @keyframes rvIn { from { opacity: 0; translate: 0 30px; scale: 0.98; } }
 @keyframes rvImg { from { opacity: 0; scale: 1.04; } }
+
+/* The header marks: they pick up the glow of the logo's cyan triangle on hover. */
+.nav-logo, .mobile-logo { transition: filter 0.35s ease; }
+a:hover > .nav-logo, a:focus-visible > .nav-logo,
+.mobile-logo-link:hover > .mobile-logo, .mobile-logo-link:focus-visible > .mobile-logo {
+  filter: drop-shadow(0 0 8px rgba(0, 214, 235, 0.55)) drop-shadow(0 0 2px rgba(0, 214, 235, 0.4));
+}
