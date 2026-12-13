@@ -2,12 +2,12 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import StandardShell from '@/components/StandardShell';
-import { cssVars, titleFit } from '@/lib/css';
+import { cssVars } from '@/lib/css';
 import { cardSrc } from '@/lib/cardSrc';
 import { initProjects } from '@/lib/scripts/projects';
 import { initCaseStudy } from '@/lib/scripts/case-study';
 import { GAMES, gameBySlug } from './gameData';
-import Facts from '@/components/pages/showcase/Facts';
+import TicketHero from '@/components/pages/showcase/TicketHero';
 import SectionRail from '@/components/pages/showcase/SectionRail';
 import ProjectPager from '@/components/pages/showcase/ProjectPager';
 import ProjectJsonLd from '@/components/ProjectJsonLd';
@@ -15,7 +15,7 @@ import { Icon } from '@/components/ui/Icon';
 
 /**
  * One page per Unity game, laid out like a developer's game page rather than a
- * UI/UX case study: key art and the pitch up top, a fact sheet, screenshots
+ * UI/UX case study: the key art as a ticket with its fact sheet on the stub, screenshots
  * early, then the loop, features, what I built, the tech, the art pipeline and a
  * short post-mortem. The lightbox and section reveal come from the shared
  * case-study engine, which is why the gallery uses `.ui-card` / `#cs-modal`.
@@ -56,29 +56,16 @@ export default function GameShowcase({ slug }: { slug: string }) {
         <div className="gs-page" style={cssVars({ '--gs-a': g.accent, '--gs-b': g.accent2 })}>
           <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
 
-          {/* ── HERO ── */}
-          <header className="gs-hero">
-            <div className="gs-hero-art" id="hero-banner">
-              <img src={`${dir}/cover.webp`} alt={`${g.title} key art`} id="hero-img"
-                loading="eager" decoding="async" fetchPriority="high" />
-            </div>
-            <div className="gs-hero-copy">
-              <div className="gs-kicker">Unity Game · Solo Project</div>
-              <h1 className="gs-title" style={titleFit(g.title)}>{g.title}</h1>
-              <p className="gs-tagline">{g.tagline}</p>
-              <div className="gs-cta-row">
-                {g.links.map((l) => (
-                  <a key={l.href} className="gs-btn gs-btn-primary" href={l.href} target="_blank" rel="noopener">
-                    <Icon name="Play" fill="currentColor" /> {l.label}
-                  </a>
-                ))}
-                <a className="gs-btn" href="#gs-media">Screenshots</a>
-              </div>
-            </div>
-          </header>
-
-          {/* ── FACT SHEET ── */}
-          <Facts facts={g.facts} />
+          {/* ── HERO: the key art as a ticket, with the fact sheet on its stub ── */}
+          <TicketHero cover={`${dir}/cover.webp`} alt={`${g.title} key art`} title={g.title} kicker="Unity Game · Solo Project"
+            tagline={g.tagline} no={GAMES.findIndex((o) => o.slug === g.slug) + 1} code={`UNITY · ${g.slug.toUpperCase()}`} facts={g.facts}>
+            {g.links.map((l) => (
+              <a key={l.href} className="gs-btn gs-btn-primary" href={l.href} target="_blank" rel="noopener">
+                <Icon name="Play" fill="currentColor" /> {l.label}
+              </a>
+            ))}
+            <a className="gs-btn" href="#gs-media">Screenshots</a>
+          </TicketHero>
           <SectionRail items={SECTIONS} />
 
           {/* ── OVERVIEW ── */}
