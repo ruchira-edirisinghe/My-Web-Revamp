@@ -1,5 +1,5 @@
 /**
- * The eleven Unity games, as data for <GameShowcase>. Six are rebuilds of web
+ * The Unity games, as data for <GameShowcase>. Six are rebuilds of web
  * games and keep those games' routes (pixel-poker, kana-mutti, horse-racing,
  * car-racing, propbet, kamba-adeema) so existing links still land on them.
  *
