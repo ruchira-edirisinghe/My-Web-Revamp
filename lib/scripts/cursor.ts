@@ -39,6 +39,11 @@ export function initCursor(bag: Bag, hoverSel: string = HOVER, states: CursorSta
   }
   const fine = window.matchMedia('(pointer: fine)');
   if (!fine.matches) return;
+  // The page stylesheets hide the system pointer only while this is set
+  // (app/globals.css), so the mouse never goes missing when this isn't running.
+  const html = document.documentElement;
+  html.classList.add('has-cursor');
+  bag.add(() => html.classList.remove('has-cursor'));
 
   // The ring is moved and sized by the compositor (transform only), which
   // stretches whatever was drawn rather than redrawing it. So it's drawn at the
