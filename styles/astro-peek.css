@@ -42,9 +42,22 @@
 
 /* Phones: the footer's links fill its whole row, so he stands just above it,
    in a box a little wider than the screen (his glove and the pencil tip still
-   fit inside it). */
+   fit inside it). With no footer to stand behind, the bottom of the strip
+   would slice straight through his chest, so he fades out into the page
+   instead (an eased ramp, so there's no visible band where the fade starts). */
 @media (max-width: 640px) {
-  .astro-peek { margin: -88px 0 0; }
+  .astro-peek {
+    margin: -88px 0 0;
+    --fade: linear-gradient(to bottom,
+      #000 calc(100% - 110px),
+      rgba(0, 0, 0, 0.92) calc(100% - 88px),
+      rgba(0, 0, 0, 0.72) calc(100% - 66px),
+      rgba(0, 0, 0, 0.45) calc(100% - 44px),
+      rgba(0, 0, 0, 0.18) calc(100% - 22px),
+      transparent 100%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
   .astro-peek-3d { width: 108%; aspect-ratio: 27 / 10; translate: -4% 0; }
 }
 
