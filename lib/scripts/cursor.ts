@@ -39,6 +39,11 @@ export function initCursor(bag: Bag, hoverSel: string = HOVER, states: CursorSta
   }
   const fine = window.matchMedia('(pointer: fine)');
   if (!fine.matches) return;
+  // The page stylesheets hide the system pointer only while this is set
+  // (app/globals.css), so the mouse never goes missing when this isn't running.
+  const html = document.documentElement;
+  html.classList.add('has-cursor');
+  bag.add(() => html.classList.remove('has-cursor'));
 
   const ring = document.createElement('div');
   ring.className = 'cursor-ring';

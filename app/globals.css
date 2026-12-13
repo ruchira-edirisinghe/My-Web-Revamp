@@ -42,6 +42,12 @@ body {
   overflow-x: clip;
 }
 
+/* ── The system pointer ──
+   The page stylesheets hide it (cursor: none) for the custom cursor. That
+   cursor marks <html> with .has-cursor once it's running (lib/scripts/cursor.ts);
+   until then, or if it never starts, the normal pointer stays. */
+html:not(.has-cursor), html:not(.has-cursor) *, html:not(.has-cursor) *::before, html:not(.has-cursor) *::after { cursor: revert !important; }
+
 /* ── Skip link (components/SkipLink.tsx) ──
    Off screen until it's focused, then a pill in the top-left corner, above
    the covers and the cursor. */
