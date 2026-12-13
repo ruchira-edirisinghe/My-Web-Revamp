@@ -35,7 +35,7 @@ export default function ErrorScreen({ code, label, title, text, tone = 'client',
       <div className="err-nebula" aria-hidden="true" />
 
       <Home href="/" className="err-logo" aria-label="Ruchira Edirisinghe - home">
-        <img src="/Images/longlogo.svg" alt="" width={1762} height={446} decoding="async" />
+        <img src="/Images/logo.svg" alt="" width={2002} height={494} decoding="async" />
       </Home>
 
       <div className="err-layout">

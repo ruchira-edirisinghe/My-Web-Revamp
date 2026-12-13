@@ -77,25 +77,25 @@ export const metadata: Metadata = {
     title: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer',
     description:
       'The portfolio of Ruchira Edirisinghe, with detailed UI/UX case studies, web and mobile products, games and graphic design projects.',
-    images: [{ url: '/Images/og-card.jpg', width: 1200, height: 630, alt: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer' }],
+    images: [{ url: '/Images/og-card.jpg?v=2', width: 1200, height: 630, alt: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer',
     description:
       'The portfolio of Ruchira Edirisinghe, with UI/UX case studies, web and mobile products, games and graphic design projects.',
-    images: ['/Images/og-card.jpg'],
+    images: ['/Images/og-card.jpg?v=2'],
   },
   icons: {
     icon: [
-      { url: '/Images/favicon/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/Images/favicon/icon.svg', type: 'image/svg+xml' },
-      { url: '/Images/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/Images/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/Images/favicon/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/Images/favicon/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/Images/favicon/favicon.ico?v=2', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/Images/favicon/icon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/Images/favicon/favicon-16x16.png?v=2', sizes: '16x16', type: 'image/png' },
+      { url: '/Images/favicon/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },
+      { url: '/Images/favicon/android-chrome-192x192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { url: '/Images/favicon/android-chrome-512x512.png?v=2', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/Images/favicon/apple-touch-icon.png', sizes: '180x180' }],
+    apple: [{ url: '/Images/favicon/apple-touch-icon.png?v=2', sizes: '180x180' }],
   },
   manifest: '/Images/favicon/site.webmanifest',
 };

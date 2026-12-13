@@ -42,7 +42,7 @@ export default function CosmicPreloader() {
       <canvas className="cz-gl" aria-hidden="true" />
       {/* Without WebGL: the plain logo. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="cz-fallback" src="/Images/longlogo.svg" alt="" aria-hidden="true" draggable={false} data-loader-ignore />
+      <img className="cz-fallback" src="/Images/logo.svg" alt="" aria-hidden="true" draggable={false} data-loader-ignore />
       <p className="cz-tag" aria-hidden="true">{tagline}</p>
       <div className="cz-meta" role="progressbar" aria-label="Loading the site" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
         <div className="cz-count" aria-hidden="true"><span className="cz-num">0</span><small>%</small></div>

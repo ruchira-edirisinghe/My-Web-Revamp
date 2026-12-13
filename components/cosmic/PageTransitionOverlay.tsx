@@ -76,7 +76,7 @@ export default function PageTransitionOverlay() {
     <div className="pt" ref={root} data-state="idle" aria-hidden="true">
       <div className="pt-fallback">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/Images/shortlogo.svg" alt="" draggable={false} data-loader-ignore />
+        <img src="/Images/logo-mark.svg" alt="" draggable={false} data-loader-ignore />
       </div>
       <canvas className="pt-gl" />
       <p className="pt-tag">{tagline}</p>

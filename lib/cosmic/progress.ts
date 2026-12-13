@@ -144,8 +144,8 @@ export function collectInitial(m: LoadingProgressManager) {
     m.add('fonts', document.fonts.ready, 2);
     for (const f of FACES) m.add(`font ${f}`, document.fonts.load(f));
   }
-  m.add('logo', decodeUrl('/Images/longlogo.svg'));
-  m.add('monogram', decodeUrl('/Images/shortlogo.svg'));
+  m.add('logo', decodeUrl('/Images/logo.svg'));
+  m.add('monogram', decodeUrl('/Images/logo-mark.svg'));
   collectImages(m);
   m.add('page', windowLoaded(), 2);
 }
