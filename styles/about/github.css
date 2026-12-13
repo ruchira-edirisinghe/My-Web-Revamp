@@ -130,15 +130,6 @@
 .gh-tip b { color: #fff; font-weight: 700; }
 .gh-tip.is-on { opacity: 1; }
 
-.gh-facts {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none;
-  font-size: 12px; color: rgba(255, 255, 255, 0.5);
-}
-.gh-facts li { display: inline-flex; align-items: center; gap: 7px; }
-.gh-facts svg { color: #5ce0ff; }
-.gh-facts b { color: #fff; font-weight: 700; }
-.gh-updated { margin-left: auto; font-size: 11px; color: rgba(255, 255, 255, 0.35); }
-
 @media (max-width: 1100px) {
   .gh-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -157,7 +148,6 @@
   .gh-grid { grid-template-columns: 26px repeat(var(--weeks), 11px); }
   .gh-dows { background: rgb(8, 10, 21); }
   .gh-year-k { font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; }
-  .gh-updated { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gh-panel[data-live] .gh-tile, .gh-panel[data-live] .gh-cell { animation: none; }
