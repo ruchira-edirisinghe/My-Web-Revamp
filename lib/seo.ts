@@ -10,7 +10,7 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 
 const SITE_NAME = 'Ruchira Edirisinghe';
-const OG_CARD = { url: '/Images/og-card.jpg?v=2', width: 1200, height: 630, alt: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer' };
+const OG_CARD = { url: '/Images/og-card.jpg?v=3', width: 1200, height: 630, alt: 'Ruchira Edirisinghe - UI/UX Engineer & Game Developer' };
 
 interface PageMeta {
   title: string;

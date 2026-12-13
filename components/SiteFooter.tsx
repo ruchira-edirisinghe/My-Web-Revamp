@@ -24,7 +24,10 @@ export default function SiteFooter() {
           </svg>
         </a>
       </div>
-      <span className="copyright">© 2026 Ruchira <span className="copyright-last">Edirisinghe</span></span>
+      <span className="copyright">
+        <img className="copyright-mark" src="/Images/logo-mark.svg" alt="" width={18} height={16} decoding="async" />
+        <span>© 2026 Ruchira <span className="copyright-last">Edirisinghe</span></span>
+      </span>
     </footer>
   );
 }

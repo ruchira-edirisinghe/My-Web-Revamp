@@ -209,13 +209,13 @@ body.page-transitioning #music-btn-desktop {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  /* A full-size touch target round the 24px logo. */
+  /* A full-size touch target round the 30px RE mark. */
   min-height: 44px;
   min-width: 44px;
   padding: 0 8px;
 }
 .mobile-logo {
-  height: 24px;
+  height: 30px;
   width: auto;
   display: block;
 }
@@ -565,3 +565,14 @@ body #mobile-topbar {
 }
 @keyframes rvIn { from { opacity: 0; translate: 0 30px; scale: 0.98; } }
 @keyframes rvImg { from { opacity: 0; scale: 1.04; } }
+
+/* The header marks: they pick up the glow of the logo's cyan triangle on hover. */
+.nav-logo, .mobile-logo { transition: filter 0.35s ease; }
+a:hover > .nav-logo, a:focus-visible > .nav-logo,
+.mobile-logo-link:hover > .mobile-logo, .mobile-logo-link:focus-visible > .mobile-logo {
+  filter: drop-shadow(0 0 8px rgba(0, 214, 235, 0.55)) drop-shadow(0 0 2px rgba(0, 214, 235, 0.4));
+}
+
+/* The footer signs off with the RE mark before the copyright line. */
+.copyright { display: inline-flex; align-items: center; gap: 10px; }
+.copyright-mark { height: 16px; width: auto; flex: none; opacity: 0.75; }
