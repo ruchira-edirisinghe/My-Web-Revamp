@@ -9,7 +9,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/github-stats.mjs --on-deploy",
     "build": "next build",
-    "github-stats": "node scripts/github-stats.mjs --views",
+    "github-stats": "node scripts/github-stats.mjs",
     "start": "next start",
     "lint": "next lint",
     "images": "node scripts/optimize-images.mjs",
