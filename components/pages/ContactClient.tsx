@@ -4,6 +4,7 @@ import StandardShell from '@/components/StandardShell';
 import Astronaut from '@/components/pages/contact/Astronaut';
 import Figure3D from '@/components/pages/contact/Figure3D';
 import { initContact } from '@/lib/scripts/contact';
+import { copyText } from '@/lib/copy';
 
 /* Contact - three beats. A hero with the pitch, the two direct lines as
    buttons and a 3D scene of a developer typing at a desk on a floating
@@ -173,7 +174,7 @@ export default function ContactClient() {
   const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(copyTimer.current), []);
   const copy = async (key: string, text: string) => {
-    try { await navigator.clipboard.writeText(text); } catch { return; }
+    if (!(await copyText(text))) return;
     setCopied(key);
     clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(''), 1800);

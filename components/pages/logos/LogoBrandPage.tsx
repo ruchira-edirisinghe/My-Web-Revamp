@@ -9,6 +9,7 @@ import { Art, Mono, Photo } from './art';
 import { LOGO_BRANDS, art, logoBrand, type LogoBrand, type Swatch } from './data';
 import { Signage, Stationery, Uses } from './Mockups';
 import { Icon } from '@/components/ui/Icon';
+import { copyText } from '@/lib/copy';
 
 /**
  * A logo's brand guidelines, one page per logo in the Logo Designs gallery:
@@ -391,7 +392,7 @@ function SwatchCard({ c, i }: { c: Swatch; i: number }) {
   const [copied, setCopied] = useState(false);
   const rgb = rgbOf(c.hex);
   const copy = () => {
-    navigator.clipboard?.writeText(c.hex).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400); }).catch(() => {});
+    copyText(c.hex).then((ok) => { if (!ok) return; setCopied(true); setTimeout(() => setCopied(false), 1400); });
   };
   return (
     <li className="lb-swatch gx-rv" style={cssVars({ '--i': i, '--c': c.hex, '--ci': inkOn(c.hex) }) as CSSProperties}>

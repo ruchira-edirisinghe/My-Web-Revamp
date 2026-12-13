@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DesignStudy } from './types';
 import { Icon } from '@/components/ui/Icon';
+import { copyText } from '@/lib/copy';
 
 /**
  * The "Visual Design System" section of a UI/UX case study, as something to
@@ -89,8 +90,8 @@ export default function DesignSystem({ system, title }: { system: System; title:
   const onAccent = inkOn(accent);
   const accentRatio = contrast(accent, surface);
 
-  const copy = (text: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
+  const copy = async (text: string) => {
+    if (!(await copyText(text))) return;
     setCopied(text);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(''), 1600);
