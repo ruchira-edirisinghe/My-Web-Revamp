@@ -10,15 +10,25 @@ import AboutGithub from '@/components/about/AboutGithub';
 import AboutChannels from '@/components/about/AboutChannels';
 import AboutVoices from '@/components/about/AboutVoices';
 import AboutHero from '@/components/about/AboutHero';
+import CvViewer, { preloadCv } from '@/components/about/CvViewer';
 import { initAbout } from '@/lib/scripts/about';
+
+const CV_SRC = '/docs/Ruchira_Edirisinghe_CV.pdf';
+const CV_FILE = 'Ruchira_Edirisinghe_CV.pdf';
 
 export default function AboutClient() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+  const [isCvViewerOpen, setIsCvViewerOpen] = useState(false);
 
   useEffect(() => {
     const disposers = [initAbout()];
     return () => disposers.forEach((d) => d && d());
   }, []);
+
+  // Warm up the viewer while the CV popup is open, so "View PDF" opens fast.
+  useEffect(() => {
+    if (isCvModalOpen) preloadCv(CV_SRC).catch(() => {});
+  }, [isCvModalOpen]);
 
   return (
     <StandardShell
@@ -48,28 +58,25 @@ export default function AboutClient() {
               <h2 id="cv-title" className="xg-title">Ruchira Edirisinghe</h2>
               <p className="xg-detail">UI/UX Engineer &amp; Game Developer</p>
               <p id="cv-desc" className="xg-desc">
-                Save a copy of my CV as a PDF, or have a look at it on <strong>Google Drive</strong> first.
+                Have a look at my CV <strong>right here</strong>, or save a copy as a PDF.
               </p>
               <div className="xg-dest">
                 <svg className="xg-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
                 <span>Ruchira_Edirisinghe_CV.pdf</span>
               </div>
               <div className="xg-actions">
-                {/* The choice is already made here, so Drive skips the leaving-the-site check. */}
-                <a
+                <button
+                  type="button"
                   className="xg-btn"
-                  href="https://drive.google.com/file/d/1E5UvpOwRNGgFh2ydXeXSLnmDQmYIR3Cs/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-no-guard
-                  onClick={() => setIsCvModalOpen(false)}
+                  onClick={() => { setIsCvModalOpen(false); setIsCvViewerOpen(true); }}
                 >
-                  View on Drive
-                </a>
+                  View PDF
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
                 <a
                   className="xg-btn is-go"
-                  href="/docs/Ruchira_Edirisinghe_CV.pdf"
-                  download="Ruchira_Edirisinghe_CV.pdf"
+                  href={CV_SRC}
+                  download={CV_FILE}
                   data-autofocus
                   onClick={() => setIsCvModalOpen(false)}
                 >
@@ -78,6 +85,13 @@ export default function AboutClient() {
                 </a>
               </div>
             </Sheet>
+            <CvViewer
+              open={isCvViewerOpen}
+              onClose={() => setIsCvViewerOpen(false)}
+              src={CV_SRC}
+              fileName={CV_FILE}
+              title="Ruchira Edirisinghe's CV"
+            />
 
           </div>
           <p className="ab-kicker ab-ticker-k">Teams &amp; brands I&rsquo;ve worked with</p>
