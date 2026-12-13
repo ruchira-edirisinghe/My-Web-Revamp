@@ -1,0 +1,164 @@
+/* About: life on GitHub (components/about/AboutGithub.tsx).
+   One glass panel: the profile chip and year switch, six stat tiles, then the
+   contribution calendar. It shares the deck look from about-v2.css. */
+
+.gh-panel {
+  --gh-cell: #5ce0ff;
+  padding: 28px 28px 24px; border-radius: 32px;
+  background: linear-gradient(170deg, rgba(92, 224, 255, 0.1), rgba(255, 255, 255, 0.012) 45%), rgba(10, 12, 26, 0.62);
+  border: 1px solid rgba(92, 224, 255, 0.18);
+}
+.gh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Top row: who + year switch ── */
+.gh-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.gh-who {
+  display: flex; align-items: center; gap: 13px; min-width: 0;
+  padding: 8px 14px 8px 8px; border-radius: 999px; text-decoration: none; color: #fff;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s, background 0.3s;
+}
+.gh-who:hover, .gh-who:focus-visible { border-color: rgba(92, 224, 255, 0.5); background: rgba(92, 224, 255, 0.08); }
+.gh-who-mark {
+  display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(92, 224, 255, 0.35), rgba(92, 224, 255, 0.06) 70%);
+  box-shadow: inset 0 0 0 1px rgba(92, 224, 255, 0.35), 0 0 22px rgba(92, 224, 255, 0.2);
+}
+.gh-who-mark svg { width: 22px; height: 22px; fill: #fff; }
+.gh-who-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gh-who-name { font-family: 'Epic Pro', sans-serif; font-size: 14px; letter-spacing: 0.05em; overflow-wrap: anywhere; }
+.gh-who-since { font-size: 11.5px; color: rgba(255, 255, 255, 0.5); }
+.gh-who-go { flex: none; color: rgba(255, 255, 255, 0.45); transition: color 0.3s, translate 0.3s; }
+.gh-who:hover .gh-who-go { color: #5ce0ff; translate: 2px -2px; }
+
+.gh-years {
+  display: flex; gap: 4px; padding: 4px; border-radius: 18px;
+  background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.gh-year {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 78px; padding: 8px 12px; border: 0; border-radius: 14px; cursor: pointer;
+  background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.gh-year:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.gh-year:focus-visible { outline: 2px solid #5ce0ff; outline-offset: 2px; }
+.gh-year[aria-pressed='true'] {
+  color: #fff;
+  background: linear-gradient(160deg, rgba(92, 224, 255, 0.3), rgba(92, 224, 255, 0.1));
+  box-shadow: inset 0 0 0 1px rgba(92, 224, 255, 0.55), 0 0 18px rgba(92, 224, 255, 0.18);
+}
+.gh-year-k { font-family: 'Epic Pro', sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.gh-year-n { font-size: 10.5px; font-variant-numeric: tabular-nums; opacity: 0.7; }
+
+/* ── Stat tiles ── */
+.gh-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.gh-tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 16px 15px; border-radius: 20px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255, 255, 255, 0.02) 60%);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gh-panel[data-live] .gh-tile { animation: gh-tile-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--j) * 0.06s); }
+.gh-tile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.gh-tile-ico {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; margin-bottom: 4px;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.gh-tile-num {
+  font-family: 'Epic Pro', 'Montserrat', sans-serif; font-size: 28px; line-height: 1; letter-spacing: 0.02em; color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.gh-tile-label { font-size: 11.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.6); }
+.gh-tile-note { font-size: 10.5px; color: rgba(255, 255, 255, 0.38); }
+@keyframes gh-tile-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+/* ── Contribution calendar ── */
+.gh-cal {
+  padding: 18px 18px 14px; border-radius: 22px;
+  background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.gh-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gh-cal-title { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+.gh-cal-title b { color: #fff; font-weight: 700; }
+.gh-cal-title span { color: rgba(255, 255, 255, 0.42); }
+.gh-legend { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: rgba(255, 255, 255, 0.42); }
+.gh-legend i { width: 11px; height: 11px; border-radius: 3px; }
+.gh-legend i:first-of-type { margin-left: 4px; }
+.gh-legend i:last-of-type { margin-right: 4px; }
+
+.gh-cal-frame { position: relative; }
+.gh-cal-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgba(92, 224, 255, 0.35) transparent; padding-bottom: 6px; }
+.gh-grid {
+  display: grid; gap: 3px;
+  grid-template-columns: 28px repeat(var(--weeks), minmax(10px, 1fr));
+  grid-template-rows: 16px repeat(7, auto);
+  min-width: calc(28px + var(--weeks) * 13px);
+}
+.gh-month { grid-row: 1; font-size: 10px; color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
+/* The weekday labels: one column that stays put while the calendar scrolls. */
+.gh-dows {
+  grid-column: 1; grid-row: 2 / span 7; display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px;
+  position: sticky; left: 0; z-index: 1; margin-right: -3px; padding-right: 3px;
+  font-size: 9.5px; color: rgba(255, 255, 255, 0.38);
+}
+.gh-dows > span { display: flex; align-items: center; }
+.gh-cell { display: block; aspect-ratio: 1; border-radius: 3px; }
+.gh-panel[data-live] .gh-cell { animation: gh-cell-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; animation-delay: calc(var(--w) * 12ms); }
+.gh-cell:hover { outline: 1px solid rgba(255, 255, 255, 0.85); outline-offset: 1px; }
+@keyframes gh-cell-in { from { opacity: 0; transform: scale(0.4); } }
+
+.l0 { background: rgba(255, 255, 255, 0.06); }
+.l1 { background: color-mix(in srgb, var(--gh-cell, #5ce0ff) 24%, rgba(255, 255, 255, 0.04)); }
+.l2 { background: color-mix(in srgb, var(--gh-cell, #5ce0ff) 46%, transparent); }
+.l3 { background: color-mix(in srgb, var(--gh-cell, #5ce0ff) 72%, transparent); }
+.l4 { background: var(--gh-cell, #5ce0ff); box-shadow: 0 0 8px color-mix(in srgb, var(--gh-cell, #5ce0ff) 65%, transparent); }
+.lf { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.gh-legend .l1, .gh-legend .l2, .gh-legend .l3, .gh-legend .l4 { --gh-cell: #5ce0ff; }
+
+.gh-tip {
+  position: absolute; left: var(--x, 0); top: var(--y, 0); z-index: 3; pointer-events: none;
+  display: flex; flex-direction: column; gap: 2px; padding: 7px 11px; border-radius: 10px; white-space: nowrap;
+  font-size: 11px; color: rgba(255, 255, 255, 0.6); text-align: center;
+  background: rgba(8, 10, 22, 0.94); border: 1px solid rgba(92, 224, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  translate: -50% calc(-100% - 8px); opacity: 0; transition: opacity 0.15s;
+}
+.gh-tip b { color: #fff; font-weight: 700; }
+.gh-tip.is-on { opacity: 1; }
+
+.gh-facts {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none;
+  font-size: 12px; color: rgba(255, 255, 255, 0.5);
+}
+.gh-facts li { display: inline-flex; align-items: center; gap: 7px; }
+.gh-facts svg { color: #5ce0ff; }
+.gh-facts b { color: #fff; font-weight: 700; }
+.gh-updated { margin-left: auto; font-size: 11px; color: rgba(255, 255, 255, 0.35); }
+
+@media (max-width: 1100px) {
+  .gh-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .gh-panel { padding: 16px 14px 14px; border-radius: 24px; }
+  .gh-top { gap: 12px; margin-bottom: 16px; }
+  .gh-who { width: 100%; }
+  .gh-who-name { font-size: 12px; letter-spacing: 0.02em; }
+  .gh-years { width: 100%; }
+  .gh-year { flex: 1; min-width: 0; padding: 8px 4px; }
+  .gh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .gh-tile { padding: 13px 12px; border-radius: 16px; }
+  .gh-tile-num { font-size: 23px; }
+  .gh-tile-ico { width: 30px; height: 30px; border-radius: 10px; }
+  .gh-cal { padding: 14px 10px 10px; border-radius: 18px; }
+  .gh-grid { grid-template-columns: 26px repeat(var(--weeks), 11px); }
+  .gh-dows { background: rgb(8, 10, 21); }
+  .gh-year-k { font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; }
+  .gh-updated { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-panel[data-live] .gh-tile, .gh-panel[data-live] .gh-cell { animation: none; }
+}

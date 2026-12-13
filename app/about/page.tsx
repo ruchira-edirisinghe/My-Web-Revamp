@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import '@/styles/about/about.css';
 import '@/styles/bento-cards.css';
 import '@/styles/about/about-v2.css';
+import '@/styles/about/github.css';
 import '@/styles/voices.css';
 import '@/styles/signoff.css';
 import '@/styles/astro-peek.css';
