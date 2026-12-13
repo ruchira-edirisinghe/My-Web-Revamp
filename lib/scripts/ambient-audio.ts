@@ -212,7 +212,10 @@ export function wireAmbientControls(onChange?: (playing: boolean) => void): () =
 
   teardowns.push(
     subscribeAmbient(playing => {
-      document.querySelectorAll(SELECTOR).forEach(b => b.classList.toggle('playing', playing));
+      document.querySelectorAll(SELECTOR).forEach(b => {
+        b.classList.toggle('playing', playing);
+        b.setAttribute('aria-pressed', String(playing));
+      });
       onChange?.(playing);
     }),
   );
