@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import ErrorScreen from '@/components/errors/ErrorScreen';
 import RetryButton from '@/components/errors/RetryButton';
 import { CrashArt } from '@/components/errors/artworks';
+import { reloadOnChunkError } from '@/lib/chunk-reload';
 
 /**
  * Shown when a page throws while rendering in the browser, in place of Next's
@@ -12,6 +13,7 @@ import { CrashArt } from '@/components/errors/artworks';
 export default function RouteError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
+    reloadOnChunkError(error);
   }, [error]);
 
   return (

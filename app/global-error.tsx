@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import ErrorScreen from '@/components/errors/ErrorScreen';
 import RetryButton from '@/components/errors/RetryButton';
 import { CrashArt } from '@/components/errors/artworks';
+import { reloadOnChunkError } from '@/lib/chunk-reload';
 
 // The three faces the error screen uses. The root layout normally loads them,
 // but this page replaces the layout, so it has to load them itself.
@@ -18,6 +19,7 @@ const FONTS_HREF =
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
+    reloadOnChunkError(error);
   }, [error]);
 
   return (
