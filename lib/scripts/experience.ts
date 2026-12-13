@@ -441,9 +441,10 @@ export function initExperience(): () => void {
     const max0 = (v) => (v > 0 ? v : 0);
 
     function aim() {
-      // The tip follows a line 70% of the way down the viewport.
+      // The tip follows a line 80% of the way down the viewport, so a role
+      // lights as its header comes up into view rather than once it is read.
       const top = tl.getBoundingClientRect().top;
-      const want = Math.min(H, window.innerHeight * 0.7 - top);
+      const want = Math.min(H, window.innerHeight * 0.8 - top);
       if (want > target) target = want;
       if (target >= (pts[pts.length - 1]?.y ?? H)) target = H;
     }
@@ -454,7 +455,8 @@ export function initExperience(): () => void {
       raf = 0;
       aim();
       const diff = target - drawn;
-      drawn += diff * 0.07;
+      // Eased, but quick enough that the light keeps up with a fast scroll.
+      drawn += diff * 0.16;
       if (Math.abs(diff) < 0.5) drawn = target;
       paint();
       if (drawn !== target) raf = requestAnimationFrame(loop);
