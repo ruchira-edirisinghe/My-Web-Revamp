@@ -470,6 +470,89 @@ export const DEV: DevProject[] = [
       'Licences decide what a fan project can do, so I settled the data rules before writing any features.',
     ],
   },
+  /* ─────────────────────────────── A.R.G.U.S. ─────────────────────────────── */
+  {
+    kind: 'dev',
+    slug: 'argus',
+    title: 'A.R.G.U.S.',
+    tagline: 'Anti-cheat Request Guard & Unified Signals: a small SDK that lets a game provider’s servers check that every paid request comes from a real, honest game client.',
+    kicker: 'Anti-Cheat SDK · Private',
+    cover: '/Images/projects/argus/cover.webp',
+    accent: '#2ed3c6',
+    accent2: '#ff5a5a',
+    facts: [
+      { label: 'Role', value: 'Design · Engineering' },
+      { label: 'Type', value: 'Client SDK for web games' },
+      { label: 'Clients', value: 'Web · React · Unity WebGL' },
+      { label: 'Stack', value: 'TypeScript · C#' },
+      { label: 'Size', value: '~6 KB gzipped core, no dependencies' },
+      { label: 'Source', value: 'Private (security)' },
+    ],
+    links: [{ label: 'See it guarding the arcade', href: 'https://arcade.747sandbox.com' }],
+    overview: [
+      'A game that runs in a browser can be copied, scripted or opened in five tabs at once, and when real money is on the line, the server has to be able to tell an honest player from a replayed or automated one. A.R.G.U.S. is the small client SDK I wrote for that job on the arcade’s game provider.',
+      'It gives every paid request an identity the provider can check, so replayed, reordered and duplicated requests are caught on the server, where the money is, and it adds a small, privacy-safe summary of how the game is being played for the provider to score. It only reports: the provider’s gateway decides. Because it’s a security product, its source and the details of how it works are kept private, and this page stays at a high level.',
+    ],
+    problem: [
+      { icon: 'Copy', title: 'Clients can be copied', text: 'Anything that runs in a browser can be inspected, replayed or scripted, so the client can never be the one that decides whether play is honest.' },
+      { icon: 'Repeat', title: 'Retries look like new bets', text: 'A flaky network retries requests. Without care, a retry can turn into a second bet, which is just as bad for an honest player as a cheat.' },
+      { icon: 'AppWindow', title: 'Five tabs, one wallet', text: 'Opening the same game in several tabs can race the wallet. The provider needs to know which tab each request came from.' },
+      { icon: 'EyeOff', title: 'Privacy matters too', text: 'An anti-cheat that records keystrokes or personal data would be its own problem. It had to collect as little as possible.' },
+    ],
+    features: [
+      { icon: 'Shield', title: 'Stamped requests', text: 'Every paid request carries a stamp the provider can check, so replays, out-of-order requests and duplicate tabs are caught on the server.' },
+      { icon: 'Repeat', title: 'Safe retries', text: 'A retried request is recognised as the same request, so a network hiccup never becomes a second bet.' },
+      { icon: 'Gauge', title: 'Play signals', text: 'A small, privacy-safe summary of how the game is played goes along for the provider to score. What it contains is deliberately not published.' },
+      { icon: 'Zap', title: 'Never in the way', text: 'No network calls of its own, no exceptions and no blocking. If anything inside it fails, play simply goes on.' },
+      { icon: 'Lock', title: 'Privacy first', text: 'No keystrokes, no pointer coordinates and no personal data, and the session token is never stored.' },
+      { icon: 'Blocks', title: 'One contract, three clients', text: 'The same contract for plain web games, React games through a hook, and Unity 6 WebGL games through a package.' },
+    ],
+    screens: [
+      {
+        label: 'The Guard Console',
+        orientation: 'landscape',
+        shots: shots('/Images/projects/argus', [
+          ['console', 'A live SDK session in the Guard Console, with identifiers blurred'],
+        ]),
+      },
+    ],
+    architecture: {
+      summary: 'A.R.G.U.S. splits the work the way anti-cheat has to: the client reports and the server decides. The SDK in the game stamps requests and gathers signals, and the game provider’s gateway checks them and answers. The specifics of the stamp, the signals and the checks are private.',
+      parts: [
+        { icon: 'Package', title: 'Core SDK', text: 'A tiny TypeScript core with no runtime dependencies that works as ESM, CommonJS or a plain script tag.' },
+        { icon: 'Atom', title: 'React hook', text: 'A useArgus hook so React games get the guard with one line.' },
+        { icon: 'Gamepad2', title: 'Unity package', text: 'A Unity 6 WebGL package so the arcade’s Unity games, like DEADSHOT and Flip Wars, stamp their paid requests too.' },
+        { icon: 'Server', title: 'Provider gateway', text: 'The game provider checks each stamp and scores the signals. Operators can watch the results before they start enforcing them.' },
+      ],
+    },
+    stack: [
+      { group: 'SDK', items: ['TypeScript', 'React hook', 'Unity 6 package (C#)'] },
+      { group: 'Quality', items: ['Vitest', 'Biome', 'GitHub Actions CI'] },
+      { group: 'Delivery', items: ['GitHub Packages', 'Unity Package Manager'] },
+    ],
+    challenges: [
+      { problem: 'Anti-cheat code is a map for cheaters if it’s published.', solution: 'The repo is private, and anything shown publicly, including the screenshot on this page, leaves out the contract, the signals and the checks, with identifiers blurred.' },
+      { problem: 'A guard that throws or blocks could break a real player’s game.', solution: 'The SDK never throws and makes no network calls of its own. It only adds information to requests the game was already sending.' },
+      { problem: 'Three very different clients had to report the same way.', solution: 'One contract and one signal format, with thin wrappers for React and Unity over the same core behaviour.' },
+    ],
+    results: {
+      metrics: [
+        { value: '~6 KB', label: 'gzipped core' },
+        { value: '0', label: 'runtime dependencies' },
+        { value: '3', label: 'client packages: web, React, Unity' },
+      ],
+      points: [
+        'Guards the paid requests of the Unity games on the 747 Sandbox arcade, including DEADSHOT and Flip Wars.',
+        'Privacy-first: no keystrokes, no pointer coordinates and no personal data.',
+        'Kept private on purpose, so this page describes what it does, not how.',
+      ],
+    },
+    learned: [
+      'In anti-cheat, the client reports and the server decides. Designing around that kept the SDK small and honest.',
+      'Not breaking honest players matters as much as catching cheaters, so failing open was a deliberate choice.',
+      'Some work is best shown at a distance: describing the problem and the guarantees, not the mechanism.',
+    ],
+  },
   /* ──────────────────────────────── MERGIO ───────────────────────────────── */
   {
     kind: 'dev',
