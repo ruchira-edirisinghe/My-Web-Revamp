@@ -58,7 +58,7 @@ export default function GameShowcase({ slug }: { slug: string }) {
 
           {/* ── HERO: the key art as a ticket, with the fact sheet on its stub ── */}
           <TicketHero cover={`${dir}/cover.webp`} alt={`${g.title} key art`} title={g.title} kicker="Unity Game · Solo Project"
-            tagline={g.tagline} no={GAMES.findIndex((o) => o.slug === g.slug) + 1} code={`UNITY · ${g.slug.toUpperCase()}`} facts={g.facts}>
+            tagline={g.tagline} no={GAMES.findIndex((o) => o.slug === g.slug) + 1} facts={g.facts}>
             {g.links.map((l) => (
               <a key={l.href} className="gs-btn gs-btn-primary" href={l.href} target="_blank" rel="noopener">
                 <Icon name="Play" fill="currentColor" /> {l.label}

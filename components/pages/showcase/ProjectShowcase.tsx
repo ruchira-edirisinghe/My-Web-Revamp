@@ -261,8 +261,6 @@ function gameSections(p: WebGame): Sec[] {
 }
 
 const KIND_LABEL = { design: 'UI/UX case studies', dev: 'development projects', game: 'web games' } as const;
-/** The prefix of the code printed under the stub's barcode. */
-const KIND_CODE = { design: 'UX', dev: 'DEV', game: 'WEB' } as const;
 
 /* ── Page ────────────────────────────────────────────────────────────────── */
 
@@ -288,7 +286,7 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
           <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
 
           <TicketHero cover={p.cover} alt={`${p.title} cover`} title={p.title} kicker={p.kicker} tagline={p.tagline}
-            no={siblings.findIndex((x) => x.slug === p.slug) + 1} code={`${KIND_CODE[p.kind]} · ${p.slug.toUpperCase()}`} facts={p.facts}>
+            no={siblings.findIndex((x) => x.slug === p.slug) + 1} facts={p.facts}>
             {p.links.map((l, i) => (
               <a key={l.href} className={`gs-btn${i === 0 ? ' gs-btn-primary' : ''}`} href={l.href} target="_blank" rel="noopener">
                 {l.label} <Icon name="ArrowUpRight" />

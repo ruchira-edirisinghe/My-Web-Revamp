@@ -47,20 +47,19 @@ export interface TicketHeroProps {
   tagline: string;
   /** Position in its own list, printed on the stub as "№ 02". */
   no: number;
-  /** Short code under the barcode, e.g. "DEV · NEARLY". */
-  code: string;
   facts: { label: string; value: string }[];
-  /** The call-to-action buttons under the ticket. */
+  /** The call-to-action buttons, at the foot of the stub. */
   children: ReactNode;
 }
 
 /**
  * The page header as an admission ticket. The cover banner is the ticket's art;
- * a dark stub torn off beside it carries the number, kicker, title and tagline;
+ * a dark stub torn off beside it carries the number, kicker, title, tagline and
+ * the buttons;
  * and a details strip torn off underneath lists the facts, each with an icon,
  * a plain label and its value (lists become chips rather than one long line).
  */
-export default function TicketHero({ cover, alt, title, kicker, tagline, no, code, facts, children }: TicketHeroProps) {
+export default function TicketHero({ cover, alt, title, kicker, tagline, no, facts, children }: TicketHeroProps) {
   return (
     <header className="gs-hero">
       <div className="gs-ticket">
@@ -75,10 +74,7 @@ export default function TicketHero({ cover, alt, title, kicker, tagline, no, cod
           <div className="gs-kicker">{kicker}</div>
           <h1 className="gs-title" style={titleFit(title)}>{title}</h1>
           <p className="gs-tagline">{tagline}</p>
-          <div className="gs-stub-code" aria-hidden="true">
-            <i />
-            <span>{code}</span>
-          </div>
+          <div className="gs-cta-row">{children}</div>
         </div>
         <dl className="gs-pass">
           {facts.map((f) => {
@@ -104,7 +100,6 @@ export default function TicketHero({ cover, alt, title, kicker, tagline, no, cod
           })}
         </dl>
       </div>
-      <div className="gs-cta-row">{children}</div>
     </header>
   );
 }

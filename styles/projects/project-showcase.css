@@ -27,11 +27,10 @@ body:has(.gs-page) footer {
   --gs-border: rgba(255, 255, 255, 0.09);
   --gs-muted: rgba(255, 255, 255, 0.62);
   --gs-text: rgba(255, 255, 255, 0.84);
-  /* Ticket parts: the stub's fill, the dashed perforations, the barcode bars,
+  /* Ticket parts: the stub's fill, the dashed perforations,
      the notch radius and the mono face used for the ticket's printed codes. */
   --gs-stub: linear-gradient(165deg, #0f1222 0%, #090b16 60%, #070812 100%);
   --gs-perf: rgba(255, 255, 255, 0.17);
-  --gs-bar: rgba(255, 255, 255, 0.78);
   --gs-notch: 18px;
   --gs-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   width: 100%;
@@ -79,7 +78,7 @@ body:has(.gs-page) footer {
   will-change: transform;
 }
 
-/* The stub: number, kicker, title, tagline and a barcode. */
+/* The stub: number, kicker, title, tagline and the buttons. */
 .gs-stub {
   position: relative;
   container-type: inline-size; /* the title sizes its longest word to this */
@@ -129,22 +128,11 @@ body:has(.gs-page) footer {
   overflow-wrap: anywhere;
 }
 .gs-tagline { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--gs-text); }
-/* Barcode: two bar patterns of different pitch laid over each other, so it doesn't read as a plain stripe. */
-.gs-stub-code { margin-top: auto; padding-top: 20px; }
-.gs-stub-code i {
-  display: block; height: 34px;
-  opacity: 0.85;
-  background:
-    repeating-linear-gradient(90deg, var(--gs-bar) 0 2px, transparent 2px 5px, var(--gs-bar) 5px 6px, transparent 6px 9px),
-    repeating-linear-gradient(90deg, transparent 0 7px, var(--gs-bar) 7px 10px, transparent 10px 13px, var(--gs-bar) 13px 14px, transparent 14px 17px);
-}
-.gs-stub-code span {
-  display: block; margin-top: 8px;
-  font: 500 9.5px var(--gs-mono);
-  letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--gs-muted);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+/* The buttons sit at the foot of the stub: the main one across its width,
+   the rest sharing a row under it. */
+.gs-stub .gs-cta-row { margin-top: auto; padding-top: 22px; gap: 8px; }
+.gs-stub .gs-btn { flex: 1 1 auto; justify-content: center; padding: 10px 14px; font-size: 12.5px; }
+.gs-stub .gs-btn-primary { flex-basis: 100%; }
 
 /* The details strip: every fact as an icon, a plain label and its value. */
 .gs-pass {
@@ -204,10 +192,6 @@ body:has(.gs-page) footer {
 }
 @keyframes gs-live { 50% { opacity: 0.35; } }
 
-.gs-hero > .gs-cta-row {
-  margin-top: 26px;
-  animation: gsRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-}
 .gs-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .gs-btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -252,14 +236,16 @@ body:has(.gs-page) footer {
   .gs-stub::before { top: 0; bottom: auto; left: calc(var(--n) + 8px); right: calc(var(--n) + 8px); border-left: 0; border-top: 2px dashed var(--gs-perf); }
   .gs-title { font-size: min(46px, calc(100cqi / (var(--gs-word, 1) * 0.82))); }
   .gs-tagline { font-size: 15.5px; max-width: 640px; }
-  .gs-stub-code { padding-top: 22px; }
+  .gs-stub .gs-cta-row { padding-top: 24px; }
+  .gs-stub .gs-btn { flex: 0 1 auto; padding: 11px 20px; font-size: 13px; }
+  .gs-stub .gs-btn-primary { flex-basis: auto; }
   .gs-pass { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 26px 24px; border-radius: 0 0 20px 20px; }
 }
 @media (max-width: 560px) {
   .gs-pass { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 20px; }
   .gs-pass-item { padding-left: 52px; }
-  .gs-stub-code span { font-size: 10px; }
-  .gs-hero > .gs-cta-row .gs-btn { flex: 1 1 auto; justify-content: center; }
+  .gs-stub .gs-btn { flex: 1 1 auto; }
+  .gs-stub .gs-btn-primary { flex-basis: 100%; }
 }
 
 /* ── Sections ── */
@@ -503,7 +489,7 @@ body:has(.gs-page) footer {
   .gs-page .cs-section { margin-bottom: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gs-ticket, .gs-hero > .gs-cta-row, .gs-fact-live { animation: none; }
+  .gs-ticket, .gs-fact-live { animation: none; }
   .gs-page .cs-section { opacity: 1; transform: none; transition: none; }
 }
 
