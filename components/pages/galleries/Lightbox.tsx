@@ -42,6 +42,7 @@ export default function Lightbox({ slides, index, accent, download, noun = 'imag
   const [dir, setDir] = useState(0);
   const [dl, setDl] = useState<{ href: string; name: string; title: string } | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const s = slides[index];
@@ -72,6 +73,15 @@ export default function Lightbox({ slides, index, accent, download, noun = 'imag
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Tab stays inside the viewer (or the download card on top of it).
+      if (e.key === 'Tab' && root.current) {
+        const scope = (dl && root.current.querySelector<HTMLElement>('.gx-dl')) || root.current;
+        const stops = Array.from(scope.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]'));
+        const i = stops.indexOf(document.activeElement as HTMLElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); stops[stops.length - 1]?.focus(); }
+        else if (!e.shiftKey && (i === -1 || i === stops.length - 1)) { e.preventDefault(); stops[0]?.focus(); }
+        return;
+      }
       if (dl) { if (e.key === 'Escape') setDl(null); return; }
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowRight') go(1);
@@ -89,6 +99,7 @@ export default function Lightbox({ slides, index, accent, download, noun = 'imag
 
   return createPortal(
     <div
+      ref={root}
       className={`gx-lb${closing ? ' is-out' : ''}`}
       role="dialog"
       aria-modal="true"
