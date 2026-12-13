@@ -638,7 +638,7 @@
 .gx-dl-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* The custom cursor (drawn on top of everything) brightens over the viewer. */
-body:has(.gx-lb) .cursor-ring {
+body:has(.gx-lb) .cursor-face {
   border: 2px solid rgba(255, 255, 255, 0.95) !important;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 18px color-mix(in srgb, #8cd2ff 60%, transparent) !important;
 }
