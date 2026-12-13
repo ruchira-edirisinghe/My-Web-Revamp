@@ -71,6 +71,13 @@ body::after {
   transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
 }
 .photo-wrapper:hover img { transform:scale(1.04); }
+/* The job titles sit over the bottom of the photo; a soft shade there keeps
+   them readable whatever the photo shows (a light suit, a bright backdrop). */
+.photo-wrapper::after {
+  content:''; position:absolute; left:0; right:0; bottom:0; height:34%;
+  background:linear-gradient(to top, rgba(4,5,14,0.82), rgba(4,5,14,0.45) 45%, transparent);
+  pointer-events:none;
+}
 
 /* ── Hero text group ── */
 .hero-text-group {
