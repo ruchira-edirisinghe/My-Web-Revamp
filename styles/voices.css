@@ -4,7 +4,9 @@
    ════════════════════════════════════════ */
 
 @keyframes ab-spin { to { transform: rotate(360deg); } }
-@keyframes ab-word { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+/* Its own name: about-v2.css has an ab-word too (a plain fade for the story), and
+   with both on the page whichever loaded last would win. */
+@keyframes ab-tx-word { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
 @keyframes ab-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
 /* ── Testimonials: the crew constellation ── */
@@ -64,7 +66,7 @@
   position: absolute; left: 50%; top: calc(100% + 18px); translate: -50% 0; white-space: nowrap; pointer-events: none;
   padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   color: #fff; background: rgba(188, 111, 255, 0.22); border: 1px solid rgba(188, 111, 255, 0.45);
-  animation: ab-word 0.5s ease 0.5s both;
+  animation: ab-tx-word 0.5s ease 0.5s backwards;
 }
 
 /* The message: no card, the words tuning in. Every message sits unseen in
@@ -77,8 +79,8 @@
 @keyframes ab-tune { 0% { opacity: 0.2; translate: -4px 0; } 25% { opacity: 0.9; translate: 3px 0; } 50% { opacity: 0.4; translate: -1px 0; } 75%, 100% { opacity: 1; translate: none; } }
 .ab-tx-q { position: absolute; left: -6px; top: -6px; width: 92px; fill: rgba(188, 111, 255, 0.12); }
 .ab-tx-quote { position: relative; margin: 0 0 28px; padding-top: 18px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; font-weight: 500; color: rgba(255, 255, 255, 0.9); }
-.ab-tx-quote span { animation: ab-word 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; animation-delay: calc(0.25s + var(--i) * 0.022s); }
-.ab-tx-from { display: flex; align-items: center; gap: 14px; animation: ab-word 0.7s ease 0.35s both; }
+.ab-tx-quote span { animation: ab-tx-word 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; animation-delay: calc(0.25s + var(--i) * 0.022s); }
+.ab-tx-from { display: flex; align-items: center; gap: 14px; animation: ab-tx-word 0.7s ease 0.35s backwards; }
 .ab-tx-from img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #0a0c1a, 0 0 0 3.5px #bc6fff; }
 /* The unseen sizer copies hold the avatar's place with this rather than an <img> with no src. */
 .ab-tx-from .ab-tx-avatar { flex: none; width: 50px; height: 50px; }

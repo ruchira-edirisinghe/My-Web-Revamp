@@ -9,12 +9,13 @@
 
    The head script in app/layout.tsx sets .intro or .pt-cover on <html>
    before first paint, so the right cover is already up when the page first
-   draws, and scrolling is held while either one is.
+   draws, and scrolling is held while either one hides the page. It's let go
+   (.re-open, lib/cosmic/controller.ts) as soon as the cover starts to open,
+   so a visitor who scrolls during the drain isn't ignored.
    ══════════════════════════════════════════════════════════════════════════ */
 
-html.intro, html.intro body,
-html.pt-cover, html.pt-cover body,
-html.pt-busy, html.pt-busy body { overflow: hidden; }
+html:is(.intro, .pt-cover, .pt-busy):not(.re-open),
+html:is(.intro, .pt-cover, .pt-busy):not(.re-open) body { overflow: hidden; }
 
 /* ══ The intro ══ */
 .czr { display: none; }
@@ -145,6 +146,8 @@ html.intro .czr.is-leaving { background: transparent; pointer-events: none; }
 /* ══ The page transition ══ */
 .pt { position: fixed; inset: 0; z-index: 100000; visibility: hidden; pointer-events: none; --f: 0; }
 .pt:not([data-state="idle"]), html.pt-cover .pt { visibility: visible; pointer-events: auto; }
+/* Draining: the page underneath is live again, so let clicks through. */
+.pt[data-state="revealing"] { pointer-events: none; }
 html.pt-cover .pt { --f: 1; }
 .pt-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 

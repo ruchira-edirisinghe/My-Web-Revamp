@@ -155,7 +155,7 @@
   --wl: 52px;
   position: relative; display: flex; flex-direction: column; opacity: 0.4;
   transition: opacity 0.45s ease;
-  animation: ab-halo-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; animation-delay: calc(0.5s + var(--i) * 0.12s);
+  animation: ab-halo-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; animation-delay: calc(0.5s + var(--i) * 0.12s);
 }
 /* The lower phrase on each side stands further out, so the four follow the disc's curve. */
 .ab-halo-side li:nth-child(2) { --wl: 100px; }
