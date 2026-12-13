@@ -23,6 +23,8 @@ function toGlob(source) {
   if (source === '/(.*)') return '/*';
   const ext = source.match(/^\/\(\.\*\)\\\\?\.([a-z0-9]+)$/i);
   if (ext) return `/*.${ext[1]}`;
+  const dir = source.match(/^((?:\/[\w-]+)+)\/\(\.\*\)$/);
+  if (dir) return `${dir[1]}/*`;
   throw new Error(`netlify-headers: no Netlify path for "${source}"; add a rule in scripts/netlify-headers.mjs`);
 }
 
