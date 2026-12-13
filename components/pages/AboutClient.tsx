@@ -6,6 +6,7 @@ import Sheet from '@/components/Sheet';
 import AboutStory from '@/components/about/AboutStory';
 import AboutStats from '@/components/about/AboutStats';
 import AboutStack from '@/components/about/AboutStack';
+import AboutGithub from '@/components/about/AboutGithub';
 import AboutChannels from '@/components/about/AboutChannels';
 import AboutVoices from '@/components/about/AboutVoices';
 import AboutHero from '@/components/about/AboutHero';
@@ -113,6 +114,7 @@ export default function AboutClient() {
           <AboutStory />
           <AboutStats />
           <AboutStack />
+          <AboutGithub />
           <AboutChannels />
           <AboutVoices />
 
