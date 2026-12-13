@@ -141,53 +141,73 @@ function Spotlight() {
 
 /* ── Gallery card ──────────────────────────────────────────────────────────── */
 
-/** "UI/UX Designing & Development" reads as a role, not a skill list. */
-const roleOf = (p: DevelopmentProject) => p.tag.replace(/Designing/g, 'Design').replace(/ \+ /g, ' · ');
+/** What each stack tag is, so its colour says it at a glance. Anything not
+ *  listed (a new tool) shows in the neutral "other" colour until it's added. */
+type StackKind = 'code' | 'data' | 'platform' | 'ai' | 'tools' | 'fair' | 'design' | 'other';
+const STACK_KINDS: { id: StackKind; label: string }[] = [
+  { id: 'code', label: 'Framework & language' },
+  { id: 'data', label: 'Data & network' },
+  { id: 'platform', label: 'Platform' },
+  { id: 'ai', label: 'AI' },
+  { id: 'tools', label: 'Tools & pipeline' },
+  { id: 'fair', label: 'Fairness & security' },
+  { id: 'design', label: 'Design' },
+  { id: 'other', label: 'Project' },
+];
+const STACK_KIND_LABEL = Object.fromEntries(STACK_KINDS.map((k) => [k.id, k.label])) as Record<StackKind, string>;
+const STACK: Record<string, StackKind> = Object.fromEntries(([
+  ['code', ['Unity 6', 'Unity', 'C#', 'React', 'React.js', 'Vue.js', 'Kotlin', 'Compose', 'three.js', 'TypeScript', 'TS', 'Next.js', 'Express 5', 'Rust', 'Node.js', 'Django', 'Glance Widgets']],
+  ['data', ['PostgreSQL', 'SignalR', 'SignalR Arenas', 'WebSocket', 'WebSockets', 'OpenStreetMap', 'Open Data', 'Online Multiplayer', 'Shared Table']],
+  ['platform', ['Android', 'IME', 'WebGL', 'Web', 'Web + Mobile', 'Windows', 'macOS', 'Netlify', 'Live Website', 'Web Portal', 'OBS Overlays']],
+  ['ai', ['Gemini AI', 'Machine Learning', 'Monte Carlo AI', 'Alpha-Beta AI']],
+  ['tools', ['Figma', 'Blender Pipeline', 'Procedural Blender', 'Custom Shaders', 'Synthesised Audio', 'Rope Physics', 'Zero Image Files', 'Herdr']],
+  ['fair', ['HMAC Fairness', 'SHA-256 Fairness', 'Provably Fair', 'Commit-Reveal', 'Derived Paytable', 'Security']],
+  ['design', ['UI/UX', 'Research', 'Dark + Light']],
+] as [StackKind, string[]][]).flatMap(([k, list]) => list.map((t) => [t, k])));
+const stackKind = (t: string): StackKind => STACK[t] ?? 'other';
+const stackOf = (p: DevelopmentProject) => p.tags.flatMap((t) => t.split(' · '));
 
 /**
- * Cover → what it is → who did what with which tools →
- * what you can do next. Every card answers the same questions in the same
- * place, so a row can be scanned across as easily as one card read down.
+ * Ambient poster: the cover, blurred, is the card's own backdrop, and the
+ * cover itself sits on it in full - nothing is laid over the banner except the
+ * go-ring, and that only on hover. Above the title, the kind chip filters the
+ * page to that kind and a playable game's chip starts it; under the
+ * description the stack tags are coloured by what each tool is.
  */
-function Card({ p, i }: { p: DevelopmentProject; i: number }) {
+function Card({ p, i, onKind }: { p: DevelopmentProject; i: number; onKind: (k: Kind) => void }) {
   const kind = kindOf(p);
   return (
-    <article className={`pc pc-${kind} px-${kind}`} style={{ '--i': i } as CSSProperties}>
+    <article className={`pc pc-${kind} px-${kind}`} style={{ '--i': i, '--img': `url(${p.img})` } as CSSProperties}>
       <div className="pc-media">
         <img src={p.img} alt={p.alt} loading={p.idx < EAGER_CARDS ? 'eager' : 'lazy'} decoding="async" />
-        <span className="pc-kind"><i aria-hidden="true" />{KIND[kind].badge}</span>
-        {(p.play || p.status) && (
-          <span className={`pc-status${p.play ? ' pc-status-play' : ''}`}>{p.play ? 'Playable' : p.status}</span>
-        )}
       </div>
+      <span className="pc-go" aria-hidden="true"><Icon name="ArrowUpRight" /></span>
       <div className="pc-body">
-        <p className="pc-eyebrow">{p.label}</p>
+        <div className="pc-chips">
+          <button type="button" className="pc-chip pc-chip-kind" onClick={() => onKind(kind)}
+            aria-label={`Show all ${KIND[kind].label}`} title={`Show all ${KIND[kind].label}`}>
+            <svg className="pc-chip-ico" viewBox="0 0 20 20" aria-hidden="true">{CAT_ICONS[kind]}</svg>
+            <span>{KIND[kind].badge}</span>
+            <svg className="pc-chip-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" /></svg>
+          </button>
+          {p.play ? (
+            <a href={p.play} target="_blank" rel="noopener" className="pc-chip pc-chip-play" aria-label={`Play ${p.title} (opens in a new tab)`}>
+              <span className="pc-chip-live" aria-hidden="true"><Icon name="Play" fill="currentColor" /></span>Playable
+            </a>
+          ) : p.status && (
+            <span className={`pc-chip pc-chip-status${p.status === 'Live' ? ' is-live' : ''}`}>
+              <span className="pc-chip-live" aria-hidden="true" />{p.status}
+            </span>
+          )}
+        </div>
         <h3 className="pc-title"><Link href={p.href} className="px-stretch">{p.title}</Link></h3>
         <p className="pc-desc">{p.desc}</p>
-        <dl className="pc-spec">
-          <div>
-            <dt>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" /><path d="M3.8 17c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2" /></svg>
-              Role
-            </dt>
-            <dd><ul className="pc-tags pc-tags-role">{roleOf(p).split(' · ').map((r) => <li key={r}>{r}</li>)}</ul></dd>
-          </div>
-          <div>
-            <dt>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 17 6.4 10 10 3 6.4Z" /><path d="m3 10 7 3.6 7-3.6" /><path d="m3 13.6 7 3.6 7-3.6" /></svg>
-              Stack
-            </dt>
-            <dd><ul className="pc-tags">{p.tags.flatMap((t) => t.split(' · ')).map((t) => <li key={t}>{t}</li>)}</ul></dd>
-          </div>
-        </dl>
-      </div>
-      <div className="pc-foot">
-        <span className="pc-cta" aria-hidden="true">{KIND[kind].cta} <i><Icon name="ArrowRight" /></i></span>
-        {p.play && (
-          <a href={p.play} target="_blank" rel="noopener" className="pc-play" aria-label={`Play ${p.title} (opens in a new tab)`}>
-            <Icon name="Play" fill="currentColor" /> Play
-          </a>
-        )}
+        <ul className="pc-tags" aria-label="Built with">
+          {stackOf(p).map((t) => {
+            const k = stackKind(t);
+            return <li key={t} className={`st-${k}`} title={STACK_KIND_LABEL[k]}>{t}</li>;
+          })}
+        </ul>
       </div>
     </article>
   );
@@ -238,8 +258,10 @@ function IndexList({ items }: { items: DevelopmentProject[] }) {
   );
 }
 
-function Results({ items, index }: { items: DevelopmentProject[]; index: boolean }) {
-  return index ? <IndexList items={items} /> : <div className="px-gallery">{items.map((p, i) => <Card key={p.href} p={p} i={i} />)}</div>;
+function Results({ items, index, onKind }: { items: DevelopmentProject[]; index: boolean; onKind: (k: Kind) => void }) {
+  return index
+    ? <IndexList items={items} />
+    : <div className="px-gallery">{items.map((p, i) => <Card key={p.href} p={p} i={i} onKind={onKind} />)}</div>;
 }
 
 /* ── Page ──────────────────────────────────────────────────────────────────── */
@@ -460,7 +482,7 @@ export default function DevelopmentProjectsClient() {
                 </div>
                 <span className="px-chapter-count">{byKind[k.id].length} projects</span>
               </header>
-              <Results items={byKind[k.id]} index={index} />
+              <Results items={byKind[k.id]} index={index} onKind={jumpTo} />
             </section>
           ))
         ) : results.length ? (
@@ -484,7 +506,7 @@ export default function DevelopmentProjectsClient() {
                 <span className="px-chapter-count">{results.length} projects</span>
               </div>
             </header>
-            <Results items={results} index={index} />
+            <Results items={results} index={index} onKind={jumpTo} />
           </section>
         ) : (
           <div className="pj-empty">
