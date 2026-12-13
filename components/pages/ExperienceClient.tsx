@@ -27,9 +27,9 @@ const ROLES: Role[] = [
     desc: <>Here I design and build the gamified interfaces for <strong>747.LIVE</strong>, and I also develop games for the platform. A lot of the job is working through tricky UX problems and debugging on the front end, then turning ordinary screens into something players actually enjoy coming back to. The games I build are there to keep people engaged and give them more reasons to stick around.</>,
   },
   {
-    co: 'Trex Labs', role: 'UI/UX Consultant', from: '2025 Dec', to: 'Present', place: 'Nugegoda, Sri Lanka',
+    co: 'Trex Labs', role: 'UI/UX Consultant', from: '2025 Dec', to: '2026 Nov', place: 'Nugegoda, Sri Lanka',
     logo: 'trexlabs.webp', c: '#8cd2ff', tags: ['Part time'],
-    desc: <>I&rsquo;m working part time with Trex Labs on InsiderHub, a social media platform, where I look after the UI/UX from start to finish. That covers everything from mapping out how people move through the app to designing the screens themselves, with the aim of keeping it simple to use while still hitting what the platform needs to achieve.</>,
+    desc: <>For a year I worked part time with Trex Labs on InsiderHub, a social media platform, where I looked after the UI/UX from start to finish. That covered everything from mapping out how people move through the app to designing the screens themselves, with the aim of keeping it simple to use while still hitting what the platform needed to achieve.</>,
   },
   {
     co: 'Techwire Lanka', role: 'UI/UX Engineer', from: '2025 Aug', to: 'Present', place: 'Colombo, Sri Lanka',
