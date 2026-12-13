@@ -25,6 +25,7 @@ const MUTED_KEY    = 'musicMuted';
 
 let audio: HTMLAudioElement | null = null; // the single shared element (lazy)
 let muted   = false;                        // visitor paused the music
+let away    = false;                        // paused only because the page is hidden
 let fadeRaf = 0;                            // active volume-fade rAF handle
 const listeners = new Set<(playing: boolean) => void>();
 
@@ -69,7 +70,33 @@ function getAudio(): HTMLAudioElement {
   window.addEventListener('pagehide', save);
   window.addEventListener('beforeunload', save);
 
+  // Go silent whenever the page can't be seen: another tab, a minimised
+  // window, another app on a phone, or a locked screen. This is separate from
+  // the visitor's own mute, so the track comes back by itself when they
+  // return (unless they had paused it themselves).
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) goAway();
+    else comeBack();
+  });
+
   return audio;
+}
+
+/** Pause at once (a rAF fade would stall in a hidden tab) and remember why. */
+function goAway() {
+  if (!audio) return;
+  cancelFade();
+  if (!audio.paused) { away = true; audio.pause(); }
+  notify();
+}
+
+/** Resume a track that was only paused because the page was hidden. */
+function comeBack() {
+  if (!audio || !away) return;
+  away = false;
+  if (muted) return;
+  audio.volume = 0;
+  audio.play().then(() => { fadeTo(MUSIC_VOLUME, 900); notify(); }).catch(() => {});
 }
 
 function cancelFade() {
@@ -101,6 +128,9 @@ function fadeTo(target: number, durationMs: number, pauseAtEnd = false) {
 export function startAmbient() {
   const a = getAudio();
   if (muted || !a.paused) { notify(); return; }
+  // Started while hidden (e.g. the page finished loading in a background tab):
+  // wait for the visitor to come back instead of playing to an empty room.
+  if (document.hidden) { away = true; return; }
   a.volume = 0;
   a.play()
     .then(() => { fadeTo(MUSIC_VOLUME, 900); notify(); })
