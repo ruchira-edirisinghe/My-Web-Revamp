@@ -11,7 +11,7 @@
     "build": "next build",
     "github-stats": "node scripts/github-stats.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "tsc --noEmit -p .",
     "images": "node scripts/optimize-images.mjs",
     "images:check": "node scripts/optimize-images.mjs --dry-run",
     "images:webp": "node scripts/to-webp.mjs",
