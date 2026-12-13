@@ -149,6 +149,113 @@ export const DEV: DevProject[] = [
       'Keeping a log of our decisions and writing a dev diary for every release keeps the three of us on the same page, and it’ll help us later on too.',
     ],
   },
+  /* ──────────────────────────────── NEARLY ──────────────────────────────── */
+  {
+    kind: 'dev',
+    slug: 'nearly',
+    title: 'Nearly',
+    tagline: 'A location alarm for Android. Pin your stop, fall asleep on the train or bus, and Nearly wakes you up just before you get there.',
+    kicker: 'Android App · Open Source',
+    cover: '/Images/projects/nearly/cover.webp',
+    accent: '#5b7cff',
+    accent2: '#ff5a7a',
+    facts: [
+      { label: 'Role', value: 'Product · UI design · Android engineering' },
+      { label: 'Platform', value: 'Android 8.0+' },
+      { label: 'Type', value: 'Location alarm + alarm clock + widget' },
+      { label: 'Stack', value: 'Kotlin · Jetpack Compose · OpenStreetMap' },
+      { label: 'Version', value: 'v0.3.2 · Dec 2026' },
+      { label: 'Licence', value: 'Open source · MIT' },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/ruchira-edirisinghe/Nearly' },
+      { label: 'Download the APK', href: 'https://github.com/ruchira-edirisinghe/Nearly/releases/latest' },
+    ],
+    overview: [
+      'You get on the train at Colombo Fort, the carriage is warm and your eyes start to close. A normal alarm can’t help, because nobody knows whether the ride takes an hour and ten minutes or an hour and forty, so you either stay awake or wake up two stations too late.',
+      'Nearly doesn’t care about the clock, it watches the map. Tell it where you’re getting off and it rings when you’re about 2 km out, whether that’s in 50 minutes or two hours. It works for trains, buses, cars, motorbikes, bicycles and walks, it learns how long your usual trips take, and the alarm lights up the lock screen and rings even on silent until you swipe it away.',
+    ],
+    problem: [
+      { icon: 'Clock', title: 'Time is the wrong trigger', text: 'Journey times swing with signals, crossings and stops, so an alarm set by the clock is either too early or too late. The trigger has to be where you are, not what time it is.' },
+      { icon: 'Moon', title: 'Android puts apps to sleep', text: 'Doze and makers’ battery savers pause background apps, which is the last thing an alarm that has to fire mid-trip can afford.' },
+      { icon: 'Satellite', title: 'GPS drops out', text: 'Tunnels, cuttings and rural stretches lose the signal for minutes at a time, exactly when the train might be passing your stop.' },
+      { icon: 'Wallet', title: 'Maps cost money', text: 'Most map SDKs need a key and a bill. An open source app for commuters needed maps, search and routes that are free and need no account.' },
+    ],
+    features: [
+      { icon: 'MapPin', title: 'Pin your stop', text: 'Search for a place with railway stations first, drop a pin, paste coordinates or a map link, or share a location from another maps app, including Google Maps short links.' },
+      { icon: 'AlarmClock', title: 'An alarm that wakes you', text: 'Full screen over the lock screen, on the alarm stream so it rings on silent, a gentle ramp, strong vibration and swipe up to dismiss so a sleepy tap can’t switch it off.' },
+      { icon: 'Volume2', title: 'It says your stop', text: '“Wake up. Mirigama is 2 kilometres away.” An optional torch flash helps in noisy carriages, and snooze rings again 500 m closer.' },
+      { icon: 'Satellite', title: 'Tracking you can trust', text: 'A foreground service keeps watching with the screen off, and if GPS drops it keeps estimating from your last speed and rings if you might have passed your stop.' },
+      { icon: 'Earth', title: 'Free maps', text: 'OpenStreetMap maps with a navy night map, railway lines and stations drawn for train trips, place search and road routes, none of which needs a key.' },
+      { icon: 'ChartColumn', title: 'Trips remembered', text: 'A trip log with time, distance and average speed, a seven-day chart, a breakdown by mode and the typical journey time for each saved place.' },
+      { icon: 'Smartphone', title: 'Widget and notification', text: 'The trip notification draws your train, bus or car riding a line to your stop, and the home-screen widget shows the live trip or “Where to?” with your usual places.' },
+      { icon: 'Bell', title: 'A plain alarm clock too', text: 'Time-of-day alarms, once or on the days you choose, with the same sound, voice, torch and swipe to stop as the trip alarm.' },
+    ],
+    screens: [
+      {
+        label: 'In the app',
+        orientation: 'portrait',
+        shots: shots('/Images/projects/nearly', [
+          ['home', 'Home - Where to next?'],
+          ['plan', 'Planning a trip to Mirigama'],
+          ['live-trip', 'A live trip - sleep well, we’ll wake you'],
+          ['live-map', 'The live map along the railway'],
+          ['alarm', 'Wake up! The stop is 1.9 km away'],
+          ['live-trip-light', 'The live trip in the light theme'],
+          ['trips', 'Trips - every ride logged'],
+          ['stats', 'Stats - time on the move'],
+          ['alarm-clock', 'The alarm clock'],
+          ['widget', 'Home-screen widgets in three sizes'],
+        ]),
+      },
+      {
+        label: 'The trip notification',
+        orientation: 'landscape',
+        shots: shots('/Images/projects/nearly', [['notification', 'The ongoing trip notification, collapsed and expanded']]),
+      },
+    ],
+    architecture: {
+      summary: 'A single-module Kotlin app. The decisions live in a plain Kotlin trip engine with no Android code, so every rule is unit tested, and the Android side is a Compose UI, a foreground tracking service, the alarm activity, the widget and a small JSON store on the phone.',
+      parts: [
+        { icon: 'Brain', title: 'TripEngine', text: 'Takes each GPS fix, throws away inaccurate ones and impossible jumps, measures the distance to your pin minus half the GPS error so it rings early rather than late, and decides when to ring.' },
+        { icon: 'Timer', title: 'Smart check timing', text: 'The next location request is timed from the fastest you could reach the boundary at your mode’s top speed: minutes apart when you’re far away, seconds apart close in.' },
+        { icon: 'Footprints', title: 'Dead reckoning', text: 'When the GPS goes quiet for long enough, the engine estimates from your last speed and rings if you could have crossed the line, so a tunnel can’t make you miss your stop.' },
+        { icon: 'TrendingUp', title: 'An ETA that learns', text: 'The estimate starts from the trip’s own average speed, blends in the current speed, applies a route factor per mode, and switches to the median of your own past trips once you have a few.' },
+        { icon: 'Database', title: 'One file, on the phone', text: 'Trips, places and settings live in one nearly.json on the phone and never leave it. Backup and restore write the same file.' },
+        { icon: 'RadioTower', title: 'Self-updating', text: 'Each time the app opens it checks the GitHub releases, shows what’s new, downloads inside the app and hands the APK to Android’s installer, never during a trip.' },
+      ],
+    },
+    stack: [
+      { group: 'App', items: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Coroutines'] },
+      { group: 'Location & alarms', items: ['Fused location', 'Foreground service', 'Full-screen intent', 'AlarmManager', 'Text-to-speech'] },
+      { group: 'Maps', items: ['OpenStreetMap tiles', 'OpenRailwayMap', 'OSM search and routing'] },
+      { group: 'Quality & tooling', items: ['JUnit', 'Robolectric render tests', 'GitHub Releases updater'] },
+    ],
+    challenges: [
+      { problem: 'Checking the GPS every few seconds for a two-hour trip drains the battery, but checking rarely risks missing the stop.', solution: 'The check interval is worked out from the fastest you could possibly reach the boundary, so it’s rare when you’re far away and frequent when you’re close, and it can never check too late.' },
+      { problem: 'A fuzzy GPS fix could put you outside the radius when you’re already inside.', solution: 'The distance used is the straight line to your pin minus half the GPS uncertainty, so a bad fix makes the alarm a little early instead of a little late.' },
+      { problem: 'Phone makers kill background apps in different ways.', solution: 'Nearly walks you through battery and autostart settings on Xiaomi, Samsung, Oppo, Vivo and others, and warns you when the alarm volume is off or the battery is low.' },
+      { problem: 'Screenshots go out of date as soon as the UI changes.', solution: 'Every screen on this page is the real app rendered by Robolectric tests with sample trips, so they can be rendered again from the code at any time.' },
+    ],
+    results: {
+      metrics: [
+        { value: '6', label: 'travel modes, each with its own speed' },
+        { value: '2 km', label: 'default wake distance, 300 m to 10 km' },
+        { value: '0', label: 'accounts, analytics or ads' },
+        { value: 'MIT', label: 'open source licence' },
+      ],
+      points: [
+        'A complete Android app with a location alarm, a plain alarm clock, saved places, a trip log and stats, a widget, a Quick Settings tile and shortcuts.',
+        'Private by design: location is used only during a trip, and the only network calls are for OpenStreetMap tiles, search and routes plus the update check.',
+        'It updates itself from GitHub releases, and every screen on this page is rendered from the real app code.',
+      ],
+    },
+    learned: [
+      'The right trigger matters more than any feature. Switching from time to place is the whole product.',
+      'On Android, an alarm that must fire is a negotiation with the operating system, so the app has to explain itself to the person as much as to the phone.',
+      'Ringing early is always better than ringing late, and building that bias into every calculation kept the rules simple.',
+    ],
+  },
   /* ──────────────────────────────── MERGIO ───────────────────────────────── */
   {
     kind: 'dev',
