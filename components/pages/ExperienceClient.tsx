@@ -39,7 +39,7 @@ const ROLES: Role[] = [
   {
     co: 'Ruach Holdings', role: 'Contract UI/UX Engineer', from: '2024 Sept', to: '2024 Nov', place: 'Colombo, Sri Lanka',
     logo: 'ruach.webp', c: '#c39bff', tags: ['Contract'],
-    desc: <>On this contract I handled the full UI/UX design for InsiderHub, a social media platform built for a Sri Lankan audience. I worked out how the app should flow and designed interfaces that felt familiar and easy for local users, while making sure they supported what the platform was trying to do.</>,
+    desc: <>On this contract I collaborated on InsiderHub, a social media platform built for a Sri Lankan audience. Working with the design team, I helped work out how the app should flow and designed interfaces that felt familiar and easy for local users, while supporting what the platform was trying to do.</>,
   },
   {
     co: 'ZUSE Technologies', role: 'UI/UX Engineer', from: '2023 Nov', to: '2024 Aug', place: 'Colombo, Sri Lanka',
