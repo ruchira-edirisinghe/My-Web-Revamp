@@ -1342,3 +1342,43 @@ body:has(.gs-page) footer {
     transform: none !important; /* Force reset zoom if triggered by some chance */
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STACKED CARDS - where a card list runs in one column (every list on a
+   phone; the challenges on every screen), its cards are sticky, each a
+   little lower than the one before, so as the page scrolls every card slides
+   up and stacks over the last like a pile of tickets. stack-cards.ts sets
+   --cover (0-1, how much of a card the next one covers) and the covered card
+   sinks back and dims by that much.
+   ══════════════════════════════════════════════════════════════════════════ */
+.gs-page { --stack-top: 124px; }
+.gs-challenges > * {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i, 0) * 14px);
+  scale: calc(1 - var(--cover, 0) * 0.05);
+  filter: brightness(calc(1 - var(--cover, 0) * 0.4));
+  transform-origin: 50% 0;
+}
+.gs-challenges { gap: 18px; }
+:is(.gs-challenges, .gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > :nth-child(2) { --i: 1; }
+:is(.gs-challenges, .gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > :nth-child(3) { --i: 2; }
+:is(.gs-challenges, .gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > :nth-child(4) { --i: 3; }
+:is(.gs-challenges, .gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > :nth-child(5) { --i: 4; }
+:is(.gs-challenges, .gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > :nth-child(n + 6) { --i: 5; }
+
+@media (max-width: 768px) {
+  .gs-page { --stack-top: 104px; }
+  :is(.gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > * {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--i, 0) * 12px);
+    scale: calc(1 - var(--cover, 0) * 0.05);
+    filter: brightness(calc(1 - var(--cover, 0) * 0.4));
+    transform-origin: 50% 0;
+  }
+  :is(.gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gs-challenges > *, :is(.gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups) > * {
+    position: relative; top: auto; scale: none; filter: none;
+  }
+}

@@ -6,6 +6,7 @@ import { cssVars } from '@/lib/css';
 import { cardSrc } from '@/lib/cardSrc';
 import { initProjects } from '@/lib/scripts/projects';
 import { initCaseStudy } from '@/lib/scripts/case-study';
+import { initStackCards } from '@/lib/scripts/stack-cards';
 import { GAMES, gameBySlug } from './gameData';
 import TicketHero from '@/components/pages/showcase/TicketHero';
 import SectionRail from '@/components/pages/showcase/SectionRail';
@@ -38,7 +39,7 @@ export default function GameShowcase({ slug }: { slug: string }) {
   const dir = `/Images/projects/${g.slug}`;
 
   useEffect(() => {
-    const disposers = [initProjects(), initCaseStudy()];
+    const disposers = [initProjects(), initCaseStudy(), initStackCards()];
     return () => disposers.forEach((d) => d && d());
   }, []);
 

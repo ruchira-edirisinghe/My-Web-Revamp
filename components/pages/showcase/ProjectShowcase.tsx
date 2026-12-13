@@ -6,6 +6,7 @@ import { cssVars } from '@/lib/css';
 import { cardSrc } from '@/lib/cardSrc';
 import { initProjects } from '@/lib/scripts/projects';
 import { initCaseStudy } from '@/lib/scripts/case-study';
+import { initStackCards } from '@/lib/scripts/stack-cards';
 import type { Challenge, DesignStudy, DevProject, Item, Metric, Project, ShotGroup, WebGame } from './types';
 import { PROJECTS, projectBySlug } from './data/index';
 import DesignSystem from './DesignSystem';
@@ -273,7 +274,7 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
   }));
 
   useEffect(() => {
-    const disposers = [initProjects(), initCaseStudy()];
+    const disposers = [initProjects(), initCaseStudy(), initStackCards()];
     return () => disposers.forEach((d) => d && d());
   }, []);
 
