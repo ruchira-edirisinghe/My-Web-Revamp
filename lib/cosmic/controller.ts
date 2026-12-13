@@ -20,12 +20,19 @@ let covered =
   (document.documentElement.classList.contains('intro') || document.documentElement.classList.contains('pt-cover'));
 const waiting = new Set<() => void>();
 
-/** An overlay is now hiding the page. */
-export function cover() { covered = true; }
+/** An overlay is now hiding the page. Scrolling is held until it opens
+ *  (html.re-open lifts the hold, styles/cosmic.css). */
+export function cover() {
+  covered = true;
+  document.documentElement.classList.remove('re-open');
+}
 
 /** The overlay is opening: pages may show themselves. */
 export function reveal() {
   covered = false;
+  // The page can be scrolled from the moment the overlay starts to open, not
+  // only once it has gone. Scrollbar changes land while it still covers all.
+  document.documentElement.classList.add('re-open');
   const fns = Array.from(waiting);
   waiting.clear();
   fns.forEach((fn) => fn());
