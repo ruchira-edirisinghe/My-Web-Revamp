@@ -41,15 +41,6 @@ type Platform = 'all' | 'mobile';
 
 const isMobile = (p: DevelopmentProject) => p.cat.split(' ').includes('mobile');
 
-/** The spotlight: one live product, one design study, one Unity game, one web game. */
-const SPOTLIGHT: { href: string; kicker: string; facts: [string, string][] }[] = [
-  { href: '/projects/development/catalogie', kicker: 'Live product · Ongoing', facts: [['Role', 'Design + build'], ['Team', '3 people'], ['Stack', 'PERN · TypeScript']] },
-  { href: '/projects/development/747social', kicker: 'Social casino · Web + mobile', facts: [['Role', 'UI/UX design'], ['Screens', '90+ high-fidelity'], ['Themes', 'Light & dark']] },
-  { href: '/projects/development/void-armada', kicker: 'Unity 6 · Online multiplayer', facts: [['Engine', 'Unity 6 · C#'], ['Online', 'SignalR rooms'], ['AI', 'Veteran · Warlord']] },
-  { href: '/projects/development/collapse-factor', kicker: 'Playable · Blueprint Jenga cash-out', facts: [['Engine', 'Next.js · three.js'], ['Return', '97% every step'], ['Tower', '48 blocks']] },
-];
-
-const coverOf = (p: DevelopmentProject) => p.img.replace('-thumb.webp', '-card.webp');
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const matchesQuery = (p: DevelopmentProject, q: string) => {
@@ -66,78 +57,6 @@ const CAT_ICONS: Record<Cat, ReactNode> = {
   unity: <><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6Z" /><path d="M3.5 6 10 9.5 16.5 6" /><path d="M10 9.5v8" /></>,
   game: <><path d="M6.5 6h7A3.5 3.5 0 0 1 17 9.5l.5 3.6a1.9 1.9 0 0 1-3.3 1.5L12.5 13h-5l-1.7 1.6a1.9 1.9 0 0 1-3.3-1.5L3 9.5A3.5 3.5 0 0 1 6.5 6Z" /><path d="M7 8.3v3M5.5 9.8h3" /><circle cx="13" cy="9" r=".6" /><circle cx="14.5" cy="10.6" r=".6" /></>,
 };
-
-/* ── Spotlight carousel ────────────────────────────────────────────────────── */
-
-/** Advances when the active rail item's progress bar finishes, so pausing the
- *  bar (hover / focus) pauses the rotation with it. No auto-advance under
- *  reduced motion. */
-function Spotlight() {
-  const items = SPOTLIGHT.map((s) => ({ ...s, p: DEVELOPMENT_PROJECTS.find((x) => x.href === s.href)! })).filter((s) => s.p);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [still, setStill] = useState(false);
-  useEffect(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
-
-  const cur = items[active];
-  const kind = kindOf(cur.p);
-  const next = () => setActive((a) => (a + 1) % items.length);
-
-  return (
-    <section
-      className={`px-spot px-${kind}`}
-      aria-roledescription="carousel"
-      aria-label="Featured projects"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false); }}
-    >
-      <div className="px-spot-stage">
-        <div className="px-spot-media">
-          {items.map((s, i) => (
-            <img key={s.href} src={coverOf(s.p)} alt={i === active ? s.p.alt : ''} aria-hidden={i !== active}
-              className={i === active ? 'on' : ''} loading="eager" decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
-          ))}
-        </div>
-        <div className="px-spot-copy" key={active} aria-live={paused ? 'polite' : 'off'}>
-          <div className="px-spot-top">
-            <span className="px-chip">{KIND[kind].badge}</span>
-            <span className="px-spot-count">{pad(active + 1)} / {pad(items.length)}</span>
-          </div>
-          <span className="px-kicker">{cur.kicker}</span>
-          <h3 className="px-spot-title">{cur.p.title}</h3>
-          <p className="px-spot-desc">{cur.p.desc}</p>
-          <dl className="px-facts">
-            {cur.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-          <div className="px-actions">
-            <Link href={cur.p.href} className="px-btn">{KIND[kind].cta} <i><Icon name="ArrowRight" /></i></Link>
-            {cur.p.play && (
-              <a href={cur.p.play} target="_blank" rel="noopener" className="px-btn px-btn-ghost" aria-label={`Play ${cur.p.title} (opens in a new tab)`}>
-                <Icon name="Play" fill="currentColor" /> Play now
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-      <div className="px-spot-rail" role="tablist" aria-label="Choose a featured project">
-        {items.map((s, i) => (
-          <button key={s.href} type="button" role="tab" aria-selected={i === active}
-            className={`px-rail-item px-${kindOf(s.p)}${i === active ? ' on' : ''}`} onClick={() => setActive(i)}>
-            <img src={s.p.img} alt="" loading="eager" decoding="async" />
-            <span className="px-rail-text"><b>{s.p.title}</b><small>{KIND[kindOf(s.p)].short}</small></span>
-            <span className="px-rail-bar" aria-hidden="true">
-              {i === active && !still && (
-                <span key={active} className="run" style={{ animationPlayState: paused ? 'paused' : 'running' }} onAnimationEnd={next} />
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ── Gallery card ──────────────────────────────────────────────────────────── */
 
@@ -426,9 +345,6 @@ export default function DevelopmentProjectsClient() {
             </ul>
           </div>
         </header>
-
-        <h2 className="pj-section-h px-h">Spotlight</h2>
-        <Spotlight />
 
         <div ref={resultsTop} className="px-anchor" />
         <div className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
