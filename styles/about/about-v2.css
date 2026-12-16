@@ -881,36 +881,122 @@
 .ab-pod-text > :nth-child(2) { --n: 1; }
 .ab-pod-text > :nth-child(3) { --n: 2; }
 
-/* ── Tech stack: a plain index (AboutStack.tsx, data in stack.tsx) ──
-   One row per group: its name on the left, its tools written out after it,
-   each with its own logo in its own colours. No boxes and no effects; the rows
-   only come in with the page's usual .ab-rv reveal. */
-.ts-index { max-width: 1040px; margin: 56px auto 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.ts-row {
-  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start;
-  padding: 22px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* ── Tech stack: five honeycombs (AboutStack.tsx, data in stack.tsx) ──
+   One card per group, in the crafts' glass and with their spotlight. Each
+   comb is a cluster of rounded hex tiles: the group's own tile first, in its
+   colour, then one per tool with its logo. lib/scripts/stack-comb.ts ripples
+   the comb under the pointer (scale + translate only) and names the tool.
+   Tiles are placed from their column and row (--x / --y, half a row lower on
+   odd columns) and sized from the card's width (cqw), so no script lays
+   them out. Four columns on wide cards, six on phones. */
+.ts-combs {
+  --ts-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86.6' preserveAspectRatio='none'%3E%3Cpath d='M20 8.66Q25 0 35 0L65 0Q75 0 80 8.66L95 34.64Q100 43.3 95 51.96L80 77.94Q75 86.6 65 86.6L35 86.6Q25 86.6 20 77.94L5 51.96Q0 43.3 5 34.64Z'/%3E%3C/svg%3E");
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
 }
-.ts-group {
-  display: flex; align-items: center; gap: 10px; min-height: 26px; margin: 0;
-  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
+.ts-card {
+  flex: 0 1 calc((100% - 44px) / 3); min-width: 0;
+  display: flex; flex-direction: column;
+  padding: 28px 26px 22px; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 60%), rgba(10, 12, 26, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--ab-in), border-color 0.4s;
 }
-.ts-n { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.3); }
-.ts-list { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 0; padding: 0; list-style: none; }
-.ts-item { display: inline-flex; align-items: center; gap: 10px; min-height: 26px; font-size: 15px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
-.ts-item img, .ts-mono { flex: none; width: 22px; height: 22px; }
-.ts-item img { object-fit: contain; }
+.ts-card:hover, .ts-card:focus-within { border-color: color-mix(in srgb, var(--c) 30%, transparent); }
+.ts-card:focus-within > .ab-spot-fx { opacity: 1; }
+.ts-card:focus-within::after { opacity: 1; animation-play-state: running; }
+.ts-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ts-count { margin: 0 0 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--c); opacity: 0.85; }
+.ts-name {
+  margin: 0; font-family: 'Epic Pro', sans-serif; font-weight: 400;
+  font-size: clamp(18px, 1.5vw, 21px); line-height: 1.18; text-transform: uppercase; letter-spacing: 0.02em; color: #fff;
+}
+.ts-no {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 44px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.ts-card:hover .ts-no, .ts-card:focus-within .ts-no { -webkit-text-stroke-color: var(--c); }
+
+/* The comb. --w is a tile's width, --h its height, --sx/--sy the step to the
+   next column/row (a flat-topped hex overlaps its neighbour by a quarter). */
+/* It takes the card's spare height (cards in a row match the tallest), so the
+   comb sits centred and the name line lines up along the row. */
+.ts-box { container-type: inline-size; flex: 1; display: grid; align-content: center; margin: 26px 0 0; }
+.ts-comb {
+  --g: 6px;
+  --w: min(84px, (100cqw - 3 * var(--g)) / 3.25);
+  --h: calc(var(--w) * 0.866);
+  --sx: calc(var(--w) * 0.75 + var(--g)); --sy: calc(var(--h) + var(--g));
+  position: relative; margin: 0 auto; padding: 0; list-style: none;
+  width: calc((var(--w4) - 1) * var(--sx) + var(--w));
+  height: calc(var(--t4) * var(--sy) + var(--h));
+}
+.ts-cell {
+  --x: var(--x4); --y: var(--y4);
+  position: absolute; left: calc(var(--x) * var(--sx)); top: calc(var(--y) * var(--sy));
+  width: var(--w); height: var(--h); outline: none;
+  -webkit-mask: var(--ts-hex) 0 0 / 100% 100% no-repeat; mask: var(--ts-hex) 0 0 / 100% 100% no-repeat;
+  background: rgba(255, 255, 255, 0.1);
+  transition: scale 0.2s ease-out, translate 0.2s ease-out, background-color 0.25s;
+}
+.ts-cell > span {
+  position: absolute; inset: 1.5px; display: grid; place-items: center;
+  -webkit-mask: var(--ts-hex) 0 0 / 100% 100% no-repeat; mask: var(--ts-hex) 0 0 / 100% 100% no-repeat;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 60%), #0b0d1d;
+  transition: background-color 0.25s;
+}
+.ts-cell img, .ts-mono { width: 40%; height: 40%; }
+.ts-cell img { object-fit: contain; }
 /* A tool with no logo of its own (HLSL): its initials on a plain key. */
 .ts-mono {
-  display: grid; place-items: center; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.4);
-  font: 700 8.5px/1 ui-monospace, 'Cascadia Code', Consolas, monospace; color: rgba(255, 255, 255, 0.85);
+  display: grid; place-items: center; border-radius: 22%; border: 1.5px solid rgba(255, 255, 255, 0.55);
+  font: 800 calc(var(--w) * 0.12)/1 ui-monospace, 'Cascadia Code', Consolas, monospace; font-style: normal; color: rgba(255, 255, 255, 0.9);
 }
-@media (max-width: 760px) {
-  .ts-index { margin-top: 36px; }
-  .ts-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 2px; }
-  .ts-list { gap: 8px 18px; }
-  .ts-item { gap: 8px; min-height: 24px; font-size: 13.5px; }
-  .ts-item img, .ts-mono { width: 20px; height: 20px; }
+/* The tile under the pointer, or focused: its rim and face take the group's colour. */
+.ts-cell.is-hot { z-index: 2; background: color-mix(in srgb, var(--c) 75%, transparent); }
+.ts-cell.is-hot > span {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 8%, transparent) 70%), #0d1022;
+}
+/* The group's own tile: solid colour, its number and name. */
+.ts-cell.is-head { background: color-mix(in srgb, var(--c) 70%, #fff); }
+.ts-cell.is-head > span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c) 75%);
+  color: #0b0d1d;
+}
+.ts-cell.is-head b { font-family: 'Epic Pro', sans-serif; font-weight: 400; font-size: calc(var(--w) * 0.3); line-height: 0.9; }
+.ts-cell.is-head small { font-size: max(8px, calc(var(--w) * 0.11)); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* The name of the lit tile, or a hint until one is lit. */
+.ts-read {
+  display: flex; justify-content: center; min-height: 16px; margin: 16px 0 0;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; line-height: 16px;
+}
+.ts-read b { color: var(--c); }
+.ts-read b:empty { display: none; }
+.ts-read b:not(:empty) + .ts-hint { display: none; }
+.ts-hint { color: rgba(255, 255, 255, 0.34); }
+.ts-hint-t { display: none; }
+@media (hover: none) { .ts-hint-m { display: none; } .ts-hint-t { display: inline; } }
+
+@media (max-width: 1100px) {
+  .ts-card { flex-basis: calc((100% - 22px) / 2); max-width: 460px; }
+}
+@media (max-width: 640px) {
+  .ts-combs { gap: 16px; }
+  .ts-card { flex-basis: 100%; padding: 24px 20px 18px; border-radius: 24px; }
+  .ts-no { font-size: 38px; }
+  .ts-box { margin-top: 20px; }
+  .ts-comb {
+    --g: 5px;
+    --w: min(64px, (100cqw - 5 * var(--g)) / 4.75);
+    width: calc((var(--w6) - 1) * var(--sx) + var(--w));
+    height: calc(var(--t6) * var(--sy) + var(--h));
+  }
+  .ts-cell { --x: var(--x6); --y: var(--y6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-cell { transition: background-color 0.25s; }
 }
 
 /* ── Zenitron channels ── */
