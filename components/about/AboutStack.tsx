@@ -1,5 +1,6 @@
 import { cssVars } from '@/lib/css';
 import { ORBITS } from '@/components/about/data';
+import SpotFx from '@/components/about/SpotFx';
 
 /* About: the tech stack as three decks - one per kind of tool, each with
    every tool in view at once on a small grid. Each deck has a turning orbit
@@ -25,6 +26,7 @@ export default function AboutStack() {
       <div className="ab-decks">
         {ORBITS.map((o, i) => (
           <article key={o.key} className="ab-deck ab-spot ab-rv" style={cssVars({ '--c': o.c, '--d': `${i * 0.12}s`, '--n': o.tools.length })}>
+            <SpotFx />
             <header className="ab-deck-head">
               <span className="ab-deck-emblem" aria-hidden="true">
                 <i className="is-1"><b /></i>

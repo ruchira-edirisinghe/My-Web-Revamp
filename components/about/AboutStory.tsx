@@ -1,3 +1,4 @@
+import SpotFx from '@/components/about/SpotFx';
 import { cssVars } from '@/lib/css';
 
 /* About: the story (a crew card with the greeting, rotating roles and quick
@@ -129,6 +130,7 @@ export default function AboutStory() {
         <div className="ab-craft-grid">
           {CRAFTS.map((c, i) => (
             <article key={c.label} className="ab-craft ab-spot ab-rv" style={cssVars({ '--c': c.c, '--d': `${i * 0.12}s` })}>
+              <SpotFx />
               <div className="ab-craft-top">
                 <span className="ab-craft-ico" aria-hidden="true">
                   <i className="ab-craft-orbit" />

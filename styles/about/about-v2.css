@@ -55,24 +55,34 @@
 }
 .ab-rv.is-in { opacity: 1; translate: none; }
 
-/* Spotlight cards: a glow follows the pointer, a gradient rim turns on hover. */
+/* Spotlight cards: a glow follows the pointer, a gradient rim turns on hover.
+   The glow is its own element (SpotFx) moved with `translate` on its own layer:
+   it used to be a ::before painted from --mx/--my set on the card, and since
+   custom properties inherit, every pointer move restyled the card's whole
+   subtree and repainted it (on the GitHub panel, ~400 calendar cells a frame). */
 .ab-spot { position: relative; isolation: isolate; }
-.ab-spot::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c, #5ce0ff) 16%, transparent), transparent 60%);
+.ab-spot-fx {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity 0.4s;
 }
+.ab-spot-fx > i {
+  position: absolute; left: -420px; top: -420px; width: 840px; height: 840px; border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--c, #5ce0ff) 16%, transparent), transparent 60%);
+  translate: 50% 0; will-change: translate;
+}
+.ab-spot:hover > .ab-spot-fx, .ab-spot:focus-visible > .ab-spot-fx, .ab-spot.is-on > .ab-spot-fx { opacity: 1; }
 .ab-spot::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: conic-gradient(from var(--ab-ang), transparent 0 55%, var(--c, #5ce0ff) 75%, #fff 80%, transparent 92%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity 0.4s;
+  /* Its own layer, so the turning rim repaints itself and not the card under it. */
+  will-change: opacity;
   /* Only turns while it shows: a hidden rim restyling 30 times a second still costs. */
   animation: ab-rim 4s steps(120) infinite paused;
 }
 @keyframes ab-rim { to { --ab-ang: 360deg; } }
-.ab-spot:hover::before, .ab-spot:focus-visible::before, .ab-spot.is-on::before { opacity: 1; }
 .ab-spot:hover::after, .ab-spot:focus-visible::after, .ab-spot.is-on::after { opacity: 1; animation-play-state: running; }
 .ab-spot:not(:hover):not(:focus-visible):not(.is-on)::after { animation-play-state: paused; }
 
