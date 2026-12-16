@@ -12,6 +12,7 @@ import AboutVoices from '@/components/about/AboutVoices';
 import AboutHero from '@/components/about/AboutHero';
 import CvViewer, { preloadCv } from '@/components/about/CvViewer';
 import { initAbout } from '@/lib/scripts/about';
+import { initStackComb } from '@/lib/scripts/stack-comb';
 
 const CV_SRC = '/docs/Ruchira_Edirisinghe_CV.pdf';
 const CV_FILE = 'Ruchira_Edirisinghe_CV.pdf';
@@ -21,7 +22,7 @@ export default function AboutClient() {
   const [isCvViewerOpen, setIsCvViewerOpen] = useState(false);
 
   useEffect(() => {
-    const disposers = [initAbout()];
+    const disposers = [initAbout(), initStackComb()];
     return () => disposers.forEach((d) => d && d());
   }, []);
 
