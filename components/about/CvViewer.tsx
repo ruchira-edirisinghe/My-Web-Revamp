@@ -150,6 +150,15 @@ export default function CvViewer({ open, onClose, src, fileName, title }: {
     else setClosing(true);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The fade's animationend unmounts it, but browsers hold animations (and so
+  // that event) in a hidden or covered window, so a timer makes sure it goes.
+  const finish = () => { setMounted(false); setClosing(false); };
+  useEffect(() => {
+    if (!closing) return;
+    const t = window.setTimeout(finish, 500);
+    return () => window.clearTimeout(t);
+  }, [closing]);
+
   // Load the document and each page's size and links once.
   useEffect(() => {
     if (!mounted || pages) return;
@@ -179,9 +188,11 @@ export default function CvViewer({ open, onClose, src, fileName, title }: {
     return () => { dead = true; };
   }, [mounted, pages, src, attempt]);
 
-  // Freeze the page, take focus, and keep Escape and Tab inside.
+  // Freeze the page, take focus, and keep Escape and Tab inside - while open,
+  // not while it fades out, so a late or missed animationend never leaves the
+  // page stuck where the viewer was opened.
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || closing) return;
     lockScroll();
     const back = document.activeElement as HTMLElement | null;
     closeBtn.current?.focus({ preventScroll: true });
@@ -204,7 +215,7 @@ export default function CvViewer({ open, onClose, src, fileName, title }: {
       unlockScroll();
       if (back?.isConnected) back.focus({ preventScroll: true });
     };
-  }, [mounted]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mounted, closing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Pages fill the width they're given, up to a comfortable reading size.
   useEffect(() => {
@@ -249,8 +260,7 @@ export default function CvViewer({ open, onClose, src, fileName, title }: {
       aria-label={title}
       onAnimationEnd={(e) => {
         if (!closing || e.target !== e.currentTarget) return;
-        setMounted(false);
-        setClosing(false);
+        finish();
       }}
     >
       <header className="cvv-bar">

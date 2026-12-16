@@ -4,10 +4,14 @@ import { createPortal } from 'react-dom';
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock';
 import { prefersReducedMotion } from '@/lib/scripts/_util';
 
+/** Past the longest close animation (the phone sheet: 0.36s after a 0.04s delay). */
+const CLOSE_FALLBACK_MS = 600;
+
 /* The site's popup: a centred card on desktop, a bottom sheet on phones that
    slides up on open and folds back down on close (styles/ext-guard.css).
    It stays mounted until the closing animation ends, then calls `onClosed`.
-   While open the page is frozen in place (lib/scroll-lock), Escape and a tap
+   While open (not while it fades out) the page is frozen in place
+   (lib/scroll-lock), Escape and a tap
    outside close it, and Tab stays inside. The element marked data-autofocus
    (or the first button) takes focus. */
 export default function Sheet({ open, onClose, onClosed, color = '#8cd2ff', labelledBy, describedBy, children }: {
@@ -34,8 +38,22 @@ export default function Sheet({ open, onClose, onClosed, color = '#8cd2ff', labe
     else setClosing(true);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Done closing: unmount and tell the caller. The card's animationend
+  // normally gets here, but browsers hold animations (and so that event) in a
+  // hidden or covered window, behind a download prompt, and so on, so a timer
+  // a little past the longest close animation makes sure it always happens.
+  const finish = () => { setMounted(false); setClosing(false); closedRef.current?.(); };
   useEffect(() => {
-    if (!mounted) return;
+    if (!closing) return;
+    const t = window.setTimeout(finish, CLOSE_FALLBACK_MS);
+    return () => window.clearTimeout(t);
+  }, [closing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // While open the page is frozen; it's let go the moment closing starts, not
+  // when the fade ends, so a late (or missed) animationend never leaves the
+  // page stuck where the popup was opened.
+  useEffect(() => {
+    if (!mounted || closing) return;
     lockScroll();
     const el = card.current;
     (el?.querySelector<HTMLElement>('[data-autofocus]') || el?.querySelector<HTMLElement>('button, a[href]'))?.focus({ preventScroll: true });
@@ -49,7 +67,7 @@ export default function Sheet({ open, onClose, onClosed, color = '#8cd2ff', labe
     };
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); unlockScroll(); };
-  }, [mounted]);
+  }, [mounted, closing]);
 
   if (!mounted) return null;
   return createPortal(
@@ -67,9 +85,7 @@ export default function Sheet({ open, onClose, onClosed, color = '#8cd2ff', labe
         aria-describedby={describedBy}
         onAnimationEnd={(e) => {
           if (!closing || e.target !== e.currentTarget) return;
-          setMounted(false);
-          setClosing(false);
-          closedRef.current?.();
+          finish();
         }}
       >
         <span className="xg-grab" aria-hidden="true" />
