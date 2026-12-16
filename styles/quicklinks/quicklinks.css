@@ -353,10 +353,6 @@ body::after {
   transform: rotate(90deg) scale(1.1);
 }
 
-body.menu-open {
-  overflow: hidden;
-}
-
 .mobile-logo-link {
   position: absolute;
   left: 50%;

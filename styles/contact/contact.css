@@ -311,10 +311,6 @@
       transform: translateY(-3.6px) rotate(-45deg);
     }
 
-    body.menu-open {
-      overflow: hidden;
-    }
-
     #mobile-topbar {
       position: fixed;
       top: 18px;

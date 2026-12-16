@@ -570,10 +570,6 @@ a:has(.nav-logo) {
   transform: rotate(90deg) scale(1.1);
 }
 
-body.menu-open {
-  overflow: hidden;
-}
-
 /* keep desktop music button */
 #music-btn {
   position: fixed;

@@ -553,10 +553,6 @@
       transform: rotate(90deg) scale(1.1);
     }
 
-    body.menu-open {
-      overflow: hidden;
-    }
-
     @media(max-width:768px) {
       #navbar-wrap {
         display: none;
