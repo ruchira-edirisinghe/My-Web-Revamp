@@ -88,6 +88,8 @@ export const STACK: StackGroup[] = [
       { name: 'Blender', logo: 'blender.svg' },
       { name: 'Tripo AI', logo: 'tripo-ai.webp' },
       { name: 'Meshy AI', logo: 'meshy-ai.webp' },
+      { name: 'OBS Studio', logo: 'obs-studio.svg' },
+      { name: 'Lucide', logo: 'lucide.svg' },
     ],
   },
   {
