@@ -403,11 +403,14 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
 }
 /* Scroll-in (useCardReveal): the card rises, its banner settles from a slight
    zoom and the text follows a beat later. `translate` and `scale` add to the
-   hover `transform` rather than replacing it. */
+   hover `transform` rather than replacing it.
+   The banner and text only fill backwards: an animation still in effect on
+   `translate` makes .pc-body the box the title's stretched link fills, which
+   shrank the link to the text and left the banner unclickable. */
 .pc[data-pc="wait"] { opacity: 0; }
 .pc[data-pc="in"] { animation: pc-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
-.pc[data-pc="in"] .pc-media img { animation: pc-in-img 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) both; }
-.pc[data-pc="in"] .pc-body { animation: pc-in-body 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pc-d, 0s) + 0.18s) both; }
+.pc[data-pc="in"] .pc-media img { animation: pc-in-img 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--pc-d, 0s) backwards; }
+.pc[data-pc="in"] .pc-body { animation: pc-in-body 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--pc-d, 0s) + 0.18s) backwards; }
 @keyframes pc-in { from { opacity: 0; translate: 0 40px; scale: 0.96; } }
 @keyframes pc-in-img { from { scale: 1.12; } }
 @keyframes pc-in-body { from { opacity: 0; translate: 0 14px; } }
@@ -454,6 +457,10 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
    pressed on their own: the kind chip shows every project of that kind, and a
    playable game's chip starts the game. */
 .pc-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Only the chips that do something take the click: the row's gaps and the
+   plain status chip let it through to the card. */
+.pc-chips { pointer-events: none; }
+.pc-chips > :is(a, button) { pointer-events: auto; }
 .pc-chip {
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; gap: 7px;
