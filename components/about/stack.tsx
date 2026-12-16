@@ -4,14 +4,18 @@
 
    Each tool shows its own logo, in its own colours, from
    public/Images/about/stack/ (`logo` is the file name there). A tool with no
-   logo of its own (`logo` left out) shows its initials instead. */
+   logo of its own (`logo` left out) shows its initials instead.
+
+   `c` is the group's colour, taken from the page's own accents (the same
+   cyan, violet, green, gold and pink as the story and the crafts), and
+   `short` is the word on the group's first tile in the comb. */
 
 export interface StackTool { name: string; logo?: string }
-export interface StackGroup { key: string; name: string; tools: StackTool[] }
+export interface StackGroup { key: string; name: string; short: string; c: string; tools: StackTool[] }
 
 export const STACK: StackGroup[] = [
   {
-    key: 'games', name: 'Game development',
+    key: 'games', name: 'Game development', short: 'Games', c: '#ffc94d',
     tools: [
       { name: 'Unity', logo: 'unity.svg' },
       { name: 'Unreal Engine', logo: 'unreal-engine.svg' },
@@ -26,7 +30,7 @@ export const STACK: StackGroup[] = [
     ],
   },
   {
-    key: 'web', name: 'Web & front end',
+    key: 'web', name: 'Web & front end', short: 'Web', c: '#5ce0ff',
     tools: [
       { name: 'TypeScript', logo: 'typescript.svg' },
       { name: 'JavaScript', logo: 'javascript.svg' },
@@ -40,7 +44,7 @@ export const STACK: StackGroup[] = [
     ],
   },
   {
-    key: 'apps', name: 'Apps & back end',
+    key: 'apps', name: 'Apps & back end', short: 'Apps', c: '#ff7ab6',
     tools: [
       { name: 'Node.js', logo: 'nodejs.svg' },
       { name: 'Python', logo: 'python.svg' },
@@ -53,7 +57,7 @@ export const STACK: StackGroup[] = [
     ],
   },
   {
-    key: 'design', name: 'Design & 3D',
+    key: 'design', name: 'Design & 3D', short: 'Design', c: '#bc6fff',
     tools: [
       { name: 'Figma', logo: 'figma.svg' },
       { name: 'Photoshop', logo: 'photoshop.svg' },
@@ -64,7 +68,7 @@ export const STACK: StackGroup[] = [
     ],
   },
   {
-    key: 'ai', name: 'AI & workflow',
+    key: 'ai', name: 'AI & workflow', short: 'AI', c: '#6dff8a',
     tools: [
       { name: 'Claude', logo: 'claude.svg' },
       { name: 'ChatGPT', logo: 'chatgpt.svg' },
