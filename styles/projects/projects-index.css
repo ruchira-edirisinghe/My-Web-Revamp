@@ -457,6 +457,10 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
    pressed on their own: the kind chip shows every project of that kind, and a
    playable game's chip starts the game. */
 .pc-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Only the chips that do something take the click: the row's gaps and the
+   plain status chip let it through to the card. */
+.pc-chips { pointer-events: none; }
+.pc-chips > :is(a, button) { pointer-events: auto; }
 .pc-chip {
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; gap: 7px;
