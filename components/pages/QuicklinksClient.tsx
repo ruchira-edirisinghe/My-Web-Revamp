@@ -114,7 +114,7 @@ export default function QuicklinksClient() {
               <span className="ql-avatar-ring" aria-hidden="true" />
               <span className="ql-avatar-orbit" aria-hidden="true"><i /></span>
               <div className="ql-photo">
-                <img src="/Images/links/portrait.webp" alt="Ruchira Edirisinghe" width={560} height={560} decoding="async" />
+                <img src="/Images/links/portrait.webp?v=2" alt="Ruchira Edirisinghe" width={560} height={560} decoding="async" />
               </div>
             </div>
             <p className="ql-sub">UI UX Engineer <span aria-hidden="true">|</span> Game Developer<br />Vibe Coding Enthusiast</p>
