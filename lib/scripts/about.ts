@@ -407,14 +407,24 @@ export function initAbout(): () => void {
     });
     bag.add(() => { alive = false; timers.forEach(clearTimeout); });
 
-    // Spotlight: cards follow the pointer with a soft glow (--mx / --my).
+    // Spotlight: a soft glow follows the pointer over a card. Once a frame at most,
+    // and only the glow moves (`translate` on its own <i>): no custom property is
+    // set on the card, so its subtree is never restyled. See .ab-spot-fx.
     if (window.matchMedia('(hover: hover)').matches) {
       document.querySelectorAll('.ab-spot').forEach((el: HTMLElement) => {
-        bag.on(el, 'pointermove', (e: PointerEvent) => {
+        const glow = el.querySelector<HTMLElement>(':scope > .ab-spot-fx > i');
+        if (!glow) return;
+        let raf = 0, px = 0, py = 0;
+        const paint = () => {
+          raf = 0;
           const r = el.getBoundingClientRect();
-          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+          glow.style.translate = `${(px - r.left).toFixed(1)}px ${(py - r.top).toFixed(1)}px`;
+        };
+        bag.on(el, 'pointermove', (e: PointerEvent) => {
+          px = e.clientX; py = e.clientY;
+          if (!raf) raf = requestAnimationFrame(paint);
         });
+        bag.add(() => cancelAnimationFrame(raf));
       });
     }
 

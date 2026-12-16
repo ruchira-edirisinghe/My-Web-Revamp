@@ -7,6 +7,7 @@ import {
 import { cssVars } from '@/lib/css';
 import { BRAND } from '@/components/BentoCard';
 import data from '@/components/about/github-stats.json';
+import SpotFx from '@/components/about/SpotFx';
 
 /* About: life on GitHub. Six stat tiles and the contribution calendar, for all
    time or one year at a time. The numbers come from a snapshot made at build
@@ -220,6 +221,7 @@ export default function AboutGithub() {
       </header>
 
       <div ref={panel} className="gh-panel ab-spot ab-rv" data-live={seen ? '' : undefined} style={cssVars({ '--c': '#5ce0ff' })}>
+        <SpotFx />
         <div className="gh-top">
           <a className="gh-who" href={PROFILE} target="_blank" rel="noopener noreferrer">
             <span className="gh-who-mark" aria-hidden="true">
