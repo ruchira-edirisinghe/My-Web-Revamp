@@ -45,6 +45,33 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 /** Any sky but `not`. */
 const otherSky = (not: number) => (not + 1 + Math.floor(Math.random() * (PALETTES.length - 1))) % PALETTES.length;
 
+/* Scrolling is held while the cover is up by swallowing the gestures and keys
+   that scroll, not with `overflow: hidden`: toggling that on <html>/<body>
+   throws the page back to the top in mobile Safari and Chrome on Android
+   (lib/scroll-lock.ts), which showed through the flood as a jump to the top
+   before the next page opened. */
+const SCROLL_KEYS = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown']);
+const swallow = (e: Event) => { if (e.cancelable) e.preventDefault(); };
+const swallowKeys = (e: KeyboardEvent) => {
+  const t = e.target as HTMLElement | null;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (SCROLL_KEYS.has(e.key)) swallow(e);
+};
+let scrollHeld = false;
+function holdScroll(on: boolean) {
+  if (on === scrollHeld) return;
+  scrollHeld = on;
+  if (on) {
+    window.addEventListener('wheel', swallow, { passive: false });
+    window.addEventListener('touchmove', swallow, { passive: false });
+    window.addEventListener('keydown', swallowKeys);
+  } else {
+    window.removeEventListener('wheel', swallow);
+    window.removeEventListener('touchmove', swallow);
+    window.removeEventListener('keydown', swallowKeys);
+  }
+}
+
 export class PageTransitions {
   private phase: Phase = 'idle';
   private load: LoadingProgressManager | null = null;
@@ -156,6 +183,7 @@ export class PageTransitions {
     this.root.dataset.state = phase;
     this.set('--p', 0);
     document.documentElement.classList.add('pt-busy');
+    holdScroll(true);
     const s = this.ensure();
     if (s) {
       s.show(s.palette(this.sky), s.palette(this.next));
@@ -207,6 +235,7 @@ export class PageTransitions {
     this.phase = 'revealing';
     this.root.dataset.state = 'revealing';
     reveal();
+    holdScroll(false); // like .re-open: scrolling during the drain isn't ignored
     const s = this.stage;
     await this.tween(this.reduce ? 200 : OUT_MS, (k) => {
       if (s) { s.flash = Math.min(1, k * 1.8); s.out = inOut(k); s.form = 1 - 0.4 * k * k; } else this.set('--f', 1 - k);
@@ -243,6 +272,7 @@ export class PageTransitions {
 
   destroy() {
     this.alive = false;
+    holdScroll(false);
     this.offTag();
     window.cancelIdleCallback?.(this.idleId);
     window.removeEventListener('resize', this.layout);

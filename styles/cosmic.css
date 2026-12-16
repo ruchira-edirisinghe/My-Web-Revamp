@@ -11,11 +11,14 @@
    before first paint, so the right cover is already up when the page first
    draws, and scrolling is held while either one hides the page. It's let go
    (.re-open, lib/cosmic/controller.ts) as soon as the cover starts to open,
-   so a visitor who scrolls during the drain isn't ignored.
+   so a visitor who scrolls during the drain isn't ignored. A transition from
+   a click (.pt-busy) doesn't touch `overflow`: on phones that throws the page
+   back to the top under the still see-through flood, so transition.ts holds
+   scrolling itself.
    ══════════════════════════════════════════════════════════════════════════ */
 
-html:is(.intro, .pt-cover, .pt-busy):not(.re-open),
-html:is(.intro, .pt-cover, .pt-busy):not(.re-open) body { overflow: hidden; }
+html:is(.intro, .pt-cover):not(.re-open),
+html:is(.intro, .pt-cover):not(.re-open) body { overflow: hidden; }
 
 /* ══ The intro ══ */
 .czr { display: none; }
