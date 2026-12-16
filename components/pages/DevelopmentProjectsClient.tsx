@@ -156,7 +156,7 @@ function IndexList({ items }: { items: DevelopmentProject[] }) {
               <span className="px-row-no">{pad(i + 1)}</span>
               <img className="px-row-thumb" src={p.img} alt="" loading="lazy" decoding="async" />
               <div className="px-row-main">
-                <h3><Link href={p.href} className="px-stretch">{p.title}</Link></h3>
+                <h3><Link href={p.href} className="px-stretch"><span className="px-row-t">{p.title}</span></Link></h3>
                 <p>{p.label}</p>
               </div>
               <span className="px-row-kind"><i aria-hidden="true" />{KIND[kind].short}</span>
