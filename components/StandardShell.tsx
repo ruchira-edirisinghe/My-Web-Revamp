@@ -8,6 +8,7 @@ import SiteFooter from './SiteFooter';
 import ScrollTop from './ScrollTop';
 import { useBodyDataPage } from '@/lib/useBodyDataPage';
 import { pauseOffscreen } from '@/lib/pause-offscreen';
+import { watchMenuScrollLock } from '@/lib/menu-scroll-lock';
 
 interface StandardShellProps {
   /** Highlights the active item in the desktop/mobile nav. */
@@ -36,6 +37,9 @@ export default function StandardShell({ active = null, dataPage, tagline, childr
 
   // Sections out of view stop their CSS animations (lib/pause-offscreen).
   useEffect(() => pauseOffscreen(), [pathname]);
+
+  // An open mobile menu freezes the page in place instead of hiding overflow.
+  useEffect(() => watchMenuScrollLock(), []);
 
   // Restore body state if the browser serves this page from bfcache
   useEffect(() => {

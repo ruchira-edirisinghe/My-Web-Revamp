@@ -431,8 +431,6 @@ body.page-transitioning #music-btn-desktop {
 #menu-close-mobile:hover { background: rgba(255, 255, 255, 0.15); transform: rotate(90deg) scale(1.1); }
 #menu-close-mobile:active { transform: rotate(90deg) scale(0.88) !important; transition: transform 0.08s ease !important; }
 
-body.menu-open { overflow: hidden; }
-
 @media (max-width: 900px) {
   #mobile-topbar { display: flex; }
   #mobile-menu  { display: flex; }
