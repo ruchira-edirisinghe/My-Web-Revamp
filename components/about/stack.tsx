@@ -27,6 +27,7 @@ export const STACK: StackGroup[] = [
       { name: 'C++', logo: 'cplusplus.svg' },
       { name: 'HLSL' },
       { name: 'WebGL', logo: 'webgl.svg' },
+      { name: 'WebAssembly', logo: 'webassembly.svg' },
       { name: 'Three.js', logo: 'threejs.svg' },
       { name: 'SignalR', logo: 'signalr.webp' },
       { name: 'Wolfram Language', logo: 'wolfram-language.svg' },
