@@ -82,6 +82,7 @@ export const STACK: StackGroup[] = [
     key: 'design', name: 'Design & 3D', short: 'Design', c: '#bc6fff',
     tools: [
       { name: 'Figma', logo: 'figma.svg' },
+      { name: 'Sketch', logo: 'sketch.svg' },
       { name: 'Photoshop', logo: 'photoshop.svg' },
       { name: 'Illustrator', logo: 'illustrator.svg' },
       { name: 'Midjourney', logo: 'midjourney.svg' },
