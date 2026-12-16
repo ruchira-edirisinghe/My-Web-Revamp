@@ -881,106 +881,36 @@
 .ab-pod-text > :nth-child(2) { --n: 1; }
 .ab-pod-text > :nth-child(3) { --n: 2; }
 
-/* ── Tech stack: a bento of five boxes (AboutStack.tsx, data in stack.tsx) ──
-   Game development is the feature box: big tiles over an arcade floor. The rest
-   carry logo chips. Hover and entrance move transform / opacity only (nothing
-   here repaints in a loop), and the entrance runs once. */
-@keyframes ts-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
-@keyframes ts-scan { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
-
-.ts-bento {
-  display: grid; gap: 20px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-areas:
-    'games games games games web   web'
-    'games games games games apps  apps'
-    'design design design ai ai ai';
+/* ── Tech stack: a plain index (AboutStack.tsx, data in stack.tsx) ──
+   One row per group: its name on the left, its tools written out after it,
+   each with its own logo in its own colours. No boxes and no effects; the rows
+   only come in with the page's usual .ab-rv reveal. */
+.ts-index { max-width: 1040px; margin: 56px auto 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ts-row {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start;
+  padding: 22px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.ts-box[data-k='games'] { grid-area: games; }
-.ts-box[data-k='web'] { grid-area: web; }
-.ts-box[data-k='apps'] { grid-area: apps; }
-.ts-box[data-k='design'] { grid-area: design; }
-.ts-box[data-k='ai'] { grid-area: ai; }
-
-.ts-box {
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
-  padding: 24px; border-radius: 28px;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 13%, transparent), rgba(255, 255, 255, 0.012) 55%), rgba(10, 12, 26, 0.64);
-  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+.ts-group {
+  display: flex; align-items: center; gap: 10px; min-height: 26px; margin: 0;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
 }
-.ts-head { position: relative; display: flex; align-items: center; gap: 14px; }
-.ts-ico {
-  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; color: var(--c);
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent), 0 0 24px color-mix(in srgb, var(--c) 22%, transparent);
+.ts-n { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.3); }
+.ts-list { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 0; padding: 0; list-style: none; }
+.ts-item { display: inline-flex; align-items: center; gap: 10px; min-height: 26px; font-size: 15px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.ts-item img, .ts-mono { flex: none; width: 22px; height: 22px; }
+.ts-item img { object-fit: contain; }
+/* A tool with no logo of its own (HLSL): its initials on a plain key. */
+.ts-mono {
+  display: grid; place-items: center; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.4);
+  font: 700 8.5px/1 ui-monospace, 'Cascadia Code', Consolas, monospace; color: rgba(255, 255, 255, 0.85);
 }
-.ts-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.ts-name { margin: 0; font-family: 'Epic Pro', sans-serif; font-weight: 400; font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
-.ts-count { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, #fff); opacity: 0.75; }
-.ts-blurb { position: relative; margin: 12px 0 18px; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.55); }
-
-/* Chips: logo + name, wrapping. */
-.ts-chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ts-chip {
-  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 8px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, background-color 0.3s;
-}
-.ts-chip .ts-logo { width: 22px; height: 22px; }
-.ts-chip .ts-tool { font-size: 12px; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
-.ts-chip:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 55%, transparent); background-color: color-mix(in srgb, var(--c) 10%, transparent); }
-
-.ts-logo { display: grid; place-items: center; flex: none; color: rgba(255, 255, 255, 0.85); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.ts-logo svg { width: 100%; height: 100%; }
-.ts-chip:hover .ts-logo, .ts-tile:hover .ts-logo { transform: scale(1.12) rotate(-6deg); }
-
-/* The feature box: game development. */
-.ts-box--feature { padding: 30px; border-radius: 32px; }
-.ts-box--feature .ts-ico { width: 56px; height: 56px; border-radius: 18px; }
-.ts-box--feature .ts-name { font-size: 24px; }
-.ts-box--feature .ts-blurb { max-width: 56ch; font-size: 13.5px; margin: 16px 0 24px; }
-/* An arcade floor: a perspective grid fading up from the bottom, and one scan
-   line that sweeps down it (a transform, on its own layer). */
-.ts-floor {
-  position: absolute; left: -20%; right: -20%; bottom: -6%; height: 100%; pointer-events: none; z-index: -1;
-  background:
-    linear-gradient(color-mix(in srgb, var(--c) 55%, transparent) 1px, transparent 1px) 0 0 / 100% 36px,
-    linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent) 1px, transparent 1px) 0 0 / 48px 100%;
-  transform: perspective(520px) rotateX(55deg); transform-origin: 50% 100%;
-  -webkit-mask: linear-gradient(to top, #000 30%, transparent 100%); mask: linear-gradient(to top, #000 30%, transparent 100%);
-  opacity: 0.7;
-}
-.ts-floor::after {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 40%;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c) 35%, transparent), transparent);
-  animation: ts-scan 6s linear infinite; will-change: transform;
-}
-.ts-tiles { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-/* Facts along the foot of the feature box, over the floor. */
-.ts-facts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: auto 0 0; padding: 26px 0 0; }
-.ts-fact {
-  display: flex; flex-direction: column-reverse; gap: 6px; padding: 14px 16px; border-radius: 16px;
-  background: rgba(8, 10, 22, 0.6); border: 1px solid color-mix(in srgb, var(--c) 26%, transparent);
-}
-.ts-fact dd { margin: 0; font-family: 'Epic Pro', 'Montserrat', sans-serif; font-size: 17px; letter-spacing: 0.03em; white-space: nowrap; color: #fff; text-shadow: 0 0 16px color-mix(in srgb, var(--c) 50%, transparent); }
-.ts-fact dt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.ts-tile {
-  display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 6px 17px; border-radius: 20px;
-  background: rgba(8, 10, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, background-color 0.3s;
-}
-.ts-tile .ts-logo { width: 46px; height: 46px; }
-.ts-tile .ts-tool {
-  max-width: 100%; text-align: center; line-height: 1.25;
-  font-family: 'Epic Pro', sans-serif; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85);
-}
-.ts-tile:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 60%, transparent); background-color: color-mix(in srgb, var(--c) 12%, rgba(8, 10, 22, 0.8)); }
-
-/* Entrance: the box rises with .ab-rv; its tools pop in after it, once. */
-.ts-chip, .ts-tile { opacity: 0; }
-.ts-box.is-in .ts-chip, .ts-box.is-in .ts-tile {
-  opacity: 1; animation: ts-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: calc(var(--d, 0s) + 0.2s + var(--j) * 0.045s);
+@media (max-width: 760px) {
+  .ts-index { margin-top: 36px; }
+  .ts-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 2px; }
+  .ts-list { gap: 8px 18px; }
+  .ts-item { gap: 8px; min-height: 24px; font-size: 13.5px; }
+  .ts-item img, .ts-mono { width: 20px; height: 20px; }
 }
 
 /* ── Zenitron channels ── */
@@ -1023,8 +953,6 @@
 
 /* ── Tablet ── */
 @media (max-width: 1100px) {
-  /* Stack: games across the top, the other four in pairs under it. */
-  .ts-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'games games' 'web apps' 'design ai'; gap: 16px; }
   /* Hero: a smaller photo, the phrases closer in. */
   .ab-halo { grid-template-columns: minmax(0, 1fr) minmax(0, 380px) minmax(0, 1fr); column-gap: 36px; }
   .ab-halo-side li { --wl: 26px; }
@@ -1107,23 +1035,6 @@
   .ab-pod-num { font-size: 40px; }
   .ab-pod-label { margin: 10px 0 6px; font-size: 13px; }
   .ab-pod-note { margin: 0; font-size: 12.5px; }
-  .ts-bento { grid-template-columns: 1fr; grid-template-areas: 'games' 'web' 'apps' 'design' 'ai'; gap: 14px; }
-  .ts-box { padding: 18px 16px; border-radius: 24px; }
-  .ts-box--feature { padding: 22px 16px 18px; border-radius: 26px; }
-  .ts-box--feature .ts-ico { width: 48px; height: 48px; border-radius: 15px; }
-  .ts-box--feature .ts-name { font-size: 19px; }
-  .ts-box--feature .ts-blurb { font-size: 12.5px; margin: 12px 0 18px; }
-  /* Two columns of compact rows, so ten tools fill the grid evenly. */
-  .ts-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .ts-tile { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; text-align: left; }
-  .ts-tile .ts-logo { width: 28px; height: 28px; flex: none; }
-  .ts-tile .ts-tool { font-size: clamp(9px, 2.6vw, 10.5px); letter-spacing: 0.02em; text-align: left; }
-  .ts-facts { grid-template-columns: 1fr; gap: 8px; padding-top: 18px; }
-  .ts-fact { padding: 11px 14px; }
-  .ts-fact dd { font-size: 17px; }
-  .ts-chip { padding: 6px 11px 6px 7px; }
-  .ts-chip .ts-logo { width: 19px; height: 19px; }
-  .ts-chip .ts-tool { font-size: 11.5px; }
   .ab-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .ab-bento .is-wide { grid-column: 1 / -1; }
   .ab-bento a, .ab-bento .is-wide a { padding: 16px; gap: 16px; border-radius: 22px; }
@@ -1155,11 +1066,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-rv, .ab-fact, .ab-halo-side li { opacity: 1; translate: none; transform: none; transition: none; }
   .ab-halo-tap, .ab-halo-ripple, .ab-halo-tap b, .egg-burst i, .egg-twinkles i, .egg-confetti b, .xg-x.egg-x-ready, .egg-orb, .egg-orb::after, .egg-title, .egg-caption, .egg-caption-big, .ab-id-hang, .ab-id-rim::before, .ab-id-orb, .ab-id-seal::before, .ab-id-caret, .ab-glow, .ab-halo-pic, .ab-halo-glow, .ab-halo-core::before, .ab-halo-core::after, .ab-halo-orbit, .ab-halo-side li, .ab-halo-b, .ab-halo-wire::after, .ab-halo-ctas, .ab-wave, .ab-roles-reel, .ab-craft-orbit,
-  .ab-play-logo img, .ab-play-halo, .ab-spot::after, .ts-floor::after, .ts-box.is-in .ts-chip, .ts-box.is-in .ts-tile,
+  .ab-play-logo img, .ab-play-halo, .ab-spot::after,
   .ab-tx-quote span, .ab-tx-from, .ab-tx-stars i, .ab-tx-msg, .ab-cn-grid, .ab-cn-tag, .ab-cn-node::before,
   .ab-words.is-in span { animation: none; }
   .ab-words span { opacity: 1; }
-  .ts-chip, .ts-tile { opacity: 1; }
   .ab-halo-tap, .egg-burst, .egg-confetti i { display: none; }
   /* The badge: no scan or drifting foil; it simply reads 'Verified'. */
   .ab-id-scan { display: none; }

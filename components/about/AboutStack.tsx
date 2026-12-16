@@ -1,11 +1,8 @@
 import { cssVars } from '@/lib/css';
-import { STACK, StackLogo } from '@/components/about/stack';
-import SpotFx from '@/components/about/SpotFx';
+import { STACK } from '@/components/about/stack';
 
-/* About: the tech stack as a bento of five boxes. Game development is the big
-   one, its tools on large tiles over an arcade floor; the other four carry
-   their tools as logo chips. Every effect moves with transform or opacity
-   only, and the one entrance runs once.
+/* About: the tech stack as a plain index. One line per group, its name on the
+   left and its tools written out after it, each with its own logo.
    Data: components/about/stack.tsx. Styles: styles/about/about-v2.css (.ts-). */
 
 export default function AboutStack() {
@@ -23,44 +20,27 @@ export default function AboutStack() {
         </p>
       </header>
 
-      <div className="ts-bento">
-        {STACK.map((g, i) => {
-          const Ico = g.icon;
-          return (
-            <article
-              key={g.key}
-              className={`ts-box ab-spot ab-rv${g.feature ? ' ts-box--feature' : ''}`}
-              data-k={g.key}
-              style={cssVars({ '--c': g.c, '--d': `${i * 0.1}s` })}
-            >
-              <SpotFx />
-              {g.feature && <span className="ts-floor" aria-hidden="true" />}
-              <header className="ts-head">
-                <span className="ts-ico" aria-hidden="true"><Ico size={g.feature ? 26 : 20} strokeWidth={1.8} /></span>
-                <span className="ts-title">
-                  <h3 className="ts-name">{g.name}</h3>
-                  <span className="ts-count">{g.tools.length} tools</span>
-                </span>
-              </header>
-              <p className="ts-blurb">{g.blurb}</p>
-              <ul className={g.feature ? 'ts-tiles' : 'ts-chips'} aria-label={g.name}>
-                {g.tools.map((t, j) => (
-                  <li key={t.name} className={g.feature ? 'ts-tile' : 'ts-chip'} style={cssVars({ '--j': j })}>
-                    <span className="ts-logo"><StackLogo tool={t} /></span>
-                    <span className="ts-tool">{t.name}</span>
-                  </li>
-                ))}
-              </ul>
-              {g.facts && (
-                <dl className="ts-facts">
-                  {g.facts.map((f) => (
-                    <div key={f.l} className="ts-fact"><dt>{f.l}</dt><dd>{f.v}</dd></div>
-                  ))}
-                </dl>
-              )}
-            </article>
-          );
-        })}
+      <div className="ts-index">
+        {STACK.map((g, i) => (
+          <div key={g.key} className="ts-row ab-rv" style={cssVars({ '--d': `${i * 0.06}s` })}>
+            <h3 className="ts-group">
+              {g.name}
+              <span className="ts-n">{String(g.tools.length).padStart(2, '0')}</span>
+            </h3>
+            <ul className="ts-list" aria-label={g.name}>
+              {g.tools.map((t) => (
+                <li key={t.name} className="ts-item">
+                  {t.logo ? (
+                    <img src={`/Images/about/stack/${t.logo}`} alt="" width={22} height={22} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="ts-mono" aria-hidden="true">{t.name.slice(0, 2)}</span>
+                  )}
+                  {t.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
