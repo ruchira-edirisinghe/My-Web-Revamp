@@ -1,17 +1,12 @@
 import type { ReactNode } from 'react';
 
-/* The About page's content: the tech-stack rows (one per kind of tool)
-   and the testimonials. Rendered by components/pages/AboutClient.tsx. */
+/* The About page's content: hand-drawn tool logos (for marks Simple Icons
+   lacks or draws worse; used by components/about/stack.tsx) and the
+   testimonials. Rendered by components/pages/AboutClient.tsx. */
 
-export interface Tool { name: string; icon: ReactNode }
-export interface Orbit { key: string; name: string; blurb: string; c: string; tools: Tool[] }
 
-export const ORBITS: Orbit[] = [
-  {
-    key: 'design', name: 'Designing', c: '#bc6fff',
-    blurb: 'From research and wireframes to motion and 3D.',
-    tools: [
-      { name: 'Figma', icon: (
+export const ICONS: Record<string, ReactNode> = {
+  'Figma': (
         <svg viewBox="0 0 24 24" fill="none">
         <rect x="8" y="2" width="8" height="6" rx="3" fill="#F24E1E" />
         <rect x="8" y="9" width="8" height="6" rx="3" fill="#A259FF" />
@@ -19,107 +14,109 @@ export const ORBITS: Orbit[] = [
         <rect x="2" y="2" width="8" height="6" rx="3" fill="#FF7262" />
         <circle cx="18" cy="12" r="3" fill="#1ABCFE" />
         </svg>
-      ) },
-      { name: 'Photoshop', icon: (
+      
+  ),
+  'Photoshop': (
         <svg viewBox="0 0 28 28" fill="none">
         <rect x="2" y="2" width="24" height="24" rx="4" fill="#001E36" /><text x="4.5" y="20"
         fontFamily="Arial" fontSize="13" fontWeight="800" fill="#31A8FF">Ps</text>
         </svg>
-      ) },
-      { name: 'Illustrator', icon: (
+      
+  ),
+  'Illustrator': (
         <svg viewBox="0 0 28 28" fill="none">
         <rect x="2" y="2" width="24" height="24" rx="4" fill="#330000" /><text x="4" y="20"
         fontFamily="Arial" fontSize="13" fontWeight="800" fill="#FF9A00">Ai</text>
         </svg>
-      ) },
-      { name: 'After Effects', icon: (
+      
+  ),
+  'After Effects': (
         <svg viewBox="0 0 28 28" fill="none">
         <rect x="2" y="2" width="24" height="24" rx="4" fill="#00005B" /><text x="3.5" y="20"
         fontFamily="Arial" fontSize="13" fontWeight="800" fill="#9999FF">Ae</text>
         </svg>
-      ) },
-      { name: 'Spline', icon: (
+      
+  ),
+  'Spline': (
         <svg viewBox="0 0 28 28" fill="none">
         <circle cx="14" cy="14" r="10" stroke="rgba(90,200,250,0.4)" strokeWidth="1.2" />
         <path d="M9 16c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#5ac8fa" strokeWidth="1.8"
         strokeLinecap="round" />
         <circle cx="14" cy="10" r="2" fill="#5ac8fa" />
         </svg>
-      ) },
-      { name: 'Framer', icon: (
+      
+  ),
+  'Framer': (
         <svg viewBox="0 0 28 28" fill="none">
         <path d="M7 4h14v7H14L7 4z" fill="#0055FF" opacity="0.9" />
         <path d="M7 11h7l7 7H7v-7z" fill="#0055FF" opacity="0.6" />
         <path d="M7 18h7l-7 7v-7z" fill="#0055FF" opacity="0.35" />
         </svg>
-      ) },
-    ],
-  },
-  {
-    key: 'code', name: 'Programming', c: '#5ce0ff',
-    blurb: 'Front ends, games and the servers behind them.',
-    tools: [
-      { name: 'TypeScript', icon: (
+      
+  ),
+  'TypeScript': (
         <svg viewBox="0 0 28 28" fill="none">
         <rect x="2" y="2" width="24" height="24" rx="3" fill="#3178C6" /><text x="10" y="22"
         fontFamily="Arial" fontSize="11" fontWeight="800" fill="#fff">TS</text>
         </svg>
-      ) },
-      { name: 'Next.js', icon: (
+      
+  ),
+  'Next.js': (
         <svg viewBox="0 0 28 28" fill="none">
         <circle cx="14" cy="14" r="12" fill="#000" stroke="rgba(255,255,255,0.55)" strokeWidth="1" />
         <path d="M10 19V9l9 11.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M18 9v6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
-      ) },
-      { name: 'Three.js', icon: (
+      
+  ),
+  'Three.js': (
         <svg viewBox="0 0 28 28" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinejoin="round">
         <path d="M4 24L9 4l15 15z" />
         <path d="M6.5 14L16.5 11.5 14 21.5z" />
         <path d="M9 4l7.5 7.5M4 24l2.5-10M24 19l-10 2.5" />
         </svg>
-      ) },
-      { name: 'Unity', icon: (
+      
+  ),
+  'Unity': (
         <svg viewBox="0 0 28 28" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round">
         <path d="M14 3l9.5 5.5v11L14 25l-9.5-5.5v-11z" />
         <path d="M14 14l9.5-5.5M14 14v11M14 14L4.5 8.5" />
         </svg>
-      ) },
-      { name: 'C#', icon: (
+      
+  ),
+  'C#': (
         <svg viewBox="0 0 28 28" fill="none">
         <path d="M14 2l10.4 6v12L14 26 3.6 20V8z" fill="#68217A" />
         <text x="6.6" y="18.5" fontFamily="Arial" fontSize="10" fontWeight="800" fill="#fff">C#</text>
         </svg>
-      ) },
-      { name: 'Node.js', icon: (
+      
+  ),
+  'Node.js': (
         <svg viewBox="0 0 28 28" fill="none">
         <path d="M14 2l10.4 6v12L14 26 3.6 20V8z" fill="#339933" />
         <text x="9.6" y="18.5" fontFamily="Arial" fontSize="11" fontWeight="800" fill="#fff">N</text>
         </svg>
-      ) },
-    ],
-  },
-  {
-    key: 'ai', name: 'AI Tools', c: '#6dff8a',
-    blurb: 'The co-pilots I plan, write and render with.',
-    tools: [
-      { name: 'Claude', icon: (
+      
+  ),
+  'Claude': (
         <svg viewBox="0 0 512 509.64" xmlns="http://www.w3.org/2000/svg">
         <path fill="#D77655"
         d="M115.612 0h280.775C459.974 0 512 52.026 512 115.612v278.415c0 63.587-52.026 115.612-115.613 115.612H115.612C52.026 509.639 0 457.614 0 394.027V115.612C0 52.026 52.026 0 115.612 0z" />
         <path fill="#FCF2EE" fillRule="nonzero"
         d="M142.27 316.619l73.655-41.326 1.238-3.589-1.238-1.996-3.589-.001-12.31-.759-42.084-1.138-36.498-1.516-35.361-1.896-8.897-1.895-8.34-10.995.859-5.484 7.482-5.03 10.717.935 23.683 1.617 35.537 2.452 25.782 1.517 38.193 3.968h6.064l.86-2.451-2.073-1.517-1.618-1.517-36.776-24.922-39.81-26.338-20.852-15.166-11.273-7.683-5.687-7.204-2.451-15.721 10.237-11.273 13.75.935 3.513.936 13.928 10.716 29.749 23.027 38.848 28.612 5.687 4.727 2.275-1.617.278-1.138-2.553-4.271-21.13-38.193-22.546-38.848-10.035-16.101-2.654-9.655c-.935-3.968-1.617-7.304-1.617-11.374l11.652-15.823 6.445-2.073 15.545 2.073 6.547 5.687 9.655 22.092 15.646 34.78 24.265 47.291 7.103 14.028 3.791 12.992 1.416 3.968 2.449-.001v-2.275l1.997-26.641 3.69-32.707 3.589-42.084 1.239-11.854 5.863-14.206 11.652-7.683 9.099 4.348 7.482 10.716-1.036 6.926-4.449 28.915-8.72 45.294-5.687 30.331h3.313l3.792-3.791 15.342-20.372 25.782-32.227 11.374-12.789 13.27-14.129 8.517-6.724 16.1-.001 11.854 17.617-5.307 18.199-16.581 21.029-13.75 17.819-19.716 26.54-12.309 21.231 1.138 1.694 2.932-.278 44.536-9.479 24.062-4.347 28.714-4.928 12.992 6.066 1.416 6.167-5.106 12.613-30.71 7.583-36.018 7.204-53.636 12.689-.657.48.758.935 24.164 2.275 10.337.556h25.301l47.114 3.514 12.309 8.139 7.381 9.959-1.238 7.583-18.957 9.655-25.579-6.066-59.702-14.205-20.474-5.106-2.83-.001v1.694l17.061 16.682 31.266 28.233 39.152 36.397 1.997 8.999-5.03 7.102-5.307-.758-34.401-25.883-13.27-11.651-30.053-25.302-1.996-.001v2.654l6.926 10.136 36.574 54.975 1.895 16.859-2.653 5.485-9.479 3.311-10.414-1.895-21.408-30.054-22.092-33.844-17.819-30.331-2.173 1.238-10.515 113.261-4.929 5.788-11.374 4.348-9.478-7.204-5.03-11.652 5.03-23.027 6.066-30.052 4.928-23.886 4.449-29.674 2.654-9.858-.177-.657-2.173.278-22.37 30.71-34.021 45.977-26.919 28.815-6.445 2.553-11.173-5.789 1.037-10.337 6.243-9.2 37.257-47.392 22.47-29.371 14.508-16.961-.101-2.451h-.859l-98.954 64.251-17.618 2.275-7.583-7.103.936-11.652 3.589-3.791 29.749-20.474-.101.102.024.101z" />
         </svg>
-      ) },
-      { name: 'ChatGPT', icon: (
+      
+  ),
+  'ChatGPT': (
         <svg viewBox="0 0 512 509.639" xmlns="http://www.w3.org/2000/svg">
         <path fill="#10A37F"
         d="M115.612 0h280.775C459.974 0 512 52.026 512 115.612v278.415c0 63.587-52.026 115.613-115.613 115.613H115.612C52.026 509.64 0 457.614 0 394.027V115.612C0 52.026 52.026 0 115.612 0z" />
         <path fill="#fff" fillRule="nonzero"
         d="M412.037 221.764a90.834 90.834 0 004.648-28.67 90.79 90.79 0 00-12.443-45.87c-16.37-28.496-46.738-46.089-79.605-46.089-6.466 0-12.943.683-19.264 2.04a90.765 90.765 0 00-67.881-30.515h-.576c-.059.002-.149.002-.216.002-39.807 0-75.108 25.686-87.346 63.554-25.626 5.239-47.748 21.31-60.682 44.03a91.873 91.873 0 00-12.407 46.077 91.833 91.833 0 0023.694 61.553 90.802 90.802 0 00-4.649 28.67 90.804 90.804 0 0012.442 45.87c16.369 28.504 46.74 46.087 79.61 46.087a91.81 91.81 0 0019.253-2.04 90.783 90.783 0 0067.887 30.516h.576l.234-.001c39.829 0 75.119-25.686 87.357-63.588 25.626-5.242 47.748-21.312 60.682-44.033a91.718 91.718 0 0012.383-46.035 91.83 91.83 0 00-23.693-61.553l-.004-.005z" />
         </svg>
-      ) },
-      { name: 'Gemini', icon: (
+      
+  ),
+  'Gemini': (
         <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65">
         <mask id="maskme_g4" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="65"
         height="65">
@@ -208,8 +205,9 @@ export const ORBITS: Orbit[] = [
         </linearGradient>
         </defs>
         </svg>
-      ) },
-      { name: 'Midjourney', icon: (
+      
+  ),
+  'Midjourney': (
         <svg viewBox="0 0 512 428.862" xmlns="http://www.w3.org/2000/svg">
         <g fillRule="nonzero">
         <path fill="#fff"
@@ -232,8 +230,9 @@ export const ORBITS: Orbit[] = [
         d="M53.319 365.636a.17.17 0 00-.1.241l8.934 15.608a1.198 1.198 0 001.238.582c8.953-1.508 17 .214 24.142 5.165 9.456 6.545 19.457 13.795 30.004 21.752 7.924 5.976 16.233 8.081 24.655 2.12 8.242-5.833 18.02-12.941 29.335-21.325 10.214-7.569 20.373-10.272 32.636-6.601 3.518 1.052 8.369 3.897 14.553 8.535a1359.088 1359.088 0 0025.295 18.467c9.162 6.529 17.072 5.562 25.892-1.095a957.364 957.364 0 0129.99-21.782c12.662-8.835 28.04-7.042 40.261 2.148a537.008 537.008 0 0013.145 9.603c.419.304.983.363 1.47.146 35.174-16.069 67.429-35.299 96.764-57.692 1.243-.949 1.086-1.37-.469-1.266-132.354 8.337-263.751 16.602-394.189 24.797a17.896 17.896 0 00-3.556.597zM369.005 290.236c14.369-1.423 29.492-.484 43.448 3.627a.4.4 0 00.483-.513c-27.841-75.556-75.386-144.213-140.7-191.19-1.185-.844-1.299-.715-.341.385 46.407 53.321 78.032 118.536 96.228 187.079.123.456.417.659.882.612z" />
         </g>
         </svg>
-      ) },
-      { name: 'Cursor', icon: (
+      
+  ),
+  'Cursor': (
         <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="512" height="512" rx="122" fill="#000" />
         <path d="M255.428 423l148.991-83.5L255.428 256l-148.99 83.5 148.99 83.5z" fill="url(#cG1d)" />
@@ -259,16 +258,16 @@ export const ORBITS: Orbit[] = [
         </linearGradient>
         </defs>
         </svg>
-      ) },
-      { name: 'Higgsfield', icon: (
+      
+  ),
+  'Higgsfield': (
         <svg viewBox="0 0 28 28" fill="none">
         <rect x="2" y="2" width="24" height="24" rx="6" fill="#0B0B0B" stroke="rgba(209,254,23,0.55)" strokeWidth="1" />
         <path d="M9 8v12M19 8v12M9 14h10" stroke="#D1FE17" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
-      ) },
-    ],
-  },
-];
+      
+  ),
+};
 
 export interface Testimonial { quote: string; name: string; role: string; img: string }
 export const TESTIMONIALS: Testimonial[] = [
