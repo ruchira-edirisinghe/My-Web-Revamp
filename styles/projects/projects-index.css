@@ -573,8 +573,12 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
 .px-row-no { font-size: 12px; font-weight: 800; color: var(--pj-a); font-variant-numeric: tabular-nums; }
 .px-row-thumb { display: none; }
 .px-row-main { min-width: 0; }
-.px-row-main h3 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); font-weight: 800; line-height: 1.2; color: #fff; transition: transform 0.3s ease; }
-.px-row:hover .px-row-main h3 { transform: translateX(6px); }
+.px-row-main h3 { margin: 0; font-size: clamp(18px, 1.7vw, 23px); font-weight: 800; line-height: 1.2; color: #fff; }
+/* The title nudges right on hover. The shift is on a span inside the link:
+   a transform on the h3 would make it the box the link's stretched ::after
+   fills, and only the title would stay clickable while the row is hovered. */
+.px-row-t { display: inline-block; transition: transform 0.3s ease; }
+.px-row:hover .px-row-t { transform: translateX(6px); }
 .px-row-main p { margin: 5px 0 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pj-muted); }
 .px-row-kind { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.82); }
 .px-row-kind i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pj-a); box-shadow: 0 0 10px var(--pj-a); }
