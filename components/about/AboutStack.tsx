@@ -1,12 +1,9 @@
 import { cssVars } from '@/lib/css';
-import { ORBITS } from '@/components/about/data';
-import SpotFx from '@/components/about/SpotFx';
+import { STACK } from '@/components/about/stack';
 
-/* About: the tech stack as three decks - one per kind of tool, each with
-   every tool in view at once on a small grid. Each deck has a turning orbit
-   emblem; the tiles pop in when the deck comes into view, then a glow passes
-   from one to the next in turn.
-   Styles: styles/about/about-v2.css (.ab-deck). */
+/* About: the tech stack as a plain index. One line per group, its name on the
+   left and its tools written out after it, each with its own logo.
+   Data: components/about/stack.tsx. Styles: styles/about/about-v2.css (.ts-). */
 
 export default function AboutStack() {
   return (
@@ -23,30 +20,26 @@ export default function AboutStack() {
         </p>
       </header>
 
-      <div className="ab-decks">
-        {ORBITS.map((o, i) => (
-          <article key={o.key} className="ab-deck ab-spot ab-rv" style={cssVars({ '--c': o.c, '--d': `${i * 0.12}s`, '--n': o.tools.length })}>
-            <SpotFx />
-            <header className="ab-deck-head">
-              <span className="ab-deck-emblem" aria-hidden="true">
-                <i className="is-1"><b /></i>
-                <i className="is-2"><b /></i>
-                <span>0{i + 1}</span>
-              </span>
-              <span>
-                <h3 className="ab-deck-name">{o.name}</h3>
-                <p className="ab-deck-blurb">{o.blurb}</p>
-              </span>
-            </header>
-            <ul className="ab-deck-tools" aria-label={o.name}>
-              {o.tools.map((t, j) => (
-                <li key={t.name} className="ab-tool" style={cssVars({ '--j': j })}>
-                  <span className="ab-tool-ico">{t.icon}</span>
-                  <span className="ab-tool-name">{t.name}</span>
+      <div className="ts-index">
+        {STACK.map((g, i) => (
+          <div key={g.key} className="ts-row ab-rv" style={cssVars({ '--d': `${i * 0.06}s` })}>
+            <h3 className="ts-group">
+              {g.name}
+              <span className="ts-n">{String(g.tools.length).padStart(2, '0')}</span>
+            </h3>
+            <ul className="ts-list" aria-label={g.name}>
+              {g.tools.map((t) => (
+                <li key={t.name} className="ts-item">
+                  {t.logo ? (
+                    <img src={`/Images/about/stack/${t.logo}`} alt="" width={22} height={22} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="ts-mono" aria-hidden="true">{t.name.slice(0, 2)}</span>
+                  )}
+                  {t.name}
                 </li>
               ))}
             </ul>
-          </article>
+          </div>
         ))}
       </div>
     </section>

@@ -881,66 +881,36 @@
 .ab-pod-text > :nth-child(2) { --n: 1; }
 .ab-pod-text > :nth-child(3) { --n: 2; }
 
-/* ── Tech stack: three decks (AboutStack.tsx) ──
-   Every tool in view on a 3 x 2 grid per deck. The tiles pop in when the deck
-   arrives; after that a glow passes from tile to tile (each waits its turn
-   with --j). */
-@keyframes ab-tool-in { from { opacity: 0; transform: translateY(18px) scale(0.85); } }
-@keyframes ab-tool-ping {
-  0%, 14%, 100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }
-  6% { box-shadow: inset 0 0 0 1px var(--c), 0 0 26px color-mix(in srgb, var(--c) 55%, transparent); }
+/* ── Tech stack: a plain index (AboutStack.tsx, data in stack.tsx) ──
+   One row per group: its name on the left, its tools written out after it,
+   each with its own logo in its own colours. No boxes and no effects; the rows
+   only come in with the page's usual .ab-rv reveal. */
+.ts-index { max-width: 1040px; margin: 56px auto 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ts-row {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start;
+  padding: 22px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.ab-decks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.ab-deck {
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
-  padding: 26px 24px 24px; border-radius: 30px;
-  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255, 255, 255, 0.012) 50%), rgba(10, 12, 26, 0.62);
-  border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
+.ts-group {
+  display: flex; align-items: center; gap: 10px; min-height: 26px; margin: 0;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
 }
-
-.ab-deck-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-/* The emblem: the deck's number inside two counter-turning rings, each with a moon. */
-.ab-deck-emblem { position: relative; display: grid; place-items: center; flex: none; width: 58px; height: 58px; }
-.ab-deck-emblem > span {
-  font-family: 'Epic Pro', 'Montserrat', sans-serif; font-size: 15px; letter-spacing: 0.06em; color: var(--c);
-  text-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
+.ts-n { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.3); }
+.ts-list { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 0; padding: 0; list-style: none; }
+.ts-item { display: inline-flex; align-items: center; gap: 10px; min-height: 26px; font-size: 15px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.ts-item img, .ts-mono { flex: none; width: 22px; height: 22px; }
+.ts-item img { object-fit: contain; }
+/* A tool with no logo of its own (HLSL): its initials on a plain key. */
+.ts-mono {
+  display: grid; place-items: center; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.4);
+  font: 700 8.5px/1 ui-monospace, 'Cascadia Code', Consolas, monospace; color: rgba(255, 255, 255, 0.85);
 }
-.ab-deck-emblem i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); animation: ab-spin 6s linear infinite; }
-.ab-deck-emblem i.is-2 { inset: 9px; border-style: dashed; border-color: color-mix(in srgb, var(--c) 30%, transparent); animation: ab-spin-r 9s linear infinite; }
-.ab-deck-emblem b { position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.ab-deck-emblem i.is-2 b { top: auto; bottom: -2.5px; width: 5px; height: 5px; background: #fff; }
-.ab-deck-name { margin: 0; font-family: 'Epic Pro', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
-.ab-deck-blurb { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.5); }
-
-.ab-deck-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.ab-tool {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 16px 6px 13px; border-radius: 18px;
-  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
-  opacity: 0;
-  transition: border-color 0.3s, background 0.3s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.ab-deck.is-in .ab-tool { opacity: 1; animation: ab-tool-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--d, 0s) + 0.25s + var(--j) * 0.07s); }
-/* A sheen across the tile on hover. */
-.ab-tool::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
-  translate: -120% 0; transition: translate 0.7s ease;
-}
-.ab-tool:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
-.ab-tool:hover::after { translate: 120% 0; }
-.ab-tool-ico {
-  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.1), rgba(12, 14, 30, 0.92) 70%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  animation: ab-tool-ping calc(var(--n) * 0.7s) ease-in-out infinite; animation-delay: calc(1.5s + var(--j) * 0.7s);
-}
-.ab-tool:hover .ab-tool-ico { transform: rotate(-8deg) scale(1.1); }
-.ab-tool-ico svg { width: 26px; height: 26px; }
-.ab-tool-name {
-  max-width: 100%; text-align: center; line-height: 1.25; overflow-wrap: normal; /* a name never breaks mid-word */
-  font-family: 'Epic Pro', sans-serif; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85);
+@media (max-width: 760px) {
+  .ts-index { margin-top: 36px; }
+  .ts-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 2px; }
+  .ts-list { gap: 8px 18px; }
+  .ts-item { gap: 8px; min-height: 24px; font-size: 13.5px; }
+  .ts-item img, .ts-mono { width: 20px; height: 20px; }
 }
 
 /* ── Zenitron channels ── */
@@ -983,9 +953,6 @@
 
 /* ── Tablet ── */
 @media (max-width: 1100px) {
-  /* Stack: the decks one under another, each tool grid in one row of six. */
-  .ab-decks { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; gap: 18px; }
-  .ab-deck-tools { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   /* Hero: a smaller photo, the phrases closer in. */
   .ab-halo { grid-template-columns: minmax(0, 1fr) minmax(0, 380px) minmax(0, 1fr); column-gap: 36px; }
   .ab-halo-side li { --wl: 26px; }
@@ -1068,16 +1035,6 @@
   .ab-pod-num { font-size: 40px; }
   .ab-pod-label { margin: 10px 0 6px; font-size: 13px; }
   .ab-pod-note { margin: 0; font-size: 12.5px; }
-  .ab-deck { padding: 20px 16px 16px; border-radius: 24px; }
-  .ab-deck-head { gap: 14px; margin-bottom: 18px; }
-  .ab-deck-emblem { width: 50px; height: 50px; }
-  .ab-deck-name { font-size: 16px; }
-  .ab-deck-blurb { font-size: 12px; }
-  .ab-deck-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .ab-tool { padding: 14px 4px 11px; border-radius: 16px; }
-  .ab-tool-ico { width: 44px; height: 44px; border-radius: 13px; }
-  .ab-tool-ico svg { width: 24px; height: 24px; }
-  .ab-tool-name { font-size: clamp(8.5px, 2.5vw, 10px); letter-spacing: 0.02em; }
   .ab-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .ab-bento .is-wide { grid-column: 1 / -1; }
   .ab-bento a, .ab-bento .is-wide a { padding: 16px; gap: 16px; border-radius: 22px; }
@@ -1109,11 +1066,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-rv, .ab-fact, .ab-halo-side li { opacity: 1; translate: none; transform: none; transition: none; }
   .ab-halo-tap, .ab-halo-ripple, .ab-halo-tap b, .egg-burst i, .egg-twinkles i, .egg-confetti b, .xg-x.egg-x-ready, .egg-orb, .egg-orb::after, .egg-title, .egg-caption, .egg-caption-big, .ab-id-hang, .ab-id-rim::before, .ab-id-orb, .ab-id-seal::before, .ab-id-caret, .ab-glow, .ab-halo-pic, .ab-halo-glow, .ab-halo-core::before, .ab-halo-core::after, .ab-halo-orbit, .ab-halo-side li, .ab-halo-b, .ab-halo-wire::after, .ab-halo-ctas, .ab-wave, .ab-roles-reel, .ab-craft-orbit,
-  .ab-play-logo img, .ab-play-halo, .ab-spot::after, .ab-deck-emblem i, .ab-tool-ico, .ab-deck.is-in .ab-tool,
+  .ab-play-logo img, .ab-play-halo, .ab-spot::after,
   .ab-tx-quote span, .ab-tx-from, .ab-tx-stars i, .ab-tx-msg, .ab-cn-grid, .ab-cn-tag, .ab-cn-node::before,
   .ab-words.is-in span { animation: none; }
   .ab-words span { opacity: 1; }
-  .ab-tool { opacity: 1; }
   .ab-halo-tap, .egg-burst, .egg-confetti i { display: none; }
   /* The badge: no scan or drifting foil; it simply reads 'Verified'. */
   .ab-id-scan { display: none; }
