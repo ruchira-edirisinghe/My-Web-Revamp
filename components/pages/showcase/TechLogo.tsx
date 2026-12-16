@@ -85,7 +85,7 @@ const PACKAGE = <><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6Z" /><path d="M3.5 6
  * Brand colours too dark to read on the page (under ~3:1 against it) are
  * lifted toward white, keeping their hue; near-black marks become white.
  */
-function onDark(hex: string): string {
+export function onDark(hex: string): string {
   const n = parseInt(hex, 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
     const v = c / 255;
