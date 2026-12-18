@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { initComingSoon } from '@/lib/scripts/comingsoon';
 import ScrollTop from '@/components/ScrollTop';
+import { COPYRIGHT_YEAR } from '@/lib/site';
 import Preloader from '@/components/Preloader';
 import MobileMenuFocus from '@/components/MobileMenuFocus';
 
@@ -191,7 +192,7 @@ export default function ComingSoonClient() {
             </svg>
           </a>
         </div>
-        <span className="copyright"><img className="copyright-mark" src="/Images/logo-mark.svg" alt="" width={18} height={16} decoding="async" /><span>© 2026 Ruchira <span className="copyright-last">Edirisinghe</span></span></span>
+        <span className="copyright"><img className="copyright-mark" src="/Images/logo-mark.svg" alt="" width={18} height={16} decoding="async" /><span suppressHydrationWarning>© {COPYRIGHT_YEAR} Ruchira <span className="copyright-last">Edirisinghe</span></span></span>
       </footer>
 
       <ScrollTop />

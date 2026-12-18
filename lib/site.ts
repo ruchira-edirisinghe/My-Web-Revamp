@@ -7,6 +7,10 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://ruchiraedirisinghe.vercel.app'
 ).replace(/\/+$/, '');
 
+// Year shown in the footer copyright. Read when the page renders (at build time
+// for the static pages), so the footer never needs a manual edit in January.
+export const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export const PERSON = {
   name: 'Ruchira Edirisinghe',
   jobTitle: 'UI/UX Engineer & Game Developer',
