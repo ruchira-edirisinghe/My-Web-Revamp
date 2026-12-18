@@ -1,3 +1,5 @@
+import { COPYRIGHT_YEAR } from '@/lib/site';
+
 /** Shared footer: social links + copyright. Identical across every page. */
 export default function SiteFooter() {
   return (
@@ -26,7 +28,7 @@ export default function SiteFooter() {
       </div>
       <span className="copyright">
         <img className="copyright-mark" src="/Images/logo-mark.svg" alt="" width={18} height={16} decoding="async" />
-        <span>© 2026 Ruchira <span className="copyright-last">Edirisinghe</span></span>
+        <span>© {COPYRIGHT_YEAR} Ruchira <span className="copyright-last">Edirisinghe</span></span>
       </span>
     </footer>
   );
