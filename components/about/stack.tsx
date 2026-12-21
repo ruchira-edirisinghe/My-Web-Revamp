@@ -25,7 +25,7 @@ export const STACK: StackGroup[] = [
       { name: 'Unreal Engine', logo: 'unreal-engine.svg' },
       { name: 'C#', logo: 'csharp.svg' },
       { name: 'C++', logo: 'cplusplus.svg' },
-      { name: 'HLSL' },
+      { name: 'HLSL', logo: 'microsoft.svg' },
       { name: 'WebGL', logo: 'webgl.svg' },
       { name: 'WebAssembly', logo: 'webassembly.svg' },
       { name: 'Three.js', logo: 'threejs.svg' },
