@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import TechLogo, { brandKey } from '../TechLogo';
 import type { Item, Metric, StackGroup } from '../types';
@@ -180,7 +180,7 @@ export function StackBoard({ groups }: { groups: StackGroup[] }) {
                 {g.items.map((it) => (
                   <li key={itemName(it)}>
                     <LogoTile name={itemName(it)} />
-                    <div><h4>{itemName(it)}</h4>{itemUse(it) && <p>{itemUse(it)}</p>}</div>
+                    <div><h4>{camelBreaks(itemName(it))}</h4>{itemUse(it) && <p>{itemUse(it)}</p>}</div>
                   </li>
                 ))}
               </ul>
@@ -190,6 +190,12 @@ export function StackBoard({ groups }: { groups: StackGroup[] }) {
       </div>
     </>
   );
+}
+
+/** Lets a long camel-case name (InputMethodService) wrap where its words join, not mid-word. */
+function camelBreaks(name: string) {
+  const parts = name.split(/(?<=[a-z])(?=[A-Z])/);
+  return parts.length < 2 ? name : parts.map((w, i) => <Fragment key={i}>{i > 0 && <wbr />}{w}</Fragment>);
 }
 
 /** A flat list of tools (games): logo tiles with their names. */
