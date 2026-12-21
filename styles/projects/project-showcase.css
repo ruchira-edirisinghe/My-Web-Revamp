@@ -326,7 +326,6 @@ body:has(.gs-page) footer {
   padding: 20px 22px 8px;
   border-radius: 14px;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
 }
 .gs-compare-side > b {
   display: block;
@@ -347,7 +346,6 @@ body:has(.gs-page) footer {
   padding: 20px 22px;
   border-radius: 14px;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
 }
 .gs-persona-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--gs-perf); }
 .gs-persona-icon {
@@ -375,7 +373,6 @@ body:has(.gs-page) footer {
   padding: 18px 20px;
   border-radius: 14px;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
 }
 .gs-flow span { display: inline-flex; align-items: center; gap: 8px; }
 .gs-flow b {
@@ -396,7 +393,6 @@ body:has(.gs-page) footer {
   padding: 30px;
   border-radius: 20px;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
 }
 
 /* Palette strip - the selected colour widens and shows its name */
@@ -406,7 +402,6 @@ body:has(.gs-page) footer {
   padding: 6px;
   border-radius: 20px;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
 }
 .gs-ds-chip {
   position: relative;
@@ -691,9 +686,8 @@ body:has(.gs-page) footer {
   padding: 28px;
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--nu-a) 40%, var(--gs-border));
   box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--nu-a) 70%, transparent);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Covers carry their own title art, so the copy never sits on top of it: like
    the header, the card is a ticket - the copy on a dark stub on the left, the
@@ -740,7 +734,7 @@ body:has(.gs-page) footer {
   transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.3s ease;
 }
 .gs-nu-go svg, .gs-nu-prev small svg, .gs-nu-all svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.gs-nu-next:hover { transform: translateY(-4px); border-color: var(--nu-a); box-shadow: 0 34px 80px -36px color-mix(in srgb, var(--nu-a) 90%, transparent); }
+.gs-nu-next:hover { transform: translateY(-4px); box-shadow: 0 34px 80px -36px color-mix(in srgb, var(--nu-a) 90%, transparent); }
 .gs-nu-next:hover img { transform: scale(1.06); }
 .gs-nu-next:hover .gs-nu-go { transform: translateX(6px) rotate(-45deg); background: var(--nu-a); }
 
@@ -750,8 +744,7 @@ body:has(.gs-page) footer {
   border-radius: 24px;
   overflow: hidden;
   background: var(--gs-stub);
-  border: 1px solid var(--gs-border);
-  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .gs-nu-prev-media { position: relative; flex: 1; min-height: 150px; overflow: hidden; }
 .gs-nu-prev-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) brightness(0.8); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease; }
@@ -759,7 +752,7 @@ body:has(.gs-page) footer {
 .gs-nu-prev small { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px var(--gs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
 .gs-nu-prev small svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
 .gs-nu-prev b { font-size: 18px; font-weight: 800; line-height: 1.2; }
-.gs-nu-prev:hover { transform: translateY(-4px); border-color: var(--nu-a); }
+.gs-nu-prev:hover { transform: translateY(-4px); }
 .gs-nu-prev:hover img { transform: scale(1.06); filter: none; }
 .gs-nu-prev:hover small { color: #fff; }
 .gs-nu-prev:hover small svg { transform: translateX(-4px); }
