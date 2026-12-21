@@ -12,11 +12,11 @@ const TICK = 2800;
 function dims(o: Orientation, w: number) {
   const small = w < 600;
   if (o === 'portrait') {
-    const cw = small ? 200 : 240;
-    return { cw, ch: cw * 19.5 / 9, step: small ? 112 : 170 };
+    const cw = small ? 210 : 280;
+    return { cw, ch: cw * 19.5 / 9, step: small ? 116 : 196 };
   }
   const ratio = o === 'landscape' ? 16 / 9 : 19.5 / 9;
-  const cw = Math.min(small ? w * 0.8 : 640, w * 0.8);
+  const cw = Math.min(small ? w * 0.82 : 760, w * 0.8);
   return { cw, ch: cw / ratio, step: cw * (small ? 0.3 : 0.42) };
 }
 
@@ -29,13 +29,20 @@ function dims(o: Orientation, w: number) {
  * screen brings it to the middle; tapping the middle one opens the lightbox
  * (the cards are the shared `.ui-card`s, see lib/scripts/case-study.ts).
  * Two screens or fewer just sit side by side.
+ *
+ * Loading: the cards start loading well before the ring scrolls into view
+ * (`near`), and the screen in the middle and its neighbours swap their card
+ * image for the full-size capture once it has downloaded and decoded, so the
+ * screen you look at is sharp and the lightbox opens it straight from cache.
  */
-function Loop({ group, title, active }: { group: LoopGroup; title: string; active: boolean }) {
+function Loop({ group, title, active, near }: { group: LoopGroup; title: string; active: boolean; near: boolean }) {
   const n = group.shots.length;
   const [cur, setCur] = useState(0);
   const [w, setW] = useState(0);
   const [hold, setHold] = useState({ away: true });
   const [tick, setTick] = useState(0);
+  const [sharp, setSharp] = useState<ReadonlySet<number>>(() => new Set());
+  const asked = useRef(new Set<number>());
   const wrapRef = useRef<HTMLDivElement>(null);
   const prevD = useRef<number[]>([]);
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
@@ -66,6 +73,18 @@ function Loop({ group, title, active }: { group: LoopGroup; title: string; activ
     return () => { ro.disconnect(); io.disconnect(); el.removeEventListener('click', onClick, true); };
   }, []);
 
+  // Full-size captures for the middle screen and its neighbours, swapped in once decoded.
+  useEffect(() => {
+    if (!near || !active || n < 3) return;
+    [cur, (cur + 1) % n, (cur + n - 1) % n].forEach((i) => {
+      if (asked.current.has(i)) return;
+      asked.current.add(i);
+      const im = new Image();
+      im.src = group.shots[i].src;
+      im.decode().then(() => setSharp((s) => new Set(s).add(i)), () => {});
+    });
+  }, [near, active, cur, n, group.shots]);
+
   // The clock: restarts whenever the screen changes, so a manual move gets a full turn.
   useEffect(() => {
     if (!active || n < 3 || hold.away || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -79,7 +98,7 @@ function Loop({ group, title, active }: { group: LoopGroup; title: string; activ
       <div className={`lx-few lx-o-${group.orientation} cs-panel`} hidden={!active}>
         {group.shots.map((s) => (
           <figure className="ui-card" key={s.src} data-full={s.src}>
-            <img src={cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading="lazy" decoding="async" />
+            <img src={near ? s.src : cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading={near ? 'eager' : 'lazy'} decoding="async" />
             <figcaption className="ui-card-label">{s.caption}</figcaption>
           </figure>
         ))}
@@ -111,10 +130,11 @@ function Loop({ group, title, active }: { group: LoopGroup; title: string; activ
             <figure key={s.src} data-i={i} data-full={s.src} className={`ui-card${d === 0 ? ' on' : ''}`} aria-hidden={far || undefined}
               style={{
                 transform: `translateX(${d * step}px) translateZ(${-a * 120}px) rotateY(${d === 0 ? 0 : d > 0 ? -38 : 38}deg)`,
-                zIndex: 50 - a, opacity: far ? 0 : 1 - a * 0.2, filter: a ? `brightness(${1 - a * 0.2})` : undefined,
+                zIndex: 50 - a, opacity: far ? 0 : a === 3 ? 0.6 : 1, filter: a ? `brightness(${1 - a * 0.2})` : undefined,
                 transition: jump ? 'none' : undefined, pointerEvents: far ? 'none' : undefined,
               }}>
-              <img src={cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading="lazy" decoding="async" draggable={false} />
+              <img src={sharp.has(i) ? s.src : cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading={near ? 'eager' : 'lazy'}
+                fetchPriority={a === 0 ? 'high' : 'auto'} decoding="async" draggable={false} />
               <figcaption className="ui-card-label">{s.caption}</figcaption>
             </figure>
           );
@@ -132,8 +152,18 @@ function Loop({ group, title, active }: { group: LoopGroup; title: string; activ
 /** The screenshots: one endless ring per group, with pills to switch groups. */
 export default function ShotLoop({ groups, title }: { groups: LoopGroup[]; title: string }) {
   const [g, setG] = useState(0);
+  const [near, setNear] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Start loading every set (the hidden tabs too) about two screens before the ring arrives.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '200% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="lx-shots">
+    <div className="lx-shots" ref={rootRef}>
       {groups.length > 1 && (
         <div className="lx-gtabs" role="tablist" aria-label={`${title} screenshots`}>
           {groups.map((x, i) => (
@@ -141,7 +171,7 @@ export default function ShotLoop({ groups, title }: { groups: LoopGroup[]; title
           ))}
         </div>
       )}
-      {groups.map((x, i) => <Loop key={i} group={x} title={title} active={i === g} />)}
+      {groups.map((x, i) => <Loop key={i} group={x} title={title} active={i === g} near={near} />)}
     </div>
   );
 }
