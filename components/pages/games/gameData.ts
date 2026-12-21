@@ -12,6 +12,7 @@
  */
 
 import type { IconName } from '@/components/ui/Icon';
+import type { Challenge } from '@/components/pages/showcase/types';
 
 export interface GameShot {
   /** File name (no extension) under /Images/projects/<slug>/. */
@@ -43,7 +44,7 @@ export interface GameData {
   role: string[];
   tech: { title: string; text: string }[];
   pipeline: { title: string; text: string }[];
-  challenges: { problem: string; solution: string }[];
+  challenges: Challenge[];
   stack: string[];
   learned: string[];
   credits: string;
@@ -127,9 +128,9 @@ export const GAMES: GameData[] = [
       { title: 'Art, voices and sound', text: 'Higgsfield (GPT Image 2.5) drew the comic panels, the murals and the colour icons from prompts kept in the repo, Kokoro-82M voices the champions locally, and the sounds come from Freesound and Kenney.' },
     ],
     challenges: [
-      { problem: 'A coin flip is over in a second, which is too little to build a game on.', solution: 'Five coins a volley, life bars, a guard that can break and a campaign of bosses turn the same fair flips into a duel that has tension and a story.' },
-      { problem: 'Players read meaning into anything shown before the coins, including the price.', solution: 'Each volley has one price for both faces, drawn from a stream kept apart from the coins, so the price never says anything about the result.' },
-      { problem: 'A baked 3D street, nine champions and a full UI have to run on cheap phones in a browser.', solution: 'The street is rendered once in Cycles and baked onto its textures, so on the phone it’s just textured geometry, and the screenshot tests check every screen on eight device shapes.' },
+      { title: 'A one-second game', icon: 'Timer', problem: 'A coin flip is over in a second, which is too little to build a game on.', solution: 'Five coins a volley, life bars, a guard that can break and a campaign of bosses turn the same fair flips into a duel that has tension and a story.' },
+      { title: 'Reading meaning into the price', icon: 'EyeOff', problem: 'Players read meaning into anything shown before the coins, including the price.', solution: 'Each volley has one price for both faces, drawn from a stream kept apart from the coins, so the price never says anything about the result.' },
+      { title: 'A 3D street on cheap phones', icon: 'Smartphone', problem: 'A baked 3D street, nine champions and a full UI have to run on cheap phones in a browser.', solution: 'The street is rendered once in Cycles and baked onto its textures, so on the phone it’s just textured geometry, and the screenshot tests check every screen on eight device shapes.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender (Python)', 'Higgsfield', 'Mixamo', 'HMAC-SHA256 draw', 'A.R.G.U.S.', 'WebGL · Windows'],
     learned: [
@@ -210,9 +211,9 @@ export const GAMES: GameData[] = [
       { title: 'Everything else in Python', text: 'The war-damage decals, the city textures, the audio, the icons and the interface illustrations (recon photos, key art, map grid, scanlines, the stamp) are all built by scripts.' },
     ],
     challenges: [
-      { problem: 'A sniper game normally rewards skill, but this one is a game of chance, and players need to understand that.', solution: 'Hostiles are drawn at random and look exactly like everyone else, the briefing says so plainly, and the HUD shows the real chance of each shot.' },
-      { problem: 'A 3D war zone with a crowd has to run on old phones in a browser.', solution: 'Heavy culling in Blender, shared materials, small compressed textures, device quality tiers and a frame-time governor that drops decorative layers first.' },
-      { problem: 'Every screen has to fit a phone held sideways, from an old 480p phone to an unfolded foldable.', solution: 'Panels are sized in a unit a little larger than a dp, nothing to press is under 40 dp, and a layout test sweeps seven devices.' },
+      { title: 'A skill look for a game of chance', icon: 'Crosshair', problem: 'A sniper game normally rewards skill, but this one is a game of chance, and players need to understand that.', solution: 'Hostiles are drawn at random and look exactly like everyone else, the briefing says so plainly, and the HUD shows the real chance of each shot.' },
+      { title: 'A war zone on old phones', icon: 'Smartphone', problem: 'A 3D war zone with a crowd has to run on old phones in a browser.', solution: 'Heavy culling in Blender, shared materials, small compressed textures, device quality tiers and a frame-time governor that drops decorative layers first.' },
+      { title: 'Every phone held sideways', icon: 'Ruler', problem: 'Every screen has to fit a phone held sideways, from an old 480p phone to an unfolded foldable.', solution: 'Panels are sized in a unit a little larger than a dp, nothing to press is under 40 dp, and a layout test sweeps seven devices.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Input System', 'Blender (Python)', 'SHA-256 commitments', 'A.R.G.U.S.', 'WebGL · Windows · Android'],
     learned: [
@@ -294,9 +295,9 @@ export const GAMES: GameData[] = [
       { title: 'Voices and skin', text: 'The voices were designed from written descriptions (VoxCPM2 in VoiceStudio), and build_skin.py and build_icons.py draw the leather and brass buttons, dossiers, verdict cards, chips and the wax seal.' },
     ],
     challenges: [
-      { problem: 'A story about five men pleading makes players look for tells, but the rats are random.', solution: 'The rats are dealt before the scene starts with every set equally likely, and nothing the suspects say depends on what they are. The help screen says so.' },
-      { problem: 'Letting players stop after any rat could make some stopping points better than others.', solution: 'The ladder is priced so cashing out after k rats is the same bet as naming k men at once, so every stopping point returns 96%.' },
-      { problem: 'Generated character models arrive in a T-pose with no rig and sometimes no textures.', solution: 'process_cast.py rigs each generated model in Blender, and paint_from_concept.py paints an untextured one from its own concept art.' },
+      { title: 'Looking for tells', icon: 'Drama', problem: 'A story about five men pleading makes players look for tells, but the rats are random.', solution: 'The rats are dealt before the scene starts with every set equally likely, and nothing the suspects say depends on what they are. The help screen says so.' },
+      { title: 'Fair stopping points', icon: 'Scale', problem: 'Letting players stop after any rat could make some stopping points better than others.', solution: 'The ladder is priced so cashing out after k rats is the same bet as naming k men at once, so every stopping point returns 96%.' },
+      { title: 'T-posed models', icon: 'Hammer', problem: 'Generated character models arrive in a T-pose with no rig and sometimes no textures.', solution: 'process_cast.py rigs each generated model in Blender, and paint_from_concept.py paints an untextured one from its own concept art.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender (Python)', 'Meshy AI', 'Mixamo', 'VoiceStudio', 'HMAC-SHA256 draw', 'WebGL · Windows'],
     learned: [
@@ -375,9 +376,9 @@ export const GAMES: GameData[] = [
       { title: 'Everything else in code', text: 'build_textures.py draws both card decks, the chips, the felt, the carpet, the burgundy and gold skin, the icons and the screentone. build_audio.py levels the music loops and puts the table sounds in a hall reverb.' },
     ],
     challenges: [
-      { problem: 'Six seats, a board, a pot, a dealer and the action buttons all have to fit on a phone held sideways without covering each other.', solution: 'The board’s cards are sized to the felt on every screen, the bets keep clear of the name plates, and screenshot tests play a real tournament on nine device shapes to catch overlaps.' },
-      { problem: 'Poker needs its deck kept secret while it’s being played, but players should still be able to check it afterwards.', solution: 'The deck comes from a secret seed whose SHA-256 is shown before the first card. The seed is only revealed in the results, so every deal can be replayed and checked once it no longer matters.' },
-      { problem: 'A 3D casino with a rigged dealer has to run on the cheap phones a mobile-first game gets opened on.', solution: 'A performance governor trades render scale, anti-aliasing and shadows for frame rate a step at a time, and steps back up when the device keeps up again.' },
+      { title: 'Six seats on a sideways phone', icon: 'LayoutGrid', problem: 'Six seats, a board, a pot, a dealer and the action buttons all have to fit on a phone held sideways without covering each other.', solution: 'The board’s cards are sized to the felt on every screen, the bets keep clear of the name plates, and screenshot tests play a real tournament on nine device shapes to catch overlaps.' },
+      { title: 'A secret deck you can check', icon: 'LockKeyhole', problem: 'Poker needs its deck kept secret while it’s being played, but players should still be able to check it afterwards.', solution: 'The deck comes from a secret seed whose SHA-256 is shown before the first card. The seed is only revealed in the results, so every deal can be replayed and checked once it no longer matters.' },
+      { title: 'A casino on cheap phones', icon: 'Smartphone', problem: 'A 3D casino with a rigged dealer has to run on the cheap phones a mobile-first game gets opened on.', solution: 'A performance governor trades render scale, anti-aliasing and shadows for frame rate a step at a time, and steps back up when the device keeps up again.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender (Python)', 'Higgsfield', 'SHA-256 seeded deck', 'Monte Carlo AI', 'WebGL · Windows'],
     learned: [
@@ -455,9 +456,9 @@ export const GAMES: GameData[] = [
       { title: 'Sounds of the yard', text: 'find_sounds.py found CC0 recordings on Freesound: breaking pots, a fuse, explosions, coins, a conch, rope firecrackers, a Sri Lankan street market and the koel. build_audio.py synthesises the shimmer, slide whistle, swish, heartbeat and tick.' },
     ],
     challenges: [
-      { problem: 'The swing needed to feel skilful, but a fair game can’t let timing change what’s inside a pot.', solution: 'The board is dealt and sealed before the striker moves. The PERFECT and GREAT ring only changes the swing, and the help screen says that no timing changes the result.' },
-      { problem: 'If cashing out at the right moment paid better, the advertised return would be wrong for most players.', solution: 'The ladder is a martingale, so every stopping point returns 96% on average, and the tests and the simulator check it for every mode.' },
-      { problem: 'A portrait-first game still gets opened on tablets, foldables and desktop windows.', solution: 'The UI scales portrait-first with safe areas and size classes, a layout sweep test checks every screen for overlaps and clipped labels, and screenshot tests capture every screen on nine device shapes.' },
+      { title: 'Skill that can’t change the pot', icon: 'Target', problem: 'The swing needed to feel skilful, but a fair game can’t let timing change what’s inside a pot.', solution: 'The board is dealt and sealed before the striker moves. The PERFECT and GREAT ring only changes the swing, and the help screen says that no timing changes the result.' },
+      { title: 'Cash-out timing', icon: 'Coins', problem: 'If cashing out at the right moment paid better, the advertised return would be wrong for most players.', solution: 'The ladder is a martingale, so every stopping point returns 96% on average, and the tests and the simulator check it for every mode.' },
+      { title: 'Portrait on every screen', icon: 'Ruler', problem: 'A portrait-first game still gets opened on tablets, foldables and desktop windows.', solution: 'The UI scales portrait-first with safe areas and size classes, a layout sweep test checks every screen for overlaps and clipped labels, and screenshot tests capture every screen on nine device shapes.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender (Python)', 'HarfBuzz', 'HMAC-SHA256 fairness', '.NET RTP simulator', 'WebGL · Windows'],
     learned: [
@@ -535,9 +536,9 @@ export const GAMES: GameData[] = [
       { title: 'Broadcast skin & sound', text: 'The glass panels, scrims and racing icons are drawn in Python, in Chakra Petch and Barlow. The music is Rossini’s William Tell finale and Kevin MacLeod tracks, under real gallop and crowd recordings, and the bugle call and the photo-finish shutter are synthesised.' },
     ],
     challenges: [
-      { problem: 'A race decided by the 3D physics would play out differently on a slow phone than on a fast laptop.', solution: 'The result is drawn first and the race is only a film of it. The film test makes sure the horses always cross the line in the drawn order, whatever the frame rate.' },
-      { problem: 'Arenas had to behave exactly like the rooms in the original web game, which players already knew.', solution: 'I ported the original six-horse race to C# and compared its finishing orders against the old JavaScript with a script, and I carried over the room rules: the skip penalty, the early-exit fine, end votes and end requests.' },
-      { problem: 'A portrait broadcast UI has to fit tall phones, flip and fold covers, and tablets.', solution: 'A PlayMode test plays through the title, home, race card, race, result, Arenas and every menu on 11 screen shapes and saves each screen, so layout problems show up as pictures.' },
+      { title: 'The same race on every device', icon: 'Gauge', problem: 'A race decided by the 3D physics would play out differently on a slow phone than on a fast laptop.', solution: 'The result is drawn first and the race is only a film of it. The film test makes sure the horses always cross the line in the drawn order, whatever the frame rate.' },
+      { title: 'Matching the old arenas', icon: 'Repeat', problem: 'Arenas had to behave exactly like the rooms in the original web game, which players already knew.', solution: 'I ported the original six-horse race to C# and compared its finishing orders against the old JavaScript with a script, and I carried over the room rules: the skip penalty, the early-exit fine, end votes and end requests.' },
+      { title: 'A broadcast UI that fits', icon: 'Tv', problem: 'A portrait broadcast UI has to fit tall phones, flip and fold covers, and tablets.', solution: 'A PlayMode test plays through the title, home, race card, race, result, Arenas and every menu on 11 screen shapes and saves each screen, so layout problems show up as pictures.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender 5.2 (Python)', 'SignalR · WebSocket', '.NET race simulator', 'WebGL · Android'],
     learned: [
@@ -616,9 +617,9 @@ export const GAMES: GameData[] = [
       { title: 'Skin, type & music', text: 'The carbon panels, chips and trophies are drawn in Python, with Kenney icons and Russo One, Racing Sans One and Nunito lettering. Each screen has its own Kevin MacLeod track, under real crowd recordings and Kenney sound effects.' },
     ],
     challenges: [
-      { problem: 'With a 30-second clock, players run out of time halfway through placing a bet.', solution: 'If the clock runs out with a car selected, the bet is locked for you. With nothing selected, you simply watch the race.' },
-      { problem: 'A TV director is hard to judge from one playthrough, because the cuts happen fast.', solution: 'A camera tour test photographs a whole race every 1.5 seconds and names each frame after the director’s shot, so I could review the cutting as a strip of images.' },
-      { problem: 'The layout has to work on everything from a 480p phone to flip covers and tablets.', solution: 'A PlayMode test plays through every screen on ten screen shapes and saves the captures, which made layout fixes something I could check rather than guess.' },
+      { title: 'Running out of time to bet', icon: 'Timer', problem: 'With a 30-second clock, players run out of time halfway through placing a bet.', solution: 'If the clock runs out with a car selected, the bet is locked for you. With nothing selected, you simply watch the race.' },
+      { title: 'Judging a TV director', icon: 'Clapperboard', problem: 'A TV director is hard to judge from one playthrough, because the cuts happen fast.', solution: 'A camera tour test photographs a whole race every 1.5 seconds and names each frame after the director’s shot, so I could review the cutting as a strip of images.' },
+      { title: 'From 480p phones to tablets', icon: 'Ruler', problem: 'The layout has to work on everything from a 480p phone to flip covers and tablets.', solution: 'A PlayMode test plays through every screen on ten screen shapes and saves the captures, which made layout fixes something I could check rather than guess.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender 5.2 (Python)', 'Synthesised audio (NumPy)', 'SignalR · WebSocket', 'WebGL · Android'],
     learned: [
@@ -697,9 +698,9 @@ export const GAMES: GameData[] = [
       { title: 'The sounds of Avurudu', text: 'A script found CC0 recordings on Freesound: shehnai and drums, dholak, tabla, a conch, the koel and rathinga firecrackers, cut and levelled in Python. The grunts, rope burn and claps are synthesised.' },
     ],
     challenges: [
-      { problem: 'Tired teams should feel weaker, but changing the odds mid-match would make the prices dishonest.', solution: 'Stamina only changes how far the rope moves. A spent team that loses a heave by two or more is dragged double, but the odds of every heave stay exactly the same.' },
-      { problem: 'A crowd of 222 animated villagers is a lot for a low-end phone.', solution: 'A performance governor drops the crowd and the effects when the frame rate falls, so the heave itself stays smooth.' },
-      { problem: 'It’s a landscape game, but people open it on phones held upright and in portrait browser windows.', solution: 'Phones auto-rotate between the two landscape sides, a portrait window shows a turn-your-phone card, and a layout sweep test checks every screen from 1:1 to 21:9 for clipping and overlap.' },
+      { title: 'Tired teams, honest odds', icon: 'Scale', problem: 'Tired teams should feel weaker, but changing the odds mid-match would make the prices dishonest.', solution: 'Stamina only changes how far the rope moves. A spent team that loses a heave by two or more is dragged double, but the odds of every heave stay exactly the same.' },
+      { title: '222 villagers on a cheap phone', icon: 'Users', problem: 'A crowd of 222 animated villagers is a lot for a low-end phone.', solution: 'A performance governor drops the crowd and the effects when the frame rate falls, so the heave itself stays smooth.' },
+      { title: 'A landscape game on upright phones', icon: 'Smartphone', problem: 'It’s a landscape game, but people open it on phones held upright and in portrait browser windows.', solution: 'Phones auto-rotate between the two landscape sides, a portrait window shows a turn-your-phone card, and a layout sweep test checks every screen from 1:1 to 21:9 for clipping and overlap.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender 5.2 (Python)', 'HMAC-SHA256 fairness', '.NET RTP simulator', 'WebGL · Android'],
     learned: [
@@ -776,9 +777,9 @@ export const GAMES: GameData[] = [
       { title: 'UI kit & sound', text: 'Buttons and paper cards from the Kenney UI Pack, lettering in Lilita One and Fjalla One, and music and sound effects put together from Kenney and OpenGameArt packs by a Python build script.' },
     ],
     challenges: [
-      { problem: 'Even though it’s designed for phones first, it still has to look right on foldables, flip phones and tablets.', solution: 'A PlayMode test captures the loading, home, rules, game, spin, big win and autoplay screens on 8 device profiles every time it runs, so layout problems show up as images I can look at, not as bug reports.' },
-      { problem: 'If demo money never runs out, players learn nothing about the real odds.', solution: 'Demo losses stay lost. When your balance can’t cover the minimum stake, the game offers you a refill. Measured over 21 million rounds, it pays back about 95%.' },
-      { problem: 'The old web version relied on Firebase, which tied it to one host.', solution: 'I removed Firebase completely. Single-player now runs on the device, and real rounds go through the game provider’s audited random number generator.' },
+      { title: 'Foldables, flips and tablets', icon: 'Ruler', problem: 'Even though it’s designed for phones first, it still has to look right on foldables, flip phones and tablets.', solution: 'A PlayMode test captures the loading, home, rules, game, spin, big win and autoplay screens on 8 device profiles every time it runs, so layout problems show up as images I can look at, not as bug reports.' },
+      { title: 'Demo money that teaches', icon: 'Coins', problem: 'If demo money never runs out, players learn nothing about the real odds.', solution: 'Demo losses stay lost. When your balance can’t cover the minimum stake, the game offers you a refill. Measured over 21 million rounds, it pays back about 95%.' },
+      { title: 'Leaving Firebase', icon: 'Cloud', problem: 'The old web version relied on Firebase, which tied it to one host.', solution: 'I removed Firebase completely. Single-player now runs on the device, and real rounds go through the game provider’s audited random number generator.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender 5.2 (Python)', '.NET RTP simulator', 'HMAC-SHA256 fairness', 'WebGL · Android'],
     learned: [
@@ -857,9 +858,9 @@ export const GAMES: GameData[] = [
       { title: 'Music & fonts', text: 'The music and fonts are free and credited, both on the in-game About screen and in CREDITS.md.' },
     ],
     challenges: [
-      { problem: 'Mobile browsers won’t reliably rotate a page into landscape.', solution: 'I used three layers of fallback. First the game asks the host app to rotate, then it locks the orientation after the first tap, and if that still doesn’t work it rotates the game itself.' },
-      { problem: 'Fitting two full boards and a HUD on a short phone screen.', solution: 'The camera framing keeps the active board between the HUD bars at any screen shape.' },
-      { problem: 'Checking every stage of a battle by hand after each build.', solution: 'An autopilot mode (-autopilot ai -shots <dir>) plays a whole battle against the AI and takes a screenshot of every stage at any window size.' },
+      { title: 'Getting into landscape', icon: 'Smartphone', problem: 'Mobile browsers won’t reliably rotate a page into landscape.', solution: 'I used three layers of fallback. First the game asks the host app to rotate, then it locks the orientation after the first tap, and if that still doesn’t work it rotates the game itself.' },
+      { title: 'Two boards on a short screen', icon: 'LayoutGrid', problem: 'Fitting two full boards and a HUD on a short phone screen.', solution: 'The camera framing keeps the active board between the HUD bars at any screen shape.' },
+      { title: 'Checking every battle stage', icon: 'ClipboardList', problem: 'Checking every stage of a battle by hand after each build.', solution: 'An autopilot mode (-autopilot ai -shots <dir>) plays a whole battle against the AI and takes a screenshot of every stage at any window size.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'Node.js · TypeScript', 'SignalR · WebSocket', 'zod', 'Blender (Python)', 'Python SFX tooling'],
     learned: [
@@ -937,9 +938,9 @@ export const GAMES: GameData[] = [
       { title: 'Store package', text: 'A signed App Bundle, debug symbols, the icon, a feature graphic, screenshots, the store listing text and a privacy policy for Google Play.' },
     ],
     challenges: [
-      { problem: 'Someone opening a landscape-only game while holding their phone upright.', solution: 'A "Rotate your phone" screen automatically pauses the run, and on Android browsers the first tap also goes fullscreen and locks the screen to landscape.' },
-      { problem: 'The game stuttered on the first run whenever a new model appeared for the first time.', solution: 'The 3D logo’s loading bar tracks real work. Every model is drawn once during the intro, so the first run never stutters.' },
-      { problem: 'Keeping existing players’ progress through a big update.', solution: 'Saves from version 1 are migrated, so gems, sleds and best distance all carry over.' },
+      { title: 'Held upright, built sideways', icon: 'Smartphone', problem: 'Someone opening a landscape-only game while holding their phone upright.', solution: 'A "Rotate your phone" screen automatically pauses the run, and on Android browsers the first tap also goes fullscreen and locks the screen to landscape.' },
+      { title: 'First-run stutter', icon: 'Gauge', problem: 'The game stuttered on the first run whenever a new model appeared for the first time.', solution: 'The 3D logo’s loading bar tracks real work. Every model is drawn once during the intro, so the first run never stutters.' },
+      { title: 'Keeping player progress', icon: 'History', problem: 'Keeping existing players’ progress through a big update.', solution: 'Saves from version 1 are migrated, so gems, sleds and best distance all carry over.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'uGUI', 'Blender 5.2 (Python + Cycles)', 'Runtime audio synthesis', 'Android · WebGL · Windows'],
     learned: [
@@ -1018,9 +1019,9 @@ export const GAMES: GameData[] = [
       { title: 'Sound & type', text: 'Koto and taiko music, sound effects from Kenney and other Creative Commons sources, and the Bangers, Comic Neue and Dela Gothic One fonts for the manga lettering.' },
     ],
     challenges: [
-      { problem: 'Making a simple 50/50 choice feel dramatic every single time.', solution: 'The game asks the server for the result while the runner is still in the air. The landing waits for the answer, and if it takes a moment, you see "the glass creaks…".' },
-      { problem: 'Players can’t trust a bridge they never saw being built.', solution: 'A commitment is shown before you play and a fairness card after, so the result can be worked out again and checked.' },
-      { problem: 'Foldable phones can change shape in the middle of a run.', solution: 'The UI is built in code, so it tears itself down and rebuilds when you rotate, fold or unfold the phone, use split-screen or switch to a cover display.' },
+      { title: 'Drama from a 50/50', icon: 'Drama', problem: 'Making a simple 50/50 choice feel dramatic every single time.', solution: 'The game asks the server for the result while the runner is still in the air. The landing waits for the answer, and if it takes a moment, you see "the glass creaks…".' },
+      { title: 'A bridge you can trust', icon: 'Shield', problem: 'Players can’t trust a bridge they never saw being built.', solution: 'A commitment is shown before you play and a fairness card after, so the result can be worked out again and checked.' },
+      { title: 'Foldables changing shape', icon: 'Ruler', problem: 'Foldable phones can change shape in the middle of a run.', solution: 'The UI is built in code, so it tears itself down and rebuilds when you rotate, fold or unfold the phone, use split-screen or switch to a cover display.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'Custom HLSL shaders', 'Blender (Python)', 'SHA-256 commit-reveal', 'Mulberry32 PRNG', 'Android · WebGL'],
     learned: [
@@ -1098,9 +1099,9 @@ export const GAMES: GameData[] = [
       { title: 'Sound & type', text: 'Music by Kevin MacLeod, sound effects from Kenney and OpenGameArt, and the Rye and Arvo fonts for the frontier-style lettering.' },
     ],
     challenges: [
-      { problem: 'The rules on the shared server couldn’t change without breaking the web version of the game.', solution: 'The new modes are only available offline, and online matches use the classic rules that the server controls.' },
-      { problem: 'Older servers didn’t support one-time WebSocket tickets.', solution: 'If the server returns a 404, the client falls back to the room’s JWT, and it switches to tickets automatically once the server has been updated.' },
-      { problem: 'The cover screens on flip phones are tiny.', solution: 'Scaling based on screen density, with an extra fitting factor and a compact layout just for cover screens.' },
+      { title: 'A server that couldn’t change', icon: 'Server', problem: 'The rules on the shared server couldn’t change without breaking the web version of the game.', solution: 'The new modes are only available offline, and online matches use the classic rules that the server controls.' },
+      { title: 'Old servers, one-time tickets', icon: 'Ticket', problem: 'Older servers didn’t support one-time WebSocket tickets.', solution: 'If the server returns a 404, the client falls back to the room’s JWT, and it switches to tickets automatically once the server has been updated.' },
+      { title: 'Tiny flip-phone covers', icon: 'Smartphone', problem: 'The cover screens on flip phones are tiny.', solution: 'Scaling based on screen density, with an extra fitting factor and a compact layout just for cover screens.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'WebSocket · SignalR', 'Alpha-beta AI', 'Blender (Python)', 'Unity Test Framework'],
     learned: [
@@ -1179,9 +1180,9 @@ export const GAMES: GameData[] = [
       { title: 'Recorded sound', text: 'The propeller, wind, take-off roar, explosions and the parachute catching the air are cut and mixed from CC0 and CC BY recordings by a Python script, under Kevin MacLeod music and Montserrat lettering.' },
     ],
     challenges: [
-      { problem: 'A round that busts at 1.00× while the plane is still on the runway looks broken.', solution: 'Every flight starts with a 1.5-second take-off roll held at 1.00× with no cash-out, and a 1.00× bust happens at lift-off, never before the plane is in the air.' },
-      { problem: 'In most crash games, cashing out is just a number changing colour, which feels flat.', solution: 'Each bet panel has a pilot in the plane, and cashing out triggers a full, physics-driven bail-out, so you see your win happen.' },
-      { problem: 'Demo money that can be edited, or that never runs out, teaches players nothing.', solution: 'The balance and the next seed are sealed on the device, and a top-up is only offered once the balance has run out.' },
+      { title: 'A bust on the runway', icon: 'Plane', problem: 'A round that busts at 1.00× while the plane is still on the runway looks broken.', solution: 'Every flight starts with a 1.5-second take-off roll held at 1.00× with no cash-out, and a 1.00× bust happens at lift-off, never before the plane is in the air.' },
+      { title: 'Cash-outs that feel flat', icon: 'Zap', problem: 'In most crash games, cashing out is just a number changing colour, which feels flat.', solution: 'Each bet panel has a pilot in the plane, and cashing out triggers a full, physics-driven bail-out, so you see your win happen.' },
+      { title: 'Demo money that teaches', icon: 'Coins', problem: 'Demo money that can be edited, or that never runs out, teaches players nothing.', solution: 'The balance and the next seed are sealed on the device, and a top-up is only offered once the balance has run out.' },
     ],
     stack: ['Unity 6 · URP', 'C#', 'UI Toolkit', 'Blender 5.2 (Python)', 'SignalR · WebSocket', '.NET crash simulator', 'WebGL · Android'],
     learned: [

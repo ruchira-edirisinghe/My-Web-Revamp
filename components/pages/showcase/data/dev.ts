@@ -89,11 +89,11 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'Client', items: ['React 18', 'Vite', 'TypeScript', 'PWA · service worker'] },
-      { group: 'API', items: ['Node 24', 'Express 5', 'Strict TypeScript', 'Zod', 'better-auth', 'OpenAPI'] },
-      { group: 'Data & jobs', items: ['PostgreSQL 17', 'Drizzle', 'pg-boss', '36 SQL migrations'] },
-      { group: 'Infra & quality', items: ['Oracle Ampere A1', 'Caddy', 'GHCR images', 'GitHub Actions', 'Vitest · Supertest', 'gitleaks'] },
-      { group: 'Marketing site', items: ['React 18', 'Vite', 'Framer Motion', 'Lenis', 'GitHub Pages'] },
+      { group: 'Client', what: 'What people use in the browser', items: ['React 18', 'Vite', 'TypeScript', 'PWA · service worker'] },
+      { group: 'API', what: 'The server behind it', items: ['Node 24', 'Express 5', 'Strict TypeScript', 'Zod', 'better-auth', 'OpenAPI'] },
+      { group: 'Data & jobs', what: 'Storage and background work', items: ['PostgreSQL 17', 'Drizzle', 'pg-boss', '36 SQL migrations'] },
+      { group: 'Infra & quality', what: 'Hosting, deploys and checks', items: ['Oracle Ampere A1', 'Caddy', 'GHCR images', 'GitHub Actions', 'Vitest · Supertest', 'gitleaks'] },
+      { group: 'Marketing site', what: 'The catalogie.com website', items: ['React 18', 'Vite', 'Framer Motion', 'Lenis', 'GitHub Pages'] },
     ],
     extras: [
       {
@@ -121,11 +121,11 @@ export const DEV: DevProject[] = [
       },
     ],
     challenges: [
-      { problem: 'The product that was live at first was a plain JavaScript prototype that kept user data in the browser’s localStorage, used separate tables for each type of media, and had no login system and no backups.', solution: 'We built the new strict TypeScript API one module at a time, right alongside the old one, and only switched over once it was ready. Every commit left the live site working, so there was never a big risky rewrite and no downtime.' },
-      { problem: 'The four types of media measure progress in completely different ways, so a single progress column would track all of them badly.', solution: 'Shared details live on one library row, each type of media gets its own event tables that are only ever added to, and a single combined view handles streaks and stats.' },
-      { problem: 'On a public app, uploads like profile pictures and comment images are an easy target for attacks.', solution: 'Every upload is checked by its actual file signature, re-encoded through sharp to strip out EXIF data and anything hidden inside, saved under a random UUID and served with nosniff from a folder that can’t run code.' },
-      { problem: 'When traffic picked up, the API slowed down, and the first instinct was to add a caching layer.', solution: 'Load tests on a single CPU core showed that the real limit was Node using up the CPU, not Postgres. Trimming the heaviest field from the list responses and compressing the responses fixed it.' },
-      { problem: 'During testing, we used up a catalog API key, and that broke a real feature for real users.', solution: 'Now we test against our own internal endpoints, use fake catalog responses and keep development keys separate from production ones. This is written into the project’s working rules.' },
+      { title: 'From prototype to a real backend', icon: 'Server', problem: 'The product that was live at first was a plain JavaScript prototype that kept user data in the browser’s localStorage, used separate tables for each type of media, and had no login system and no backups.', solution: 'We built the new strict TypeScript API one module at a time, right alongside the old one, and only switched over once it was ready. Every commit left the live site working, so there was never a big risky rewrite and no downtime.' },
+      { title: 'Four kinds of progress', icon: 'ChartColumn', problem: 'The four types of media measure progress in completely different ways, so a single progress column would track all of them badly.', solution: 'Shared details live on one library row, each type of media gets its own event tables that are only ever added to, and a single combined view handles streaks and stats.' },
+      { title: 'Safe uploads', icon: 'ShieldAlert', problem: 'On a public app, uploads like profile pictures and comment images are an easy target for attacks.', solution: 'Every upload is checked by its actual file signature, re-encoded through sharp to strip out EXIF data and anything hidden inside, saved under a random UUID and served with nosniff from a folder that can’t run code.' },
+      { title: 'Speed without a cache', icon: 'Gauge', problem: 'When traffic picked up, the API slowed down, and the first instinct was to add a caching layer.', solution: 'Load tests on a single CPU core showed that the real limit was Node using up the CPU, not Postgres. Trimming the heaviest field from the list responses and compressing the responses fixed it.' },
+      { title: 'A burned API key', icon: 'Key', problem: 'During testing, we used up a catalog API key, and that broke a real feature for real users.', solution: 'Now we test against our own internal endpoints, use fake catalog responses and keep development keys separate from production ones. This is written into the project’s working rules.' },
     ],
     results: {
       metrics: [
@@ -182,14 +182,14 @@ export const DEV: DevProject[] = [
       { icon: 'Wallet', title: 'Maps cost money', text: 'Most map SDKs need a key and a bill. An open source app for commuters needed maps, search and routes that are free and need no account.' },
     ],
     features: [
-      { icon: 'MapPin', title: 'Pin your stop', text: 'Search for a place with railway stations first, drop a pin, paste coordinates or a map link, or share a location from another maps app, including Google Maps short links.' },
-      { icon: 'AlarmClock', title: 'An alarm that wakes you', text: 'Full screen over the lock screen, on the alarm stream so it rings on silent, a gentle ramp, strong vibration and swipe up to dismiss so a sleepy tap can’t switch it off.' },
-      { icon: 'Volume2', title: 'It says your stop', text: '“Wake up. Mirigama is 2 kilometres away.” An optional torch flash helps in noisy carriages, and snooze rings again 500 m closer.' },
-      { icon: 'Satellite', title: 'Tracking you can trust', text: 'A foreground service keeps watching with the screen off, and if GPS drops it keeps estimating from your last speed and rings if you might have passed your stop.' },
-      { icon: 'Earth', title: 'Free maps', text: 'OpenStreetMap maps with a navy night map, railway lines and stations drawn for train trips, place search and road routes, none of which needs a key.' },
-      { icon: 'ChartColumn', title: 'Trips remembered', text: 'A trip log with time, distance and average speed, a seven-day chart, a breakdown by mode and the typical journey time for each saved place.' },
-      { icon: 'Smartphone', title: 'Widget and notification', text: 'The trip notification draws your train, bus or car riding a line to your stop, and the home-screen widget shows the live trip or “Where to?” with your usual places.' },
-      { icon: 'Bell', title: 'A plain alarm clock too', text: 'Time-of-day alarms, once or on the days you choose, with the same sound, voice, torch and swipe to stop as the trip alarm.' },
+      { shot: '/Images/projects/nearly/plan.webp', icon: 'MapPin', title: 'Pin your stop', text: 'Search for a place with railway stations first, drop a pin, paste coordinates or a map link, or share a location from another maps app, including Google Maps short links.' },
+      { shot: '/Images/projects/nearly/alarm.webp', icon: 'AlarmClock', title: 'An alarm that wakes you', text: 'Full screen over the lock screen, on the alarm stream so it rings on silent, a gentle ramp, strong vibration and swipe up to dismiss so a sleepy tap can’t switch it off.' },
+      { shot: '/Images/projects/nearly/live-trip.webp', icon: 'Volume2', title: 'It says your stop', text: '“Wake up. Mirigama is 2 kilometres away.” An optional torch flash helps in noisy carriages, and snooze rings again 500 m closer.' },
+      { shot: '/Images/projects/nearly/live-trip-light.webp', icon: 'Satellite', title: 'Tracking you can trust', text: 'A foreground service keeps watching with the screen off, and if GPS drops it keeps estimating from your last speed and rings if you might have passed your stop.' },
+      { shot: '/Images/projects/nearly/live-map.webp', icon: 'Earth', title: 'Free maps', text: 'OpenStreetMap maps with a navy night map, railway lines and stations drawn for train trips, place search and road routes, none of which needs a key.' },
+      { shot: '/Images/projects/nearly/stats.webp', icon: 'ChartColumn', title: 'Trips remembered', text: 'A trip log with time, distance and average speed, a seven-day chart, a breakdown by mode and the typical journey time for each saved place.' },
+      { shot: '/Images/projects/nearly/widget.webp', icon: 'Smartphone', title: 'Widget and notification', text: 'The trip notification draws your train, bus or car riding a line to your stop, and the home-screen widget shows the live trip or “Where to?” with your usual places.' },
+      { shot: '/Images/projects/nearly/alarm-clock.webp', icon: 'Bell', title: 'A plain alarm clock too', text: 'Time-of-day alarms, once or on the days you choose, with the same sound, voice, torch and swipe to stop as the trip alarm.' },
     ],
     screens: [
       {
@@ -226,16 +226,16 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'App', items: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Coroutines'] },
-      { group: 'Location & alarms', items: ['Fused location', 'Foreground service', 'Full-screen intent', 'AlarmManager', 'Text-to-speech'] },
-      { group: 'Maps', items: ['OpenStreetMap tiles', 'OpenRailwayMap', 'OSM search and routing'] },
-      { group: 'Quality & tooling', items: ['JUnit', 'Robolectric render tests', 'GitHub Releases updater'] },
+      { group: 'App', what: 'The app itself', items: [{ name: 'Kotlin', use: 'The whole app, from the trip engine to the screens' }, { name: 'Jetpack Compose', use: 'Every screen, built as declarative UI' }, { name: 'Material 3', use: 'Theme, colours and components, in dark and light' }, { name: 'Coroutines', use: 'Location updates and timers without blocking the UI' }] },
+      { group: 'Location & alarms', what: 'Finding you, waking you', items: [{ name: 'Fused location', use: 'Battery-friendly GPS fixes from Google Play services' }, { name: 'Foreground service', use: 'Keeps tracking the trip with the screen off' }, { name: 'Full-screen intent', use: 'Shows the alarm over the lock screen' }, { name: 'AlarmManager', use: 'Exact time-of-day alarms for the alarm clock' }, { name: 'Text-to-speech', use: 'Says the name of your stop out loud' }] },
+      { group: 'Maps', what: 'Free maps, no API keys', items: [{ name: 'OpenStreetMap tiles', use: 'The map itself, with a navy night style' }, { name: 'OpenRailwayMap', use: 'Railway lines and stations drawn on top for train trips' }, { name: 'OSM search and routing', use: 'Place search and road routes, free and keyless' }] },
+      { group: 'Quality & tooling', what: 'Testing and shipping', items: [{ name: 'JUnit', use: 'Unit tests for every rule in the trip engine' }, { name: 'Robolectric render tests', use: 'Renders every screenshot on this page from code' }, { name: 'GitHub Releases updater', use: 'In-app updates straight from GitHub releases' }] },
     ],
     challenges: [
-      { problem: 'Checking the GPS every few seconds for a two-hour trip drains the battery, but checking rarely risks missing the stop.', solution: 'The check interval is worked out from the fastest you could possibly reach the boundary, so it’s rare when you’re far away and frequent when you’re close, and it can never check too late.' },
-      { problem: 'A fuzzy GPS fix could put you outside the radius when you’re already inside.', solution: 'The distance used is the straight line to your pin minus half the GPS uncertainty, so a bad fix makes the alarm a little early instead of a little late.' },
-      { problem: 'Phone makers kill background apps in different ways.', solution: 'Nearly walks you through battery and autostart settings on Xiaomi, Samsung, Oppo, Vivo and others, and warns you when the alarm volume is off or the battery is low.' },
-      { problem: 'Screenshots go out of date as soon as the UI changes.', solution: 'Every screen on this page is the real app rendered by Robolectric tests with sample trips, so they can be rendered again from the code at any time.' },
+      { title: 'Battery vs. accuracy', icon: 'BatteryCharging', win: 'Rare checks when far away, frequent ones close in, never too late', problem: 'Checking the GPS every few seconds for a two-hour trip drains the battery, but checking rarely risks missing the stop.', solution: 'The check interval is worked out from the fastest you could possibly reach the boundary, so it’s rare when you’re far away and frequent when you’re close, and it can never check too late.' },
+      { title: 'Fuzzy GPS fixes', icon: 'Crosshair', win: 'The alarm can ring a little early, but never late', problem: 'A fuzzy GPS fix could put you outside the radius when you’re already inside.', solution: 'The distance used is the straight line to your pin minus half the GPS uncertainty, so a bad fix makes the alarm a little early instead of a little late.' },
+      { title: 'Phone makers killing apps', icon: 'ShieldAlert', win: 'A guided setup for Xiaomi, Samsung, Oppo, Vivo and others', problem: 'Phone makers kill background apps in different ways.', solution: 'Nearly walks you through battery and autostart settings on Xiaomi, Samsung, Oppo, Vivo and others, and warns you when the alarm volume is off or the battery is low.' },
+      { title: 'Screenshots going stale', icon: 'Camera', win: 'Every screenshot is rendered again from code', problem: 'Screenshots go out of date as soon as the UI changes.', solution: 'Every screen on this page is the real app rendered by Robolectric tests with sample trips, so they can be rendered again from the code at any time.' },
     ],
     results: {
       metrics: [
@@ -342,17 +342,17 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'Keyboard', items: ['Kotlin', 'InputMethodService', 'Custom key view', 'Autofill inline suggestions', 'Haptics and sounds'] },
-      { group: 'App', items: ['Jetpack Compose', 'Material 3', 'Coroutines'] },
-      { group: 'AI & system', items: ['Gemini Nano (ML Kit GenAI)', 'Gemini API (optional)', 'Speech recognizer', 'SMS and notification listeners'] },
-      { group: 'Quality & tooling', items: ['JUnit', 'Robolectric render tests', 'AES-256-GCM backups', 'GitHub Releases updater'] },
+      { group: 'Keyboard', what: 'The keyboard itself', items: ['Kotlin', 'InputMethodService', 'Custom key view', 'Autofill inline suggestions', 'Haptics and sounds'] },
+      { group: 'App', what: 'Settings and setup', items: ['Jetpack Compose', 'Material 3', 'Coroutines'] },
+      { group: 'AI & system', what: 'Smart features on the phone', items: ['Gemini Nano (ML Kit GenAI)', 'Gemini API (optional)', 'Speech recognizer', 'SMS and notification listeners'] },
+      { group: 'Quality & tooling', what: 'Testing and shipping', items: ['JUnit', 'Robolectric render tests', 'AES-256-GCM backups', 'GitHub Releases updater'] },
     ],
     challenges: [
-      { problem: 'Chat Sinhala has no fixed spelling: the same word is written three or four ways.', solution: 'Every spelling is checked against large Sinhala and English word lists, the bar offers two or three spellings when a letter has more than one form, and the keyboard learns your own words over time.' },
-      { problem: 'The phone’s own AI only works in English, and only on a few recent phones.', solution: 'An optional online mode runs the same tools on Google’s Gemini with the user’s own free key. It works on any phone and in Sinhala and Singlish, tries the fast Flash-Lite model first, and private fields always stay on the phone’s AI.' },
-      { problem: 'Android 15 hides OTP notifications from apps it doesn’t trust.', solution: 'SMS codes are read straight from incoming messages, copied codes come from the clipboard, and the OTP screen shows a Recent activity list and the one-off ADB grant for WhatsApp and email codes.' },
-      { problem: 'Google Play wouldn’t accept a keyboard that reads SMS.', solution: 'It ships as an open source APK installed with ADB, with a built-in updater that checks every download against its published SHA-256.' },
-      { problem: 'A themeable keyboard has hundreds of combinations to keep readable.', solution: 'Robolectric renders the real keyboard and settings in every theme in tests, which is also where the screenshots on this page come from.' },
+      { title: 'No fixed spelling', icon: 'Type', problem: 'Chat Sinhala has no fixed spelling: the same word is written three or four ways.', solution: 'Every spelling is checked against large Sinhala and English word lists, the bar offers two or three spellings when a letter has more than one form, and the keyboard learns your own words over time.' },
+      { title: 'AI that only speaks English', icon: 'Brain', problem: 'The phone’s own AI only works in English, and only on a few recent phones.', solution: 'An optional online mode runs the same tools on Google’s Gemini with the user’s own free key. It works on any phone and in Sinhala and Singlish, tries the fast Flash-Lite model first, and private fields always stay on the phone’s AI.' },
+      { title: 'Hidden OTP notifications', icon: 'EyeOff', problem: 'Android 15 hides OTP notifications from apps it doesn’t trust.', solution: 'SMS codes are read straight from incoming messages, copied codes come from the clipboard, and the OTP screen shows a Recent activity list and the one-off ADB grant for WhatsApp and email codes.' },
+      { title: 'Rejected by Google Play', icon: 'Ban', problem: 'Google Play wouldn’t accept a keyboard that reads SMS.', solution: 'It ships as an open source APK installed with ADB, with a built-in updater that checks every download against its published SHA-256.' },
+      { title: 'Hundreds of themes to keep readable', icon: 'Palette', problem: 'A themeable keyboard has hundreds of combinations to keep readable.', solution: 'Robolectric renders the real keyboard and settings in every theme in tests, which is also where the screenshots on this page come from.' },
     ],
     results: {
       metrics: [
@@ -441,15 +441,15 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'App', items: ['TypeScript', 'three.js', 'Vite'] },
-      { group: 'Data', items: ['Open GTA 6 Map (CC BY 4.0)', 'gtadb.org (CC BY 4.0)', 'Curated secrets JSON'] },
-      { group: 'Pipeline', items: ['Node data scripts', 'Python (road and building tracing)', 'A* routing'] },
-      { group: 'Hosting', items: ['Netlify', 'Deploy previews per PR'] },
+      { group: 'App', what: 'The 3D map', items: ['TypeScript', 'three.js', 'Vite'] },
+      { group: 'Data', what: 'Where the map data comes from', items: ['Open GTA 6 Map (CC BY 4.0)', 'gtadb.org (CC BY 4.0)', 'Curated secrets JSON'] },
+      { group: 'Pipeline', what: 'Turning data into the map', items: ['Node data scripts', 'Python (road and building tracing)', 'A* routing'] },
+      { group: 'Hosting', what: 'Where it runs', items: ['Netlify', 'Deploy previews per PR'] },
     ],
     challenges: [
-      { problem: 'Routes drawn as straight lines between pins are useless for driving.', solution: 'The road network is traced from the map tiles themselves (colour mask, thinning, gap joining for bridges) and routes are found with A* along it, then smoothed.' },
-      { problem: 'The dev server served tiles slowly and the map looked blurry.', solution: 'The file watcher was crawling about 31,000 tiles. Ignoring the tile folders fixed it, and the loader now fetches nearest tiles first and fades them in.' },
-      { problem: 'A fan map is tempting to fill with data from other maps.', solution: 'Only CC BY 4.0 datasets are imported, each pinned to a commit, other maps are linked and credited but never copied, and secrets with no known location are listed without made-up coordinates.' },
+      { title: 'Routes that follow the roads', icon: 'Compass', problem: 'Routes drawn as straight lines between pins are useless for driving.', solution: 'The road network is traced from the map tiles themselves (colour mask, thinning, gap joining for bridges) and routes are found with A* along it, then smoothed.' },
+      { title: 'Slow, blurry tiles', icon: 'Image', problem: 'The dev server served tiles slowly and the map looked blurry.', solution: 'The file watcher was crawling about 31,000 tiles. Ignoring the tile folders fixed it, and the loader now fetches nearest tiles first and fades them in.' },
+      { title: 'Only open data', icon: 'Scale', problem: 'A fan map is tempting to fill with data from other maps.', solution: 'Only CC BY 4.0 datasets are imported, each pinned to a commit, other maps are linked and credited but never copied, and secrets with no known location are listed without made-up coordinates.' },
     ],
     results: {
       metrics: [
@@ -526,14 +526,14 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'SDK', items: ['TypeScript', 'React hook', 'Unity 6 package (C#)'] },
-      { group: 'Quality', items: ['Vitest', 'Biome', 'GitHub Actions CI'] },
-      { group: 'Delivery', items: ['GitHub Packages', 'Unity Package Manager'] },
+      { group: 'SDK', what: 'What games plug in', items: ['TypeScript', 'React hook', 'Unity 6 package (C#)'] },
+      { group: 'Quality', what: 'Testing and checks', items: ['Vitest', 'Biome', 'GitHub Actions CI'] },
+      { group: 'Delivery', what: 'How games get it', items: ['GitHub Packages', 'Unity Package Manager'] },
     ],
     challenges: [
-      { problem: 'Anti-cheat code is a map for cheaters if it’s published.', solution: 'The repo is private, and anything shown publicly, including the screenshot on this page, leaves out the contract, the signals and the checks, with identifiers blurred.' },
-      { problem: 'A guard that throws or blocks could break a real player’s game.', solution: 'The SDK never throws and makes no network calls of its own. It only adds information to requests the game was already sending.' },
-      { problem: 'Three very different clients had to report the same way.', solution: 'One contract and one signal format, with thin wrappers for React and Unity over the same core behaviour.' },
+      { title: 'Keeping the code secret', icon: 'Lock', problem: 'Anti-cheat code is a map for cheaters if it’s published.', solution: 'The repo is private, and anything shown publicly, including the screenshot on this page, leaves out the contract, the signals and the checks, with identifiers blurred.' },
+      { title: 'Never breaking a real game', icon: 'Shield', problem: 'A guard that throws or blocks could break a real player’s game.', solution: 'The SDK never throws and makes no network calls of its own. It only adds information to requests the game was already sending.' },
+      { title: 'One report, three clients', icon: 'Repeat', problem: 'Three very different clients had to report the same way.', solution: 'One contract and one signal format, with thin wrappers for React and Unity over the same core behaviour.' },
     ],
     results: {
       metrics: [
@@ -623,10 +623,10 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'Core (from Herdr)', items: ['Rust', 'ConPTY', 'GPU-rendered UI', 'Mod system'] },
-      { group: 'Zendr', items: ['Mods (JavaScript)', 'Layouts', 'Settings pages', 'PowerShell and shell installers'] },
-      { group: 'Phone', items: ['Android (Kotlin)', 'Tailscale', 'Push alerts'] },
-      { group: 'Release', items: ['GitHub Actions', 'Build attestations', 'Windows x64 + ARM64', 'macOS'] },
+      { group: 'Core (from Herdr)', what: 'The terminal underneath', items: ['Rust', 'ConPTY', 'GPU-rendered UI', 'Mod system'] },
+      { group: 'Zendr', what: 'What I added on top', items: ['Mods (JavaScript)', 'Layouts', 'Settings pages', 'PowerShell and shell installers'] },
+      { group: 'Phone', what: 'Answering from your phone', items: ['Android (Kotlin)', 'Tailscale', 'Push alerts'] },
+      { group: 'Release', what: 'Builds and installers', items: ['GitHub Actions', 'Build attestations', 'Windows x64 + ARM64', 'macOS'] },
     ],
     extras: [
       {
@@ -641,9 +641,9 @@ export const DEV: DevProject[] = [
       },
     ],
     challenges: [
-      { problem: 'Building on someone else’s app means every update of theirs could break my changes.', solution: 'Zendr’s features are mods and layouts on top of Herdr rather than edits inside it, and its internal names stay Herdr’s, so the core can be updated without rewriting the rest.' },
-      { problem: 'A dashboard of agents is only useful if it tells the truth about which one needs you.', solution: 'Each session’s status and one-line summary come from its own screen and its agent’s hooks, and what needs you is pinned and counted rather than lost in a feed.' },
-      { problem: 'Answering an agent from a phone usually means opening a port on your computer.', solution: 'The Android app reaches the computer over Tailscale only, paired once with a code, so nothing is exposed to the internet.' },
+      { title: 'Building on someone else’s app', icon: 'Blocks', problem: 'Building on someone else’s app means every update of theirs could break my changes.', solution: 'Zendr’s features are mods and layouts on top of Herdr rather than edits inside it, and its internal names stay Herdr’s, so the core can be updated without rewriting the rest.' },
+      { title: 'A dashboard that tells the truth', icon: 'LayoutDashboard', problem: 'A dashboard of agents is only useful if it tells the truth about which one needs you.', solution: 'Each session’s status and one-line summary come from its own screen and its agent’s hooks, and what needs you is pinned and counted rather than lost in a feed.' },
+      { title: 'Phone replies without open ports', icon: 'Smartphone', problem: 'Answering an agent from a phone usually means opening a port on your computer.', solution: 'The Android app reaches the computer over Tailscale only, paired once with a code, so nothing is exposed to the internet.' },
     ],
     results: {
       metrics: [
@@ -796,11 +796,11 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'App', items: ['Node.js 24', 'Single executable (SEA)', 'ws WebSockets', 'tiktok-live-connector', 'Discord REST API', 'Twitch, YouTube & Kick APIs', 'OBS WebSocket 5', 'Canvas', 'esbuild'] },
-      { group: 'Android', items: ['nodejs-mobile (Node 18)', 'Java', 'Android WebView', 'Foreground service', 'JNI · CMake · NDK', 'Gradle'] },
-      { group: 'Overlays & control panel', items: ['Vanilla JavaScript', 'CSS', 'HTML5', 'OBS Studio browser source', 'OBS docks', 'PWA'] },
-      { group: 'Website', items: ['React 19', 'TypeScript 7', 'Vite 8', 'Tailwind CSS 4', 'Prerendered pages', 'Vercel'] },
-      { group: 'Release & quality', items: ['GitHub Actions', 'Inno Setup installer', '239 automated checks', 'CodeQL', 'Dependabot', 'npm audit'] },
+      { group: 'App', what: 'The local server', items: ['Node.js 24', 'Single executable (SEA)', 'ws WebSockets', 'tiktok-live-connector', 'Discord REST API', 'Twitch, YouTube & Kick APIs', 'OBS WebSocket 5', 'Canvas', 'esbuild'] },
+      { group: 'Android', what: 'Running it on a phone', items: ['nodejs-mobile (Node 18)', 'Java', 'Android WebView', 'Foreground service', 'JNI · CMake · NDK', 'Gradle'] },
+      { group: 'Overlays & control panel', what: 'What streamers see and click', items: ['Vanilla JavaScript', 'CSS', 'HTML5', 'OBS Studio browser source', 'OBS docks', 'PWA'] },
+      { group: 'Website', what: 'The project website', items: ['React 19', 'TypeScript 7', 'Vite 8', 'Tailwind CSS 4', 'Prerendered pages', 'Vercel'] },
+      { group: 'Release & quality', what: 'Testing and shipping', items: ['GitHub Actions', 'Inno Setup installer', '239 automated checks', 'CodeQL', 'Dependabot', 'npm audit'] },
     ],
     extras: [
       {
@@ -824,17 +824,17 @@ export const DEV: DevProject[] = [
       },
     ],
     challenges: [
-      { problem: 'Any website open in the streamer’s browser could try to send requests to a server running on their own PC, to change settings, read the chat or start an update.', solution: 'The API and the WebSocket only accept Mergio’s own pages, requests must be addressed to localhost (which stops DNS rebinding), bodies must be real JSON, and updates only install when the SHA-256 matches the one GitHub publishes. Automated checks cover each of these on every pull request.' },
-      { problem: 'A text-to-speech feature on a local server could be abused to make the streamer’s PC say anything, live on stream.', solution: 'The voice is never made from text in a request. Mergio only reads an alert it already showed, looked up by its id, after the blocked-word filter, using the computer’s own voices with no internet.' },
-      { problem: 'Adding docks to OBS means editing OBS’s own settings file, which OBS rewrites when it closes, and most streamers never close OBS.', solution: 'Mergio only writes the file while OBS is closed. If OBS is open, it waits and adds the docks the moment OBS closes, treats a failed process check as “still open”, keeps a .mergio-backup copy the first time, and leaves any docks the streamer added alone.' },
-      { problem: 'Node.js for Android is version 18 and is built without Unicode data or Intl, so Mergio’s own regexes and parts of its dependencies would not even load on the phone.', solution: 'The Android build bundles Mergio with esbuild for Node 18, spells out Unicode property classes as code-point ranges at build time, and adds small stand-ins for the RegExp v flag and Intl, so the phone runs the same connectors as the desktop app.' },
-      { problem: 'Streamers think of their Discord as server and channel names, but webhooks only work per channel and can’t find one by name, and automating a personal account breaks Discord’s rules.', solution: 'Mergio walks the streamer through making their own bot once. The bot finds servers, channels and roles by name (ignoring emoji and separators), says exactly what’s missing when it can’t post, and checks the channel’s recent messages before posting, which also stops the PC and the phone from both posting.' },
-      { problem: 'Discord’s own preview of a live YouTube link often comes without a thumbnail, and the first version posted the channel’s /live link instead of the stream itself.', solution: 'The bot now posts the stream’s own watch link and its own embed: the title, every live link, the biggest thumbnail YouTube has (checked size by size) and the channel names under it. The link in the message is wrapped so Discord doesn’t add a second preview, and the control panel and the phone show the same card before going live.' },
-      { problem: 'WhatsApp has no way for apps to post a status, and it’s where many streamers tell friends they’re live.', solution: 'Mergio draws the status picture on a canvas and the Android app hands it to WhatsApp with Android’s share intent aimed at the status screen, through a read-only provider that only serves that picture. Everywhere else falls back to the normal share menu.' },
-      { problem: 'TikTok and Facebook block plain requests for public follower counts, and Kick’s API blocks Node’s own HTTP client.', solution: 'Kick goes through the system’s curl. TikTok and Facebook pages are read in a hidden copy of Edge or Chrome that can only open those two sites, runs one copy at a time with its own profile, and only starts while the follower goals overlay is open.' },
-      { problem: 'On Windows, the self-updater has to close Mergio, run the installer and open Mergio again, but a script started by the app either never ran or died with it.', solution: 'The updater writes a small PowerShell script and starts it through cmd’s start command, so it outlives the app. It waits for Mergio to exit, installs silently and starts the new version.' },
-      { problem: 'Alert names animated letter by letter broke joined scripts like Sinhala and Arabic, and right-to-left messages came out backwards.', solution: 'Names in joined scripts animate as whole words, every message gets its own text direction, and default profile pictures use the first letter of any script.' },
-      { problem: 'Features landed fast, so small bugs and rough edges built up across the app and the website.', solution: 'I ran a full UI, UX, QA and security audit, logged all 21 findings as GitHub issues, fixed each one in its own pull request with tests, and shipped them together as v1.5.1.' },
+      { title: 'Requests from other websites', icon: 'ShieldAlert', problem: 'Any website open in the streamer’s browser could try to send requests to a server running on their own PC, to change settings, read the chat or start an update.', solution: 'The API and the WebSocket only accept Mergio’s own pages, requests must be addressed to localhost (which stops DNS rebinding), bodies must be real JSON, and updates only install when the SHA-256 matches the one GitHub publishes. Automated checks cover each of these on every pull request.' },
+      { title: 'Text-to-speech that could be abused', icon: 'Volume2', problem: 'A text-to-speech feature on a local server could be abused to make the streamer’s PC say anything, live on stream.', solution: 'The voice is never made from text in a request. Mergio only reads an alert it already showed, looked up by its id, after the blocked-word filter, using the computer’s own voices with no internet.' },
+      { title: 'Editing OBS’s own settings', icon: 'SlidersHorizontal', problem: 'Adding docks to OBS means editing OBS’s own settings file, which OBS rewrites when it closes, and most streamers never close OBS.', solution: 'Mergio only writes the file while OBS is closed. If OBS is open, it waits and adds the docks the moment OBS closes, treats a failed process check as “still open”, keeps a .mergio-backup copy the first time, and leaves any docks the streamer added alone.' },
+      { title: 'Node 18 on Android', icon: 'Smartphone', problem: 'Node.js for Android is version 18 and is built without Unicode data or Intl, so Mergio’s own regexes and parts of its dependencies would not even load on the phone.', solution: 'The Android build bundles Mergio with esbuild for Node 18, spells out Unicode property classes as code-point ranges at build time, and adds small stand-ins for the RegExp v flag and Intl, so the phone runs the same connectors as the desktop app.' },
+      { title: 'Discord by name, not webhook', icon: 'MessageCircle', problem: 'Streamers think of their Discord as server and channel names, but webhooks only work per channel and can’t find one by name, and automating a personal account breaks Discord’s rules.', solution: 'Mergio walks the streamer through making their own bot once. The bot finds servers, channels and roles by name (ignoring emoji and separators), says exactly what’s missing when it can’t post, and checks the channel’s recent messages before posting, which also stops the PC and the phone from both posting.' },
+      { title: 'Live links without thumbnails', icon: 'Image', problem: 'Discord’s own preview of a live YouTube link often comes without a thumbnail, and the first version posted the channel’s /live link instead of the stream itself.', solution: 'The bot now posts the stream’s own watch link and its own embed: the title, every live link, the biggest thumbnail YouTube has (checked size by size) and the channel names under it. The link in the message is wrapped so Discord doesn’t add a second preview, and the control panel and the phone show the same card before going live.' },
+      { title: 'WhatsApp has no status API', icon: 'Send', problem: 'WhatsApp has no way for apps to post a status, and it’s where many streamers tell friends they’re live.', solution: 'Mergio draws the status picture on a canvas and the Android app hands it to WhatsApp with Android’s share intent aimed at the status screen, through a read-only provider that only serves that picture. Everywhere else falls back to the normal share menu.' },
+      { title: 'Blocked follower counts', icon: 'Users', problem: 'TikTok and Facebook block plain requests for public follower counts, and Kick’s API blocks Node’s own HTTP client.', solution: 'Kick goes through the system’s curl. TikTok and Facebook pages are read in a hidden copy of Edge or Chrome that can only open those two sites, runs one copy at a time with its own profile, and only starts while the follower goals overlay is open.' },
+      { title: 'A self-updater that survives', icon: 'Repeat', problem: 'On Windows, the self-updater has to close Mergio, run the installer and open Mergio again, but a script started by the app either never ran or died with it.', solution: 'The updater writes a small PowerShell script and starts it through cmd’s start command, so it outlives the app. It waits for Mergio to exit, installs silently and starts the new version.' },
+      { title: 'Animating joined scripts', icon: 'Type', problem: 'Alert names animated letter by letter broke joined scripts like Sinhala and Arabic, and right-to-left messages came out backwards.', solution: 'Names in joined scripts animate as whole words, every message gets its own text direction, and default profile pictures use the first letter of any script.' },
+      { title: 'Bugs piling up', icon: 'Wrench', problem: 'Features landed fast, so small bugs and rough edges built up across the app and the website.', solution: 'I ran a full UI, UX, QA and security audit, logged all 21 findings as GitHub issues, fixed each one in its own pull request with tests, and shipped them together as v1.5.1.' },
     ],
     results: {
       metrics: [
@@ -934,16 +934,16 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'Frontend', items: ['React', 'JavaScript', 'CSS'] },
-      { group: 'Backend', items: ['Python', 'Django 4', 'Django REST Framework', 'django-oauth-toolkit', 'CORS headers'] },
-      { group: 'Machine learning', items: ['LightGBM', 'XGBoost', 'scikit-learn', 'pandas', 'NumPy', 'tld', 'joblib'] },
-      { group: 'Design & delivery', items: ['Figma', 'Heroku', 'Git'] },
+      { group: 'Frontend', what: 'The browser side', items: ['React', 'JavaScript', 'CSS'] },
+      { group: 'Backend', what: 'The API', items: ['Python', 'Django 4', 'Django REST Framework', 'django-oauth-toolkit', 'CORS headers'] },
+      { group: 'Machine learning', what: 'Spotting phishing links', items: ['LightGBM', 'XGBoost', 'scikit-learn', 'pandas', 'NumPy', 'tld', 'joblib'] },
+      { group: 'Design & delivery', what: 'Design and deploys', items: ['Figma', 'Heroku', 'Git'] },
     ],
     challenges: [
-      { problem: 'Real-world URL data was messy and there wasn’t much of it.', solution: 'I spent a lot of time cleaning the data, turning each URL into numeric features and scaling them, so the model had a reliable signal to learn from.' },
-      { problem: 'Making the model more accurate and keeping false alarms down pull in opposite directions.', solution: 'I compared three different models and tuned them for the best balance between false positives and false negatives, and LightGBM came out on top.' },
-      { problem: 'The early versions of the warnings confused the people testing them.', solution: 'Based on feedback from user acceptance testing, I rewrote the results and warnings as clear guidance in plain language.' },
-      { problem: 'Planning machine learning work and refining a user interface need very different working styles.', solution: 'I used a mix of Agile, Scrum and Waterfall, which kept the model work structured and the interface work flexible.' },
+      { title: 'Messy, scarce data', icon: 'Database', problem: 'Real-world URL data was messy and there wasn’t much of it.', solution: 'I spent a lot of time cleaning the data, turning each URL into numeric features and scaling them, so the model had a reliable signal to learn from.' },
+      { title: 'Accuracy vs. false alarms', icon: 'Scale', problem: 'Making the model more accurate and keeping false alarms down pull in opposite directions.', solution: 'I compared three different models and tuned them for the best balance between false positives and false negatives, and LightGBM came out on top.' },
+      { title: 'Confusing warnings', icon: 'CircleHelp', problem: 'The early versions of the warnings confused the people testing them.', solution: 'Based on feedback from user acceptance testing, I rewrote the results and warnings as clear guidance in plain language.' },
+      { title: 'Two ways of working', icon: 'Shuffle', problem: 'Planning machine learning work and refining a user interface need very different working styles.', solution: 'I used a mix of Agile, Scrum and Waterfall, which kept the model work structured and the interface work flexible.' },
     ],
     results: {
       metrics: [
@@ -1049,17 +1049,17 @@ export const DEV: DevProject[] = [
       ],
     },
     stack: [
-      { group: 'App', items: ['Kotlin 2.2', 'Jetpack Compose', 'Material 3', 'ViewModel · coroutines'] },
-      { group: 'Widgets', items: ['Jetpack Glance 1.1', 'Size-dependent layouts', 'Per-widget config activity'] },
-      { group: 'Background & data', items: ['AlarmManager', 'WorkManager', 'SQLite', 'Notifications'] },
-      { group: 'Quality & tooling', items: ['JUnit', 'Robolectric render tests', 'Android lint', 'R8 shrinking', 'Python + Pillow image pipeline'] },
+      { group: 'App', what: 'The app itself', items: ['Kotlin 2.2', 'Jetpack Compose', 'Material 3', 'ViewModel · coroutines'] },
+      { group: 'Widgets', what: 'Home-screen widgets', items: ['Jetpack Glance 1.1', 'Size-dependent layouts', 'Per-widget config activity'] },
+      { group: 'Background & data', what: 'Fetching and storing rates', items: ['AlarmManager', 'WorkManager', 'SQLite', 'Notifications'] },
+      { group: 'Quality & tooling', what: 'Testing and shipping', items: ['JUnit', 'Robolectric render tests', 'Android lint', 'R8 shrinking', 'Python + Pillow image pipeline'] },
     ],
     challenges: [
-      { problem: 'The rate that gets shown as the headline price is often impossible to get for an ordinary order.', solution: 'In this app, the rate means the best ad that will actually accept your order size (500 USDT by default). The converter tells you which ad it used, and explains when no single ad can handle the amount.' },
-      { problem: 'Overnight, Doze mode delayed the background job for hours, so the charts ended up as short pieces with gaps between them.', solution: 'I moved the checks onto an alarm that’s allowed to run while the phone is idle, with WorkManager as a backup. Any reading that has missed three updates is marked as Stale in amber, and real gaps are drawn as a faint dashed line instead of being hidden.' },
-      { problem: 'A widget doesn’t know how big it is on any particular launcher, and the system font size can push text outside its box.', solution: 'There are three layouts chosen based on the widget’s exact size. Text is sized in dp and scales with the width, numbers shrink before they can overlap, and the corners follow the launcher’s shape but are limited on short strips.' },
-      { problem: 'An alert set at a price the rate keeps hovering around would go off every fifteen minutes.', solution: 'Alerts only fire when the rate crosses the line. They go off once, only reset after the rate crosses back, and pause if they were set for a different order size.' },
-      { problem: 'Screenshots made by hand go out of date as soon as the interface changes.', solution: 'Every screenshot is the real app code, rendered by Robolectric using sample history and recorded order books, and then framed by a script. That means the docs, and the images on this page, can be regenerated straight from the source code.' },
+      { title: 'A headline rate you can’t get', icon: 'Banknote', problem: 'The rate that gets shown as the headline price is often impossible to get for an ordinary order.', solution: 'In this app, the rate means the best ad that will actually accept your order size (500 USDT by default). The converter tells you which ad it used, and explains when no single ad can handle the amount.' },
+      { title: 'Doze leaving gaps', icon: 'Moon', problem: 'Overnight, Doze mode delayed the background job for hours, so the charts ended up as short pieces with gaps between them.', solution: 'I moved the checks onto an alarm that’s allowed to run while the phone is idle, with WorkManager as a backup. Any reading that has missed three updates is marked as Stale in amber, and real gaps are drawn as a faint dashed line instead of being hidden.' },
+      { title: 'Widgets of unknown size', icon: 'LayoutGrid', problem: 'A widget doesn’t know how big it is on any particular launcher, and the system font size can push text outside its box.', solution: 'There are three layouts chosen based on the widget’s exact size. Text is sized in dp and scales with the width, numbers shrink before they can overlap, and the corners follow the launcher’s shape but are limited on short strips.' },
+      { title: 'Alerts that keep firing', icon: 'Bell', problem: 'An alert set at a price the rate keeps hovering around would go off every fifteen minutes.', solution: 'Alerts only fire when the rate crosses the line. They go off once, only reset after the rate crosses back, and pause if they were set for a different order size.' },
+      { title: 'Screenshots going stale', icon: 'Camera', problem: 'Screenshots made by hand go out of date as soon as the interface changes.', solution: 'Every screenshot is the real app code, rendered by Robolectric using sample history and recorded order books, and then framed by a script. That means the docs, and the images on this page, can be regenerated straight from the source code.' },
     ],
     results: {
       metrics: [

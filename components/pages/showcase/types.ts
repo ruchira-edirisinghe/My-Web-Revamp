@@ -17,7 +17,11 @@
 import type { IconName } from '@/components/ui/Icon';
 
 export interface Fact { label: string; value: string }
-export interface Item { icon?: IconName; title: string; text: string }
+export interface Item {
+  icon?: IconName; title: string; text: string;
+  /** Screenshot shown with this item in the feature story (a full-size path from the gallery). */
+  shot?: string;
+}
 export interface Metric { value: string; label: string }
 export interface Shot { src: string; caption: string }
 export interface ShotGroup {
@@ -28,7 +32,23 @@ export interface ShotGroup {
 }
 export interface Link { label: string; href: string }
 export interface Persona { icon: IconName; name: string; role: string; traits: string[]; quote: string }
-export interface Challenge { problem: string; solution: string }
+export interface Challenge {
+  /** Short name for the challenge's tab, e.g. "Fuzzy GPS fixes". */
+  title?: string;
+  icon?: IconName;
+  problem: string;
+  solution: string;
+  /** One-line outcome shown under the fix. */
+  win?: string;
+}
+/** A tool in a tech-stack group: just its name, or its name and what it does in the project. */
+export type StackItem = string | { name: string; use: string };
+export interface StackGroup {
+  group: string;
+  /** What this part of the project is, e.g. "Finding you, waking you". */
+  what?: string;
+  items: StackItem[];
+}
 
 interface Base {
   slug: string;
@@ -72,7 +92,7 @@ export interface DevProject extends Base {
   problem: Item[];
   features: Item[];
   architecture: { summary?: string; parts: Item[] };
-  stack: { group: string; items: string[] }[];
+  stack: StackGroup[];
   screens: ShotGroup[];
   /** Optional extra sections a project needs (team, release history...). */
   extras?: { id: string; title: string; lede?: string; items: Item[] }[];
