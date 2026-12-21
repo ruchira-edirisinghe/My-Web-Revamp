@@ -704,9 +704,10 @@ body:has(.gs-page) footer {
   border-left: 2px dashed rgba(255, 255, 255, 0.28);
   pointer-events: none;
 }
+/* The cover's half clips its own zoom, so on hover it stays right of the tear. */
+.gs-nu-next-media { position: absolute; top: 0; right: 0; bottom: 0; z-index: -2; width: 50%; overflow: hidden; }
 .gs-nu-next img {
-  position: absolute; top: 0; right: 0; bottom: 0; z-index: -2;
-  width: 50%; height: 100%; object-fit: cover;
+  display: block; width: 100%; height: 100%; object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
 .gs-nu-next::before {
@@ -781,7 +782,7 @@ body:has(.gs-page) footer {
   /* On a phone the whole cover goes on top and the copy sits beneath it. */
   .gs-nu-next { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; border-radius: 20px; -webkit-mask: none; mask: none; }
   .gs-nu-next::after { display: none; }
-  .gs-nu-next img { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .gs-nu-next-media { position: relative; width: 100%; aspect-ratio: 16 / 9; }
   .gs-nu-next-body { max-width: none; padding: 18px 20px 22px; border-top: 2px dashed rgba(255, 255, 255, 0.28); }
   .gs-nu-go { top: 14px; right: 14px; bottom: auto; width: 48px; height: 48px; }
   .gs-nu-tagline { font-size: 13.5px; }

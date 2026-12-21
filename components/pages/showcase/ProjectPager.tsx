@@ -25,7 +25,7 @@ export default function ProjectPager({ items, slug, label, listHref }: {
 
       <div className="gs-nu-grid">
         <Link href={`/projects/development/${next.slug}`} className="gs-nu-next" style={cssVars({ '--nu-a': next.accent })}>
-          <img src={next.cover} alt="" loading="lazy" decoding="async" />
+          <span className="gs-nu-next-media"><img src={next.cover} alt="" loading="lazy" decoding="async" /></span>
           <span className="gs-nu-next-body">
             <small><i aria-hidden="true" />Up next</small>
             <b>{next.title}</b>
