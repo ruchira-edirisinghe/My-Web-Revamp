@@ -1,5 +1,9 @@
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
+  Activity, ArrowDown, ArrowUp, BatteryCharging, BellRing, CodeXml, Download, Eye, Info, Layers,
+  Map as MapIcon, TriangleAlert, UserRound,
+} from 'lucide-react';
+import {
   Accessibility, AlarmClock, AppWindow, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUpDown,
   ArrowUpRight, Atom, Award, BadgePlus, Ban, Banknote, Bell, Blocks, Bomb, BookOpen, Bot, Brain,
   Briefcase, Brush, Building2, Calculator, Calendar, CalendarDays, Camera, Candy, CaseUpper,
@@ -44,6 +48,8 @@ const ICONS = {
   Sunrise, Swords, Tag, Target, Tent, Ticket, Timer, Toolbox, TrafficCone, TreeDeciduous, TreePalm,
   TrendingDown, TrendingUp, Truck, Tv, Type, User, Users, Video, Volume2, Wallet, WandSparkles,
   Waves, Wind, Wrench, X, Zap,
+  Activity, ArrowDown, ArrowUp, BatteryCharging, BellRing, CodeXml, Download, Eye, Info, Layers,
+  Map: MapIcon, TriangleAlert, UserRound,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

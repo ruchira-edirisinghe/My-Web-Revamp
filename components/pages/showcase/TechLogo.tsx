@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  siBlender, siDotnet, siUnity, siWebgl,
   type SimpleIcon,
   siAndroid, siBetterauth, siCaddy, siCss, siDependabot, siDjango, siDocker, siDrizzle, siEsbuild, siExpress, siFigma, siFirebase,
   siFramer, siGit, siGithub, siGithubactions, siHtml5, siJavascript, siJetpackcompose, siJunit5,
@@ -16,6 +17,10 @@ import {
  * so every chip carries an icon and the row stays even.
  */
 const BRANDS: [RegExp, SimpleIcon][] = [
+  [/unity|ui toolkit|\bugui\b|input system/i, siUnity],
+  [/blender/i, siBlender],
+  [/^c#$|\.net|signalr/i, siDotnet],
+  [/webgl/i, siWebgl],
   [/vitest/i, siVitest],
   [/^vite\b/i, siVite],
   [/next\.js/i, siNextdotjs],
@@ -97,11 +102,28 @@ function onDark(hex: string): string {
   return `#${hex}`;
 }
 
-export default function TechLogo({ name }: { name: string }) {
-  const brand = BRANDS.find(([re]) => re.test(name))?.[1];
+/** On the white logo tiles, near-white brand colours are darkened instead. */
+function onLight(hex: string): string {
+  const n = parseInt(hex, 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum > 0.85 ? '#1b1e2e' : `#${hex}`;
+}
+
+const brandOf = (name: string): SimpleIcon | undefined => BRANDS.find(([re]) => re.test(name))?.[1];
+/** The Simple Icons slug of a tool's brand, or '' when it only gets a generic glyph. */
+export const brandKey = (name: string): string => brandOf(name)?.slug ?? '';
+
+/** The GitHub mark, for links to a repository. */
+export function GithubMark() {
+  return <svg className="gs-tech-logo" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={siGithub.path} /></svg>;
+}
+
+/** A tool's logo. `tile` draws it for a white tile, in the brand's own colour. */
+export default function TechLogo({ name, tile = false }: { name: string; tile?: boolean }) {
+  const brand = brandOf(name);
   if (brand) {
     return (
-      <svg className="gs-tech-logo" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: onDark(brand.hex) }}>
+      <svg className="gs-tech-logo" viewBox="0 0 24 24" aria-hidden="true" style={{ fill: tile ? onLight(brand.hex) : onDark(brand.hex) }}>
         <path d={brand.path} />
       </svg>
     );
