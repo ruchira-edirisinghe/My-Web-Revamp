@@ -34,10 +34,17 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   const dwell = (i: number) => Math.min(5500, Math.max(3000, 1000 + (items[i]?.text.length ?? 0) * 20));
   const left = useRef(0);
   const timedDot = useRef(-1);
-  /** The screenshots' own shape, so the browser frame shows them whole instead of cropping them to 16:9. */
+  /**
+   * The screenshots' own shape, so the browser frame shows a screen-shaped
+   * shot (Sihela's 3:2 keyboard) whole instead of cropping it to 16:9. Tall
+   * full-page captures keep the 16:9 window onto their top, so the frame
+   * doesn't grow into a whole page.
+   */
   const [ratio, setRatio] = useState<string>();
   const fit = (img: HTMLImageElement | null) => {
-    if (img?.naturalWidth) setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+    if (!img?.naturalWidth) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    if (r >= 1.3 && r <= 2.4) setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
   };
 
   // Wide screens: the feature crossing 55% of the viewport is the one shown.
