@@ -384,13 +384,22 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
     background: var(--a); transform: scaleX(0); transform-origin: left; animation: lx-fill var(--dwell, 7s) linear forwards;
   }
   .lx-story.hold .lx-dots button.on::after { animation-play-state: paused; }
-  .lx-pipe { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .lx-pipe article { padding: 0 0 26px 60px; border: 0; border-radius: 0; background: none; }
-  .lx-pipe article::before { right: 0; top: 4px; }
-  .lx-pipe article::after { content: ''; position: absolute; left: 20px; top: 50px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(color-mix(in srgb, var(--a) 70%, transparent), transparent); }
-  .lx-pipe article:last-child::after { display: none; }
-  .lx-pipe .lx-ic { position: absolute; left: 0; top: 0; }
+  /* Steps and points stack as you scroll: each card sticks under the header and
+     the next one slides up over it, while the covered one sinks back and dims
+     (--cover, from lib/scripts/stack-cards.ts). Scrolling back up lifts them off. */
+  .lx-pipe, .lx-points { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lx-pipe article, .lx-points > li {
+    position: sticky; top: calc(var(--top) + var(--i, 0) * 12px);
+    border: 1px solid var(--border); border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)), #0b0e1e;
+    box-shadow: 0 -16px 32px -20px rgba(0, 0, 0, 0.9);
+    scale: calc(1 - var(--cover, 0) * 0.05); filter: brightness(calc(1 - var(--cover, 0) * 0.4)); transform-origin: 50% 0;
+  }
+  .lx-pipe article { padding: 20px 20px 22px 76px; }
+  .lx-pipe article::before { right: 18px; top: 18px; }
+  .lx-pipe .lx-ic { position: absolute; left: 20px; top: 20px; }
   .lx-pipe h3 { margin: 9px 0 6px; padding-right: 30px; }
+  .lx-points > li { padding: 20px; }
   .lx-stack { grid-template-columns: minmax(0, 1fr); }
   /* Challenges: the tabs become a row of pills above the panel */
   .lx-chal { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -425,8 +434,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-hd p { font-size: 15px; }
   .lx-pitch { text-align: left; font-size: 15px; }
   .lx-lit { font-size: 19px; text-align: left; }
-  .lx-points { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 36px; }
-  .lx-points > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  .lx-points { margin-top: 36px; }
+  .lx-points > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
   .lx-points .lx-ic { grid-row: span 2; }
   .lx-points h3 { margin: 2px 0 6px; }
   .lx-points p { font-size: 14px; }
@@ -458,6 +467,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .lx .lx-rv { opacity: 1; translate: none; }
+  .lx-pipe article, .lx-points > li { position: relative; top: auto; scale: none; filter: none; }
   .lx-lit span { color: #fff; }
   .lx-dots button.on::after { transform: none; }
 }

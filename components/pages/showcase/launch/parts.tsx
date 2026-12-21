@@ -48,8 +48,8 @@ export function Story({ paragraphs }: { paragraphs: string[] }) {
 export function Points({ items, tone = 'b' }: { items: Item[]; tone?: 'a' | 'b' }) {
   return (
     <ul className={`lx-points lx-tone-${tone}`}>
-      {items.map((it) => (
-        <li className="lx-rv" key={it.title}>
+      {items.map((it, i) => (
+        <li className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
           <span className="lx-ic"><Icon name={it.icon ?? 'Sparkles'} /></span>
           <h3>{it.title}</h3>
           <p>{it.text}</p>
@@ -64,7 +64,7 @@ export function Pipeline({ items }: { items: Item[] }) {
   return (
     <div className="lx-pipe">
       {items.map((it, i) => (
-        <article className="lx-rv" key={it.title}>
+        <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
           <span className="lx-ic">{it.icon ? <Icon name={it.icon} /> : <b>{String(i + 1).padStart(2, '0')}</b>}</span>
           <h3>{it.title}</h3>
           <p>{it.text}</p>

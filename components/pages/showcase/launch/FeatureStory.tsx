@@ -94,8 +94,8 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   if (!srcs.length) {
     return (
       <div className="lx-pipe">
-        {items.map((it) => (
-          <article className="lx-rv" key={it.title}>
+        {items.map((it, i) => (
+          <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
             <span className="lx-ic"><Icon name={it.icon ?? 'Sparkles'} /></span><h3>{it.title}</h3><p>{it.text}</p>
           </article>
         ))}
