@@ -100,7 +100,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-facts .lx-ic { grid-row: span 2; width: 40px; height: 40px; padding: 10px; border-radius: 12px; color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
 /* A licence shows its logo in plain white, with no tile behind it. */
-.lx-facts .lx-ic.lx-ic-lic { padding: 4px; background: none; }
+.lx-facts .lx-ic.lx-ic-lic { padding: 0; background: none; }
 .lx-lic-logo { display: block; width: 100%; height: 100%; fill: #fff; }
 .lx-facts dt { font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .lx-facts dd { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
@@ -325,7 +325,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   background: linear-gradient(135deg, #fff, var(--a)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lx-counts span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
-.lx-counts .lx-lic .lx-logo { width: 52px; height: 52px; padding: 0; margin: 0 auto 14px; background: none; box-shadow: none; }
+.lx-counts .lx-lic .lx-logo { width: 68px; height: 68px; padding: 0; margin: 0 auto 14px; background: none; box-shadow: none; }
 .lx-counts .lx-lic b { font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 26px); background: none; color: #fff; -webkit-text-fill-color: #fff; }
 .lx-wins { margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .lx-hd + .lx-wins { margin-top: 0; }
@@ -461,7 +461,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
   .lx-counts b { font-size: min(clamp(36px, 12vw, 52px), calc(100cqi / (var(--len, 3) * 0.8))); }
   .lx-counts .lx-lic b { font-size: 20px; }
-  .lx-counts .lx-lic .lx-logo { width: 44px; height: 44px; }
+  .lx-counts .lx-lic .lx-logo { width: 58px; height: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
