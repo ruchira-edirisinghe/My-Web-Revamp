@@ -189,7 +189,6 @@
 }
 .gx-marquee-track { display: flex; width: max-content; animation: gx-drift 70s linear infinite; will-change: transform; }
 .gx-marquee.is-rev .gx-marquee-track { animation-direction: reverse; animation-duration: 80s; }
-.gx-marquee:hover .gx-marquee-track { animation-play-state: paused; }
 .gx-marquee-set { display: flex; gap: 16px; margin: 0; padding: 0 16px 0 0; list-style: none; }
 .gx-marquee-set li { flex: none; height: var(--h); aspect-ratio: var(--r); }
 .gx-marquee-set a {
