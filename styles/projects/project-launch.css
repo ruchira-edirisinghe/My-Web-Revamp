@@ -150,7 +150,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx .lx-mini { display: none; }
 .lx-dots { display: none; }
 .lx-pin { grid-row: 1; grid-column: 2; position: sticky; top: max(var(--top), calc(50vh - 300px)); height: 610px; display: grid; place-items: center; }
-.lx-dev-browser .lx-pin, .lx-dev-phone-wide .lx-pin { top: max(var(--top), calc(50vh - 220px)); height: 440px; }
+.lx-dev-browser .lx-pin, .lx-dev-phone-wide .lx-pin { top: max(var(--top), calc(50vh - 220px)); align-self: start; height: auto; min-height: 440px; }
 .lx-device { position: relative; }
 .lx-screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0d1024; }
 .lx-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity 0.6s; }

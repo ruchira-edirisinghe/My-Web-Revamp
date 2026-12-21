@@ -34,6 +34,11 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   const dwell = (i: number) => Math.min(5500, Math.max(3000, 1000 + (items[i]?.text.length ?? 0) * 20));
   const left = useRef(0);
   const timedDot = useRef(-1);
+  /** The screenshots' own shape, so the browser frame shows them whole instead of cropping them to 16:9. */
+  const [ratio, setRatio] = useState<string>();
+  const fit = (img: HTMLImageElement | null) => {
+    if (img?.naturalWidth) setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+  };
 
   // Wide screens: the feature crossing 55% of the viewport is the one shown.
   useEffect(() => {
@@ -126,9 +131,10 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
       <div className="lx-pin" aria-hidden="true">
         <div className={`lx-device lx-device-${device}`}>
           {device === 'browser' && <span className="lx-chrome"><i /><i /><i /></span>}
-          <div className="lx-screen">
+          <div className="lx-screen" style={device === 'browser' && ratio ? { aspectRatio: ratio } : undefined}>
             {srcs.map((src, i) => (
-              <img key={i} src={cardSrc(src)} alt="" loading="lazy" decoding="async" style={{ opacity: i === on ? 1 : 0 } as CSSProperties} />
+              <img key={i} src={cardSrc(src)} alt="" loading="lazy" decoding="async" style={{ opacity: i === on ? 1 : 0 } as CSSProperties}
+                ref={i === 0 ? (el) => { if (el?.complete) fit(el); } : undefined} onLoad={i === 0 ? (e) => fit(e.currentTarget) : undefined} />
             ))}
           </div>
         </div>
