@@ -36,7 +36,7 @@ const OFF = [
   // Reveal / motion the pages already run themselves.
   '[class*="-rv"]', '.rv', '.is-in',
   // Parts laid out or measured by their own scripts.
-  '.xp-tl', '.xp-bubbles', '.gs-rail', '#cs-modal', '.gs-ticket', '.gs-hero',
+  '.xp-tl', '.xp-bubbles', '#cs-modal', '.lx',
   '.cz', '.czr', '.pt', '.mobile-menu', '[class*="marquee"]', '[class*="slider"]', '[class*="carousel"]',
 ].join(',');
 

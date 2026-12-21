@@ -80,9 +80,9 @@ export const GAMES: WebGame[] = [
       { icon: 'Accessibility', title: 'Real DOM controls', text: 'Buttons, keyboard focus and screen reader support are all real HTML sitting on top of a transparent canvas, not drawn pixels.' },
     ],
     challenges: [
-      { problem: 'A real physics engine would have to be told the outcome in advance anyway.', solution: 'Instead, I used three simple effects that scale with height and play out the result that’s already been decided.' },
-      { problem: 'If the risk curve is public, players could hunt for the step with the best value.', solution: 'Every step is priced from the curve at the same return, so there’s no clever place to stop.' },
-      { problem: 'If the visuals look more nervous than the maths says they should, that gives something away. If they look calmer, that’s misleading.', solution: 'Only one function is allowed to choose a colour, a sway amount or a pitch for the current level of risk.' },
+      { title: 'Physics that knows the ending', icon: 'Atom', problem: 'A real physics engine would have to be told the outcome in advance anyway.', solution: 'Instead, I used three simple effects that scale with height and play out the result that’s already been decided.' },
+      { title: 'A public risk curve', icon: 'TrendingUp', problem: 'If the risk curve is public, players could hunt for the step with the best value.', solution: 'Every step is priced from the curve at the same return, so there’s no clever place to stop.' },
+      { title: 'Visuals that match the maths', icon: 'Gauge', problem: 'If the visuals look more nervous than the maths says they should, that gives something away. If they look calmer, that’s misleading.', solution: 'Only one function is allowed to choose a colour, a sway amount or a pitch for the current level of risk.' },
     ],
     stack: ['Next.js 15', 'React 19', 'TypeScript (strict)', 'three.js', 'WebAudio', 'mulberry32'],
     results: {
@@ -179,9 +179,9 @@ export const GAMES: WebGame[] = [
       { icon: 'Satellite', title: 'Server seed route', text: 'The server route keeps its token private, retries up to five times if the block clock lags, caches good results for 9 seconds and failures for 5 seconds, and always responds with a 200. It also adds a counter so four rounds on the same block never get the same board.' },
     ],
     challenges: [
-      { problem: 'Pricing the game around a typical player meant experts got 138% back and beginners only 46.5%.', solution: 'I priced it against a perfect round instead and showed the return as a range, so nobody can get more than the maximum.' },
-      { problem: 'Players felt like their hits weren’t registering near the end of a round.', solution: 'The problem wasn’t in the hit detection at all. A smoothed mallet, stacked hit surfaces and a camera zoom were each slightly misleading players about where they were aiming. I removed all three.' },
-      { problem: 'Three or four rounds can happen within one roughly 12-second block, so boards could repeat, which would be an easy exploit.', solution: 'A counter for each round is mixed into the seed, so every board is new.' },
+      { title: 'Pricing for every skill level', icon: 'Scale', problem: 'Pricing the game around a typical player meant experts got 138% back and beginners only 46.5%.', solution: 'I priced it against a perfect round instead and showed the return as a range, so nobody can get more than the maximum.' },
+      { title: 'Hits that felt missed', icon: 'Target', problem: 'Players felt like their hits weren’t registering near the end of a round.', solution: 'The problem wasn’t in the hit detection at all. A smoothed mallet, stacked hit surfaces and a camera zoom were each slightly misleading players about where they were aiming. I removed all three.' },
+      { title: 'Boards that could repeat', icon: 'Repeat', problem: 'Three or four rounds can happen within one roughly 12-second block, so boards could repeat, which would be an easy exploit.', solution: 'A counter for each round is mixed into the seed, so every board is new.' },
     ],
     stack: ['Next.js 15', 'React 19', 'TypeScript (strict)', 'three.js', 'Canvas textures', 'WebAudio', 'mulberry32'],
     results: {
