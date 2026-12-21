@@ -304,7 +304,7 @@ export default function DevelopmentProjectsClient() {
     let io: IntersectionObserver | null = null;
     const watch = () => {
       io?.disconnect();
-      const top = mq.matches ? 73 : 93;
+      const top = mq.matches ? 85 : 105;
       io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < top + 7), {
         rootMargin: `-${top}px 0px 0px 0px`,
       });
