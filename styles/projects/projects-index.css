@@ -619,23 +619,28 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
 
 /* ── Responsive ── */
 @media (max-width: 1100px) {
-  /* Not sticky here, and `top` would push a relative bar down over the
-     heading under it, so it goes too. */
-  .px-bar { position: relative; top: auto; z-index: 1; }
   .px-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .px-index { --cols: 48px minmax(0, 1.6fr) minmax(0, 0.9fr) 110px; }
   .px-index-head span:nth-child(4), .px-row-tags { display: none; }
 }
 @media (max-width: 900px) {
-  .px-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
+  /* Phones and tablets: the bar stays pinned under the smaller header, in two
+     compact rows - the type chips as a sideways strip, then search and layout. */
+  .px-anchor { scroll-margin-top: 72px; }
+  .px-bar { top: calc(72px + env(safe-area-inset-top, 0px)); gap: 6px; padding: 6px; border-radius: 22px; margin-bottom: 36px; }
+  .px-chips {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; width: 100%; padding: 3px;
+  }
   .px-chips::-webkit-scrollbar { display: none; }
-  .px-chip-btn { flex: none; }
+  .px-chips-ind { top: 3px; bottom: 3px; }
+  .px-chip-btn { flex: none; gap: 7px; padding: 8px 12px; }
   .px-bar-status { width: 100%; }
-  .px-bar { border-radius: 22px; padding: 10px; }
-  .px-tools { width: 100%; }
-  .px-search { flex: 1; }
-  .px-search input, .px-search:focus-within input { width: 100%; }
+  .px-tools { width: 100%; gap: 6px; }
+  .px-search { flex: 1; min-width: 0; height: 40px; padding: 0 6px 0 13px; gap: 8px; }
+  .px-search input, .px-search:focus-within input { width: 100%; font-size: 16px; }
   .px-search kbd { display: none; }
+  .px-view { padding: 3px; }
+  .px-view button { height: 34px; }
   .px-chapter-head { grid-template-columns: auto minmax(0, 1fr); }
   .px-chapter-head .px-chapter-count { grid-column: 1 / -1; padding: 0; }
   .px-chapter-head-sm { grid-template-columns: minmax(0, 1fr); }
@@ -651,7 +656,7 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
   .pc { padding: 10px 10px 18px; gap: 14px; }
   .pc-body { padding: 0 6px; }
   .pc-title { font-size: 20px; }
-  .px-view button { padding: 0 12px; }
+  .px-view button { width: 38px; padding: 0; justify-content: center; }
   .px-view-label { display: none; }
   .px-chapter-head, .px-chapter-head-sm { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
   .px-chapter-side { align-items: flex-start; gap: 12px; }

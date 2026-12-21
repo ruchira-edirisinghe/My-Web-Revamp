@@ -258,15 +258,34 @@ export default function DevelopmentProjectsClient() {
     return () => window.removeEventListener('resize', measure);
   }, [cat]);
 
-  // The bar takes a heavier shadow once it is pinned under the navbar.
+  // Phones get a shorter placeholder so it isn't cut off.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)');
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // The bar takes a heavier shadow once it is pinned under the navbar, which
+  // is shorter on phones (the bar's `top` in projects-index.css).
   useEffect(() => {
     const el = resultsTop.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 100), {
-      rootMargin: '-93px 0px 0px 0px',
-    });
-    io.observe(el);
-    return () => io.disconnect();
+    const mq = window.matchMedia('(max-width: 900px)');
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      io?.disconnect();
+      const top = mq.matches ? 73 : 93;
+      io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < top + 7), {
+        rootMargin: `-${top}px 0px 0px 0px`,
+      });
+      io.observe(el);
+    };
+    watch();
+    mq.addEventListener('change', watch);
+    return () => { io?.disconnect(); mq.removeEventListener('change', watch); };
   }, []);
 
   // "/" jumps to search from anywhere on the page, as on most catalogues.
@@ -406,7 +425,7 @@ export default function DevelopmentProjectsClient() {
             <label className={`px-search${query ? ' has' : ''}`}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
               <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, tools, tags…" aria-label="Search projects" aria-keyshortcuts="/" />
+                placeholder={narrow ? 'Search projects…' : 'Search projects, tools, tags…'} aria-label="Search projects" aria-keyshortcuts="/" />
               <kbd aria-hidden="true">/</kbd>
               {query && (
                 <button type="button" className="px-search-clear" aria-label="Clear search"
