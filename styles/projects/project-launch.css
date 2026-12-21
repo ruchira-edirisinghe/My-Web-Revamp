@@ -314,8 +314,12 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 
 /* ═════ Results ═════ */
 .lx-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 18px; text-align: center; }
+.lx-counts > div { container-type: inline-size; }
 .lx-counts b {
-  display: block; white-space: nowrap; font-family: var(--epic); font-weight: 400; font-size: clamp(40px, 5.6vw, 72px); line-height: 1;
+  /* As big as the clamp allows, but never wider than its column (--len letters):
+     gradient text only paints inside its box, so an overflowing value lost its end. */
+  display: block; white-space: nowrap; font-family: var(--epic); font-weight: 400; line-height: 1;
+  font-size: min(clamp(40px, 5.6vw, 72px), calc(100cqi / (var(--len, 3) * 0.8)));
   background: linear-gradient(135deg, #fff, var(--a)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lx-counts span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
@@ -442,7 +446,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-half { padding: 20px; border-radius: 20px; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
-  .lx-counts b { font-size: clamp(36px, 12vw, 52px); }
+  .lx-counts b { font-size: min(clamp(36px, 12vw, 52px), calc(100cqi / (var(--len, 3) * 0.8))); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }

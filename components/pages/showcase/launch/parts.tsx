@@ -98,7 +98,8 @@ export function Counts({ items }: { items: Metric[] }) {
   return (
     <div className="lx-counts">
       {items.map((m) => (
-        <div className="lx-rv" key={m.label}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
+        // --len lets the CSS shrink a long value ("10,000+") to fit its column instead of cutting it.
+        <div className="lx-rv" key={m.label} style={{ '--len': Math.max(3, m.value.length) } as CSSProperties}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
       ))}
     </div>
   );
