@@ -234,6 +234,7 @@ export default function DevelopmentProjectsClient() {
   const searchRef = useRef<HTMLInputElement>(null);
   const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
   const [stuck, setStuck] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => initProjects(), []);
   // Past the first render: galleries mounted from now on (a filter or layout
@@ -313,6 +314,21 @@ export default function DevelopmentProjectsClient() {
     mq.addEventListener('change', watch);
     return () => { io?.disconnect(); mq.removeEventListener('change', watch); };
   }, []);
+
+  // While the bar is pinned, the page's top shade reaches down past it (on
+  // phones, projects-index.css), so cards scrolling under it fade out first.
+  useEffect(() => {
+    const body = document.body;
+    const root = document.documentElement;
+    const mark = () => {
+      const bar = barRef.current;
+      if (bar) root.style.setProperty('--px-bar-end', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
+    };
+    body.toggleAttribute('data-px-stuck', stuck);
+    if (stuck) mark();
+    window.addEventListener('resize', mark);
+    return () => { window.removeEventListener('resize', mark); body.removeAttribute('data-px-stuck'); };
+  }, [stuck]);
 
   // "/" jumps to search from anywhere on the page, as on most catalogues.
   useEffect(() => {
@@ -442,7 +458,7 @@ export default function DevelopmentProjectsClient() {
         </header>
 
         <div ref={resultsTop} className="px-anchor" />
-        <div className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
+        <div ref={barRef} className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
           <div className="px-bar-status">
             <span ref={chipsRef} className={`px-chips${ind ? ' ready' : ''}`} role="group" aria-label="Filter projects by type"
               style={ind ? ({ '--x': `${ind.x}px`, '--w': `${ind.w}px` } as CSSProperties) : undefined}>
