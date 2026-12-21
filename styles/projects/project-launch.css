@@ -417,7 +417,14 @@
   .lx-dots button { display: grid; place-items: center; width: 22px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
   .lx-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); transition: width 0.4s var(--ease), background 0.3s; }
   .lx-dots button.on { width: 36px; }
-  .lx-dots button.on::before { width: 26px; background: var(--a); }
+  .lx-dots button.on::before { width: 26px; background: color-mix(in srgb, var(--a) 35%, transparent); }
+  /* The active dot fills up as the card's reading timer (FeatureStory.tsx). */
+  .lx-dots button { position: relative; }
+  .lx-dots button.on::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 26px; height: 8px; margin: -4px 0 0 -13px; border-radius: 999px;
+    background: var(--a); transform: scaleX(0); transform-origin: left; animation: lx-fill var(--dwell, 7s) linear forwards;
+  }
+  .lx-story.hold .lx-dots button.on::after { animation-play-state: paused; }
   .lx-pipe { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .lx-pipe article { padding: 0 0 26px 60px; border: 0; border-radius: 0; background: none; }
   .lx-pipe article::before { right: 0; top: 4px; }
@@ -500,4 +507,5 @@
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .lx .lx-rv { opacity: 1; translate: none; }
   .lx-lit span { color: #fff; }
+  .lx-dots button.on::after { transform: none; }
 }
