@@ -10,6 +10,7 @@ import { LOGO_BRANDS, art, logoBrand, type LogoBrand, type Swatch } from './data
 import { Signage, Stationery, Uses } from './Mockups';
 import { Icon } from '@/components/ui/Icon';
 import { copyText } from '@/lib/copy';
+import SectionPill from '@/components/pages/showcase/launch/SectionPill';
 
 /**
  * A logo's brand guidelines, one page per logo in the Logo Designs gallery:
@@ -108,6 +109,8 @@ export default function LogoBrandPage({ slug, photos = [] }: { slug: string; pho
         <nav className="lb-toc" aria-label="Chapters">
           {CHAPTERS.map(([id, name], i) => <a key={id} href={`#${id}`}><small>{pad2(i + 1)}</small>{name}</a>)}
         </nav>
+        {/* Once the chapter list has scrolled away, the same chapters stay one tap away in a pill at the bottom. */}
+        <SectionPill items={CHAPTERS.map(([id, nav]) => ({ id, nav }))} prefix="" after=".lb-toc" />
 
         {/* ── 01 Thinking ── */}
         <Chapter id="thinking" title="From idea to mark" intro={<>How the {b.name} logo was found, in four moves: from what the brand needed to say, to a symbol, to a shape, to its colour and type.</>}>

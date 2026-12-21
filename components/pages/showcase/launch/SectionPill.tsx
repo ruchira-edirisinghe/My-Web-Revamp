@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import type { Link } from '../types';
 import { LinkIcon } from './LaunchHero';
+import '@/styles/section-pill.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -20,8 +21,14 @@ function ctaWord(label: string): string {
  * and name) and the project's main link. The sections open above it as pills;
  * picking one scrolls there. It appears once the hero has scrolled away and
  * steps aside for the footer.
+ *
+ * Sections are found by id: `${prefix}${id}` (project pages use `gs-`). The
+ * pill shows up once the bottom of `after` (the hero's last part) is past the
+ * middle of the screen.
  */
-export default function SectionPill({ items, cta }: { items: { id: string; nav: string }[]; cta?: Link }) {
+export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-facts, .lx-intro' }: {
+  items: { id: string; nav: string }[]; cta?: Link; prefix?: string; after?: string;
+}) {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [show, setShow] = useState(false);
@@ -34,10 +41,10 @@ export default function SectionPill({ items, cta }: { items: { id: string; nav: 
     const measure = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const els = items.map((s) => document.getElementById(`gs-${s.id}`));
+      const els = items.map((s) => document.getElementById(`${prefix}${s.id}`));
       let at = 0;
       els.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= vh * 0.45) at = i; });
-      const facts = document.querySelector('.lx-facts, .lx-intro');
+      const facts = document.querySelector(after);
       const foot = document.querySelector('footer');
       setActive(at);
       setProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - vh));
@@ -52,7 +59,7 @@ export default function SectionPill({ items, cta }: { items: { id: string; nav: 
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [items]);
+  }, [items, prefix, after]);
 
   // Closes on Escape, on a tap outside, and when the pill hides.
   useEffect(() => {
@@ -71,7 +78,7 @@ export default function SectionPill({ items, cta }: { items: { id: string; nav: 
   const go = (id: string) => {
     setOpen(false);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById(`gs-${id}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById(`${prefix}${id}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
   const current = items[active];

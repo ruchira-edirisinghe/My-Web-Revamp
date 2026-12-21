@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Section pill (components/pages/showcase/launch/SectionPill.tsx): one pill
+   floating at the bottom of the screen, opening the page's sections as pills.
+   Used on the project pages and the logo brand pages; it takes the page's
+   accent from --a and brings everything else it needs with it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.lx-pill, .lx-scrim {
+  --line: rgba(255, 255, 255, 0.14);
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --epic: 'Epic Pro', Montserrat, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  font-family: Montserrat, sans-serif;
+}
+:where(.lx-pill) button { font: inherit; color: inherit; }
+/* The site's back-to-top button steps out of the way while the sections are open. */
+body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events: none !important; }
+.lx-pill .lx-menu-t, .lx-pill .lx-go-t, .lx-pill small, .lx-pill b { margin: 0; }
+.lx-pill {
+  position: fixed; z-index: 90; left: 50%; bottom: calc(12px + var(--safe-b)); width: min(calc(100% - 24px), 470px);
+  translate: -50% calc(100% + 40px); transition: translate 0.8s var(--ease);
+}
+.lx-pill.show { translate: -50% 0; }
+.lx-bar {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  background: rgba(12, 14, 30, 0.82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.lx-menu { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.08); cursor: pointer; transition: background 0.3s; }
+.lx-bars { display: grid; gap: 4px; width: 18px; }
+.lx-bars i { display: block; height: 1.5px; border-radius: 2px; background: #fff; transform-origin: left; transition: transform 0.45s var(--ease); }
+.lx-bars i:nth-child(2) { transform: scaleX(0.7); }
+.lx-bars i:nth-child(3) { transform: scaleX(0.4); }
+.lx-menu[aria-expanded="true"] .lx-bars i { transform: none; }
+.lx-menu[aria-expanded="true"] { background: rgba(255, 255, 255, 0.16); }
+.lx-menu-t, .lx-go-t { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.lx-now { display: flex; align-items: center; gap: 10px; min-width: 0; height: 48px; padding: 0 4px; border: 0; background: none; cursor: pointer; text-align: left; }
+.lx-ring { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
+.lx-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.lx-ring circle { fill: none; stroke-width: 2; }
+.lx-ring-tr { stroke: rgba(255, 255, 255, 0.14); }
+.lx-ring-fl { stroke: var(--a); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.lx-ring b { font: 700 13px var(--mono); color: #fff; animation: lx-roll 0.5s var(--ease); }
+.lx-now-t { display: grid; min-width: 0; line-height: 1.25; animation: lx-roll 0.5s var(--ease); }
+.lx-now-t small, .lx-now-t b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lx-now-t small { font: 500 9px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.lx-now-t b { font-family: var(--epic); font-weight: 400; font-size: 15px; color: #fff; text-transform: uppercase; }
+@keyframes lx-roll { from { transform: translateY(60%); opacity: 0; } }
+.lx-go {
+  display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 20px; border: 0; border-radius: 999px; background: #fff;
+  color: #0b0d18; text-decoration: none; cursor: pointer; transition: background 0.3s;
+}
+.lx-go svg { flex: none; width: 15px; height: 15px; }
+@media (hover: hover) {
+  .lx-menu:hover { background: rgba(255, 255, 255, 0.16); }
+  .lx-menu:hover .lx-bars i { transform: none; }
+  .lx-go:hover { background: var(--a); }
+}
+.lx-sheet {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); padding: 18px; border-radius: 28px;
+  max-height: calc(100dvh - 120px - var(--safe-b)); overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(12, 14, 30, 0.92); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  opacity: 0; visibility: hidden; translate: 0 16px; scale: 0.97; transform-origin: 50% 100%;
+  transition: opacity 0.35s var(--ease), translate 0.5s var(--ease), scale 0.5s var(--ease), visibility 0s 0.5s;
+}
+.lx-pill.open .lx-sheet { opacity: 1; visibility: visible; translate: none; scale: 1; transition: opacity 0.35s var(--ease), translate 0.5s var(--ease), scale 0.5s var(--ease); }
+.lx-sheet > small { display: block; margin: 0 4px 12px; font: 500 10px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.lx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lx-chips button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); cursor: pointer;
+  font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, 0.85); opacity: 0; translate: 0 10px;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, opacity 0.4s var(--ease), translate 0.5s var(--ease);
+}
+.lx-pill.open .lx-chips button { opacity: 1; translate: none; transition-delay: 0s, 0s, 0s, calc(var(--i) * 35ms + 60ms), calc(var(--i) * 35ms + 60ms); }
+.lx-chips button i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); font: 700 10.5px var(--mono); font-style: normal; color: rgba(255, 255, 255, 0.7); }
+.lx-chips button[aria-current="true"] { background: var(--a); border-color: var(--a); color: #0b0d18; }
+.lx-chips button[aria-current="true"] i { background: rgba(11, 13, 24, 0.2); color: #0b0d18; }
+@media (hover: hover) { .lx-chips button:hover { border-color: var(--a); } }
+.lx-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(3, 4, 10, 0.5); opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
+.lx-scrim.on { opacity: 1; visibility: visible; transition: opacity 0.4s; }
+/* Small phones: the pill keeps only what fits without cutting words */
+@media (max-width: 440px) {
+  .lx-menu { width: 48px; padding: 0; justify-content: center; }
+  .lx-menu-t { display: none; }
+  .lx-go { width: 48px; padding: 0; justify-content: center; }
+  .lx-go-t { display: none; }
+  .lx-sheet { padding: 14px; border-radius: 24px; }
+  .lx-chips button { font-size: 13px; padding: 0 14px 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-pill, .lx-pill *, .lx-pill *::before, .lx-pill *::after, .lx-scrim { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
