@@ -43,8 +43,9 @@ body:has(.gs-page) footer {
   color: var(--gs-text);
 }
 .gs-page .back-link { margin-bottom: 28px; }
-.gs-page h3 { margin: 0; }
-.gs-page p { margin: 0; }
+/* Launch pages (.lx) reset their own margins; this one would win over their spacing. */
+.gs-page:not(.lx) h3 { margin: 0; }
+.gs-page:not(.lx) p { margin: 0; }
 
 /* ── Sections ── */
 .gs-page .cs-section {

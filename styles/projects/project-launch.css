@@ -112,7 +112,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .gs-page .cs-section.lx-sec { margin-bottom: 0; padding-top: clamp(80px, 11vw, 130px); scroll-margin-top: calc(var(--top) - 60px); opacity: 1; transform: none; transition: none; }
 .lx-hd { text-align: center; max-width: 760px; margin: 0 auto 40px; }
 .lx-hd small { font: 500 11px var(--mono); letter-spacing: 0.2em; color: var(--a); text-transform: uppercase; }
-.lx-hd h2 { margin-top: 10px; font-family: var(--epic); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.02; color: #fff; text-transform: uppercase; }
+.lx-hd h2 { margin-top: 16px; font-family: var(--epic); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.02; color: #fff; text-transform: uppercase; }
 .lx-hd p { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--muted); }
 .lx-h3 { margin: 56px 0 0; font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); text-align: center; }
 
@@ -146,7 +146,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-fs article.on { opacity: 1; }
 .lx-fs small { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.16em; color: var(--a); }
 .lx-fs small svg { width: 16px; height: 16px; }
-.lx-fs h3 { margin: 10px 0 14px; font-family: var(--epic); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; color: #fff; text-transform: uppercase; }
+.lx-fs h3 { margin: 18px 0 14px; font-family: var(--epic); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; color: #fff; text-transform: uppercase; }
 .lx-fs p { max-width: 520px; font-size: 16px; line-height: 1.8; }
 .lx .lx-mini { display: none; }
 .lx-dots { display: none; }
@@ -370,7 +370,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx .lx-dev-browser .lx-mini { height: auto; aspect-ratio: 16 / 9; }
   .lx .lx-dev-phone-wide .lx-mini { height: auto; aspect-ratio: 19.5 / 9; }
   .lx-fs small, .lx-fs h3, .lx-fs p { padding: 0 8px; }
-  .lx-fs h3 { margin: 6px 0 8px; font-size: 22px; }
+  .lx-fs h3 { margin: 14px 0 10px; font-size: 22px; line-height: 1.1; }
   .lx-fs p { font-size: 14.5px; line-height: 1.7; }
   .lx-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 12px; }
   .lx-dots button { display: grid; place-items: center; width: 22px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
