@@ -315,8 +315,8 @@ export default function DevelopmentProjectsClient() {
     return () => { io?.disconnect(); mq.removeEventListener('change', watch); };
   }, []);
 
-  // While the bar is pinned, the page's top shade reaches down past it (on
-  // phones, projects-index.css), so cards scrolling under it fade out first.
+  // While the bar is pinned, the page's top shade reaches down past it
+  // (projects-index.css), so cards scrolling under it fade out first.
   useEffect(() => {
     const body = document.body;
     const root = document.documentElement;
