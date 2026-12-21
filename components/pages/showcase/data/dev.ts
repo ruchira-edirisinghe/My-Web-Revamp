@@ -302,20 +302,6 @@ export const DEV: DevProject[] = [
     ],
     screens: [
       {
-        label: 'The keyboard',
-        orientation: 'landscape',
-        shots: shots('/Images/projects/sihela', [
-          ['kb-otp', 'An OTP code from WhatsApp, ready to type'],
-          ['kb-swipe', 'Swiping කොහොමද in Singlish'],
-          ['kb-predictions', 'Next-word predictions in English'],
-          ['kb-rewrite', 'Writing tools - every tone at once, pick one'],
-          ['kb-photo', 'Your own photo behind glass keys'],
-          ['kb-neon', 'The සිhela Neon theme'],
-          ['kb-wijesekara', 'The Wijesekara layout'],
-          ['kb-emoji', 'Emoji'],
-        ]),
-      },
-      {
         label: 'The app',
         orientation: 'portrait',
         shots: shots('/Images/projects/sihela', [
@@ -327,6 +313,21 @@ export const DEV: DevProject[] = [
           ['guide', 'Type how it sounds - the Singlish guide'],
           ['writing-tools', 'Writing tools, on the phone or online with Gemini'],
           ['privacy', 'Your typing stays here - the Privacy screen'],
+        ]),
+      },
+      {
+        label: 'The keyboard',
+        story: true,
+        orientation: 'landscape',
+        shots: shots('/Images/projects/sihela', [
+          ['kb-otp', 'An OTP code from WhatsApp, ready to type'],
+          ['kb-swipe', 'Swiping කොහොමද in Singlish'],
+          ['kb-predictions', 'Next-word predictions in English'],
+          ['kb-rewrite', 'Writing tools - every tone at once, pick one'],
+          ['kb-photo', 'Your own photo behind glass keys'],
+          ['kb-neon', 'The සිhela Neon theme'],
+          ['kb-wijesekara', 'The Wijesekara layout'],
+          ['kb-emoji', 'Emoji'],
         ]),
       },
     ],

@@ -29,6 +29,8 @@ export interface ShotGroup {
   label?: string;
   orientation: 'landscape' | 'portrait';
   shots: Shot[];
+  /** The set the key features are shown with, when it isn't the first one. */
+  story?: boolean;
 }
 export interface Link { label: string; href: string }
 export interface Persona { icon: IconName; name: string; role: string; traits: string[]; quote: string }
