@@ -266,6 +266,7 @@ body:has(.gs-page) footer {
 }
 /* Brand logo (filled, in its own colour) or a generic line icon in the accent. */
 .gs-tech-logo { flex: none; width: 15px; height: 15px; }
+.gs-tech-logo-img { object-fit: contain; }
 .gs-tech-logo-generic { fill: none; stroke: var(--gs-a); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .gs-page .gs-credits { margin-top: 22px; font-size: 13px; line-height: 1.7; color: var(--gs-muted); }
 .gs-credits b { color: #fff; }
