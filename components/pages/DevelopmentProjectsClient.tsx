@@ -230,9 +230,11 @@ export default function DevelopmentProjectsClient() {
   const [index, setIndex] = useState(false);
   const resultsTop = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLSpanElement>(null);
+  const moreRef = useRef<HTMLSpanElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
   const [stuck, setStuck] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => initProjects(), []);
   // Past the first render: galleries mounted from now on (a filter or layout
@@ -249,25 +251,84 @@ export default function DevelopmentProjectsClient() {
       if (on) setInd({ x: on.offsetLeft, w: on.offsetWidth });
     };
     measure();
-    // On a phone the chips scroll sideways; bring the active one into that
-    // strip without ever moving the page itself.
-    const strip = chipsRef.current;
-    const on = strip?.querySelector<HTMLElement>('.px-chip-btn.on');
-    if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, on.offsetLeft - 24);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    // On a phone, All stays put and the other types scroll sideways as icons,
+    // the picked one opening up to show its name. Once it has opened, centre
+    // it in that strip without ever moving the page itself.
+    const strip = moreRef.current;
+    const on = strip?.querySelector<HTMLElement>('.px-chip-btn.on');
+    const centre = window.setTimeout(() => {
+      if (!strip || !on || strip.scrollWidth <= strip.clientWidth) return;
+      const left = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+      strip.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }, 380);
+    return () => { window.removeEventListener('resize', measure); window.clearTimeout(centre); };
   }, [cat]);
 
-  // The bar takes a heavier shadow once it is pinned under the navbar.
+  // When the type strip scrolls sideways, fade whichever edge has more types past it.
+  useEffect(() => {
+    const strip = moreRef.current;
+    if (!strip) return;
+    const edges = () => {
+      const more = strip.scrollWidth - strip.clientWidth;
+      strip.toggleAttribute('data-more-l', more > 1 && strip.scrollLeft > 1);
+      strip.toggleAttribute('data-more-r', more > 1 && strip.scrollLeft < more - 1);
+    };
+    edges();
+    strip.addEventListener('scroll', edges, { passive: true });
+    strip.addEventListener('transitionend', edges);
+    window.addEventListener('resize', edges);
+    return () => {
+      strip.removeEventListener('scroll', edges);
+      strip.removeEventListener('transitionend', edges);
+      window.removeEventListener('resize', edges);
+    };
+  }, []);
+
+  // Phones get a shorter placeholder so it isn't cut off.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)');
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // The bar takes a heavier shadow once it is pinned under the navbar, which
+  // is shorter on phones (the bar's `top` in projects-index.css).
   useEffect(() => {
     const el = resultsTop.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 100), {
-      rootMargin: '-93px 0px 0px 0px',
-    });
-    io.observe(el);
-    return () => io.disconnect();
+    const mq = window.matchMedia('(max-width: 900px)');
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      io?.disconnect();
+      const top = mq.matches ? 85 : 105;
+      io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < top + 7), {
+        rootMargin: `-${top}px 0px 0px 0px`,
+      });
+      io.observe(el);
+    };
+    watch();
+    mq.addEventListener('change', watch);
+    return () => { io?.disconnect(); mq.removeEventListener('change', watch); };
   }, []);
+
+  // While the bar is pinned, the page's top shade reaches down past it
+  // (projects-index.css), so cards scrolling under it fade out first.
+  useEffect(() => {
+    const body = document.body;
+    const root = document.documentElement;
+    const mark = () => {
+      const bar = barRef.current;
+      if (bar) root.style.setProperty('--px-bar-end', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
+    };
+    body.toggleAttribute('data-px-stuck', stuck);
+    if (stuck) mark();
+    window.addEventListener('resize', mark);
+    return () => { window.removeEventListener('resize', mark); body.removeAttribute('data-px-stuck'); };
+  }, [stuck]);
 
   // "/" jumps to search from anywhere on the page, as on most catalogues.
   useEffect(() => {
@@ -343,6 +404,14 @@ export default function DevelopmentProjectsClient() {
     ...KINDS.map((k) => ({ id: k.id, label: k.short, n: byKind[k.id].length })),
   ];
 
+  const renderChip = (c: { id: Cat; label: string; n: number }) => (
+    <button key={c.id} type="button" aria-pressed={cat === c.id} aria-label={`${c.label}, ${c.n} projects`}
+      className={`px-chip-btn px-${c.id}${cat === c.id ? ' on' : ''}`} onClick={() => pickCat(c.id)}>
+      <svg className="px-ico" viewBox="0 0 20 20" aria-hidden="true">{CAT_ICONS[c.id]}</svg>
+      <b className="px-chip-t">{c.label}</b><span>{c.n}</span>
+    </button>
+  );
+
   return (
     <StandardShell
       active="projects"
@@ -389,24 +458,21 @@ export default function DevelopmentProjectsClient() {
         </header>
 
         <div ref={resultsTop} className="px-anchor" />
-        <div className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
+        <div ref={barRef} className={`px-bar px-${cat}${stuck ? ' stuck' : ''}`}>
           <div className="px-bar-status">
             <span ref={chipsRef} className={`px-chips${ind ? ' ready' : ''}`} role="group" aria-label="Filter projects by type"
               style={ind ? ({ '--x': `${ind.x}px`, '--w': `${ind.w}px` } as CSSProperties) : undefined}>
               <span className="px-chips-ind" aria-hidden="true" />
-              {chips.map((c) => (
-                <button key={c.id} type="button" aria-pressed={cat === c.id}
-                  className={`px-chip-btn px-${c.id}${cat === c.id ? ' on' : ''}`} onClick={() => pickCat(c.id)}>
-                  <svg className="px-ico" viewBox="0 0 20 20" aria-hidden="true">{CAT_ICONS[c.id]}</svg>{c.label}<span>{c.n}</span>
-                </button>
-              ))}
+              {renderChip(chips[0])}
+              <i className="px-chips-sep" aria-hidden="true" />
+              <span ref={moreRef} className="px-chips-more">{chips.slice(1).map(renderChip)}</span>
             </span>
           </div>
           <div className="px-tools">
             <label className={`px-search${query ? ' has' : ''}`}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
               <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, tools, tags…" aria-label="Search projects" aria-keyshortcuts="/" />
+                placeholder={narrow ? 'Search projects…' : 'Search projects, tools, tags…'} aria-label="Search projects" aria-keyshortcuts="/" />
               <kbd aria-hidden="true">/</kbd>
               {query && (
                 <button type="button" className="px-search-clear" aria-label="Clear search"
