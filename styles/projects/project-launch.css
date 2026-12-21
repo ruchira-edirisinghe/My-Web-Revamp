@@ -221,15 +221,17 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 
 /* ── Pipelines: numbered cards; on phones a connected line ── */
 .lx-hd + .lx-pipe { margin-top: 0; }
-.lx-pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; counter-reset: lx-st; }
-.lx-pipe article {
-  position: relative; padding: 24px; border-radius: 22px; border: 1px solid var(--border);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), var(--card);
+.lx-pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.lx-pipe article { position: relative; padding: 22px 26px 26px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); }
+/* A step reads like a sequence: a big number, a rule running on to the next, and the step's icon. */
+.lx-step { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--a); }
+.lx-step b {
+  font: 800 44px/1 Montserrat, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--a) 78%, #fff);
 }
-.lx-pipe article::before { counter-increment: lx-st; content: counter(lx-st, decimal-leading-zero); position: absolute; right: 20px; top: 20px; font: 500 11px var(--mono); color: rgba(255, 255, 255, 0.35); }
-.lx-pipe .lx-ic { width: 42px; height: 42px; padding: 10px; border-radius: 50%; color: #0b0d18; background: linear-gradient(135deg, var(--a), var(--b)); }
-.lx-pipe .lx-ic b { font: 700 12px var(--mono); }
-.lx-pipe h3 { margin: 16px 0 8px; padding-right: 26px; font-size: 16px; font-weight: 700; color: #fff; }
+.lx-step i { flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--a) 55%, transparent), color-mix(in srgb, var(--a) 6%, transparent)); }
+.lx-step svg { flex: none; width: 20px; height: 20px; }
+.lx-pipe h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; color: #fff; }
 .lx-pipe p { font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 
 /* ═════ Tech stack: real logos, and what each one does ═════ */
@@ -407,10 +409,9 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
     box-shadow: 0 -16px 32px -20px rgba(0, 0, 0, 0.9);
     scale: calc(1 - var(--cover, 0) * 0.05); filter: brightness(calc(1 - var(--cover, 0) * 0.4)); transform-origin: 50% 0;
   }
-  .lx-pipe article { padding: 20px 20px 22px 76px; }
-  .lx-pipe article::before { right: 18px; top: 18px; }
-  .lx-pipe .lx-ic { position: absolute; left: 20px; top: 20px; }
-  .lx-pipe h3 { margin: 9px 0 6px; padding-right: 30px; }
+  .lx-pipe article { padding: 18px 20px 22px; }
+  .lx-step { margin-bottom: 12px; }
+  .lx-step b { font-size: 36px; }
   .lx-points > li { padding: 20px; }
   .lx-stack { grid-template-columns: minmax(0, 1fr); }
   /* Challenges: the tabs become a row of pills above the panel */

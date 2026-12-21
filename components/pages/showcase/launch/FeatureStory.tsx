@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { cardSrc } from '@/lib/cardSrc';
 import { Icon } from '@/components/ui/Icon';
 import type { Item, Shot } from '../types';
+import { StepHead } from './parts';
 
 export type Device = 'phone' | 'phone-wide' | 'browser';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -108,7 +109,7 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
       <div className="lx-pipe">
         {items.map((it, i) => (
           <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
-            <span className="lx-ic"><Icon name={it.icon ?? 'Sparkles'} /></span><h3>{it.title}</h3><p>{it.text}</p>
+            <StepHead n={i + 1} icon={it.icon} /><h3>{it.title}</h3><p>{it.text}</p>
           </article>
         ))}
       </div>

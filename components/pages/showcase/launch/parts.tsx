@@ -60,12 +60,21 @@ export function Points({ items, tone = 'b' }: { items: Item[]; tone?: 'a' | 'b' 
 }
 
 /** Numbered cards in a grid; on phones a connected line, one step under the other. */
+/** A step's head: its number, a rule running across the card, and its icon at the end. */
+export function StepHead({ n, icon }: { n: number; icon?: IconName }) {
+  return (
+    <div className="lx-step" aria-hidden="true">
+      <b>{String(n).padStart(2, '0')}</b><i />{icon && <Icon name={icon} />}
+    </div>
+  );
+}
+
 export function Pipeline({ items }: { items: Item[] }) {
   return (
     <div className="lx-pipe">
       {items.map((it, i) => (
         <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
-          <span className="lx-ic">{it.icon ? <Icon name={it.icon} /> : <b>{String(i + 1).padStart(2, '0')}</b>}</span>
+          <StepHead n={i + 1} icon={it.icon} />
           <h3>{it.title}</h3>
           <p>{it.text}</p>
         </article>
