@@ -7,6 +7,19 @@ import '@/styles/section-pill.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+/**
+ * Back to the previous page when it was on this site (moving between pages
+ * here doesn't reload, so the browser's own history is asked first), else to
+ * the page's parent: where its "Back to ..." link goes.
+ */
+function goBack() {
+  const nav = (window as Window & { navigation?: { canGoBack?: boolean } }).navigation;
+  let sameSite = false;
+  try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { /* no referrer */ }
+  if (nav?.canGoBack || (nav === undefined && sameSite && history.length > 1)) { history.back(); return; }
+  location.href = document.querySelector<HTMLAnchorElement>('.back-link')?.href ?? '/';
+}
+
 /** A short word for the pill's action button, from the project's first link. */
 function ctaWord(label: string): string {
   if (/download|apk|install/i.test(label)) return 'Get app';
@@ -17,7 +30,7 @@ function ctaWord(label: string): string {
 
 /**
  * The section navigator: one pill floating at the bottom of the screen with a
- * button that opens the sections, the current section (number, progress ring
+ * back button, a button that opens the sections, the current section (number, progress ring
  * and name) and the project's main link. The sections open above it as pills;
  * picking one scrolls there. It appears once the hero has scrolled away and
  * steps aside for the footer.
@@ -99,6 +112,7 @@ export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-f
           </div>
         </div>
         <div className="lx-bar">
+          <button type="button" className="lx-back" aria-label="Go back" onClick={goBack}><Icon name="ArrowLeft" /></button>
           <button ref={menuRef} type="button" className="lx-menu" aria-expanded={open} aria-controls="lx-sheet" onClick={() => setOpen((o) => !o)}>
             <span className="lx-bars" aria-hidden="true"><i /><i /><i /></span>
             <span className="lx-menu-t">Sections</span>

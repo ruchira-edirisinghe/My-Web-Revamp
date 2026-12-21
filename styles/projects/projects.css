@@ -688,7 +688,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .cs-fw-600 { font-weight: 600; }
 
 /* Type-specimen families */
-.cs-ff-mono      { font-family: 'JetBrains Mono', monospace; }
 .cs-ff-bungee    { font-family: 'Bungee', 'Rajdhani', sans-serif; }
 .cs-ff-mont      { font-family: 'Montserrat', sans-serif; }
 

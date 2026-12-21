@@ -6,7 +6,7 @@
    Measured at the start of a frame and written after, and only while
    scrolling. */
 
-const LISTS = '.gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups, .gs-challenges';
+const LISTS = '.gs-grid, .gs-features, .gs-pillars, .gs-tech, .gs-pipeline, .gs-loop, .gs-personas, .gs-stack-groups, .gs-challenges, .lx-pipe, .lx-points';
 
 export function initStackCards(): () => void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};

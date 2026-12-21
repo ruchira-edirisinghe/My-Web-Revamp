@@ -6,6 +6,7 @@ import { initProjects } from '@/lib/scripts/projects';
 import { initCaseStudy } from '@/lib/scripts/case-study';
 import { initStackCards } from '@/lib/scripts/stack-cards';
 import { initLaunch } from '@/lib/scripts/launch';
+import { initBalanceRows } from '@/lib/scripts/balance-rows';
 import { Icon } from '@/components/ui/Icon';
 import type { Link as ProjectLink } from '../types';
 import { type LxSection, Sections } from './parts';
@@ -21,7 +22,7 @@ export default function LaunchPage({ accent, accent2, hero, sections, cta, pager
   accent: string; accent2: string; hero: ReactNode; sections: LxSection[]; cta?: ProjectLink; pager: ReactNode; title: string;
 }) {
   useEffect(() => {
-    const disposers = [initProjects(), initCaseStudy(), initStackCards(), initLaunch()];
+    const disposers = [initProjects(), initCaseStudy(), initStackCards(), initLaunch(), initBalanceRows()];
     return () => disposers.forEach((d) => d && d());
   }, []);
 

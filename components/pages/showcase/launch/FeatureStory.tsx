@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { cardSrc } from '@/lib/cardSrc';
 import { Icon } from '@/components/ui/Icon';
 import type { Item, Shot } from '../types';
+import { StepHead } from './parts';
 
 export type Device = 'phone' | 'phone-wide' | 'browser';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -17,7 +18,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * On phones the deck also moves on by itself, like a carousel: each card stays
  * long enough to read (longer for longer text), the active dot fills up as its
  * timer, and after the last card it goes back to the first. A finger on the
- * deck, keyboard focus or scrolling it off screen pauses it; hovering doesn't.
+ * deck, keyboard focus or scrolling it off screen pauses it, and it carries on
+ * with the time it had left (a tap doesn't start the card over); hovering
+ * doesn't pause it.
  */
 export default function FeatureStory({ items, shots, device }: { items: Item[]; shots: Shot[]; device: Device }) {
   const srcs = items.map((it, i) => it.shot ?? shots[i % Math.max(1, shots.length)]?.src).filter(Boolean) as string[];
@@ -26,14 +29,24 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   const listRef = useRef<HTMLDivElement>(null);
   const [narrow, setNarrow] = useState(false);
   const [hold, setHold] = useState({ away: true, touch: false, focus: false });
-  const [run, setRun] = useState(0);
-  /** Set or clear a reason to pause; clearing one starts the card's timer again from the top. */
-  const pause = (k: keyof typeof hold, v: boolean) => setHold((h) => {
-    if (h[k] === v) return h;
-    if (!v) setRun((r) => r + 1);
-    return { ...h, [k]: v };
-  });
-  const dwell = (i: number) => Math.min(10000, Math.max(5000, 2500 + (items[i]?.text.length ?? 0) * 40));
+  /** Set or clear a reason to pause. */
+  const pause = (k: keyof typeof hold, v: boolean) => setHold((h) => (h[k] === v ? h : { ...h, [k]: v }));
+  /** Reading time for a card: 3 s, plus a little for every letter, up to 5.5 s. */
+  const dwell = (i: number) => Math.min(5500, Math.max(3000, 1000 + (items[i]?.text.length ?? 0) * 20));
+  const left = useRef(0);
+  const timedDot = useRef(-1);
+  /**
+   * The screenshots' own shape, so the browser frame shows a screen-shaped
+   * shot (Sihela's 3:2 keyboard) whole instead of cropping it to 16:9. Tall
+   * full-page captures keep the 16:9 window onto their top, so the frame
+   * doesn't grow into a whole page.
+   */
+  const [ratio, setRatio] = useState<string>();
+  const fit = (img: HTMLImageElement | null) => {
+    if (!img?.naturalWidth) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    if (r >= 1.3 && r <= 2.4) setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+  };
 
   // Wide screens: the feature crossing 55% of the viewport is the one shown.
   useEffect(() => {
@@ -72,11 +85,14 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   // Phones: move on to the next card once this one has had its reading time.
   const auto = narrow && items.length > 1 && !hold.away && !hold.touch && !hold.focus;
   useEffect(() => {
+    // A new card gets its full reading time; a paused one keeps what it had left.
+    if (timedDot.current !== dot) { timedDot.current = dot; left.current = dwell(dot); }
     if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setTimeout(() => toCard((dot + 1) % items.length), dwell(dot));
-    return () => window.clearTimeout(t);
+    const start = performance.now();
+    const t = window.setTimeout(() => toCard((dot + 1) % items.length), left.current);
+    return () => { window.clearTimeout(t); left.current = Math.max(0, left.current - (performance.now() - start)); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [auto, dot, run, items.length]);
+  }, [auto, dot, items.length]);
 
   const step = () => {
     const kids = listRef.current?.children;
@@ -91,9 +107,9 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
   if (!srcs.length) {
     return (
       <div className="lx-pipe">
-        {items.map((it) => (
-          <article className="lx-rv" key={it.title}>
-            <span className="lx-ic"><Icon name={it.icon ?? 'Sparkles'} /></span><h3>{it.title}</h3><p>{it.text}</p>
+        {items.map((it, i) => (
+          <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
+            <StepHead n={i + 1} icon={it.icon} /><h3>{it.title}</h3><p>{it.text}</p>
           </article>
         ))}
       </div>
@@ -117,15 +133,16 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
       </div>
       <div className="lx-dots" role="group" aria-label="Features" style={{ '--dwell': `${dwell(dot)}ms` } as CSSProperties}>
         {items.map((it, i) => (
-          <button key={i === dot ? `${it.title}-${run}` : it.title} type="button" className={i === dot ? 'on' : ''} aria-label={it.title} aria-current={i === dot ? 'true' : undefined} onClick={() => toCard(i)} />
+          <button key={it.title} type="button" className={i === dot ? 'on' : ''} aria-label={it.title} aria-current={i === dot ? 'true' : undefined} onClick={() => toCard(i)} />
         ))}
       </div>
       <div className="lx-pin" aria-hidden="true">
         <div className={`lx-device lx-device-${device}`}>
           {device === 'browser' && <span className="lx-chrome"><i /><i /><i /></span>}
-          <div className="lx-screen">
+          <div className="lx-screen" style={device === 'browser' && ratio ? { aspectRatio: ratio } : undefined}>
             {srcs.map((src, i) => (
-              <img key={i} src={cardSrc(src)} alt="" loading="lazy" decoding="async" style={{ opacity: i === on ? 1 : 0 } as CSSProperties} />
+              <img key={i} src={cardSrc(src)} alt="" loading="lazy" decoding="async" style={{ opacity: i === on ? 1 : 0 } as CSSProperties}
+                ref={i === 0 ? (el) => { if (el?.complete) fit(el); } : undefined} onLoad={i === 0 ? (e) => fit(e.currentTarget) : undefined} />
             ))}
           </div>
         </div>

@@ -979,6 +979,11 @@
     }
 
     .cs-headline .grad {
+      /* Gradient text only paints inside its box, and Burgundia's swashes reach
+         past it: pad the box out (and pull the layout back) so none are cut. */
+      display: inline-block;
+      padding: 0.15em;
+      margin: -0.15em;
       background: linear-gradient(135deg, rgba(220, 155, 255, 1) 0%, rgba(110, 200, 255, 0.95) 55%, rgba(160, 225, 255, 0.85) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;

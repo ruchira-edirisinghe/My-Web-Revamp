@@ -87,22 +87,6 @@ body:has(.lb) { overflow-x: clip; }
 .lb-board-dots i { width: 18px; height: 18px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 2px #0a0c18; }
 .lb-board-dots i:first-child { margin-left: 0; }
 
-/* Chapters */
-.lb-toc {
-  display: flex; gap: 6px; overflow-x: auto; margin: 26px 0 30px; padding: 6px;
-  border-radius: 18px; border: 1px solid var(--lb-border); background: rgba(10, 12, 24, 0.72);
-  scrollbar-width: none;
-}
-.lb-toc::-webkit-scrollbar { display: none; }
-.lb-toc a {
-  flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 6px;
-  padding: 9px 13px; border-radius: 12px;
-  font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.72); text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-.lb-toc a small { font-size: 10px; color: color-mix(in srgb, var(--g) 80%, #fff); }
-.lb-toc a:hover, .lb-toc a:focus-visible { color: #fff; background: color-mix(in srgb, var(--g) 16%, transparent); outline: none; }
-
 /* ══ Chapters ══ */
 .lb-sec { padding: clamp(46px, 7vw, 92px) 0 0; scroll-margin-top: 90px; }
 .lb-sec-head {
@@ -273,7 +257,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb-swatch dl { margin: 0; padding: 12px 16px 14px; display: grid; gap: 4px; }
 .lb-swatch dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
 .lb-swatch dt { font-weight: 800; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.45); }
-.lb-swatch dd { margin: 0; font-family: ui-monospace, 'Consolas', monospace; color: #fff; }
+.lb-swatch dd { margin: 0; font-family: 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
 
 /* ── 06 Type ── */
 .lb-type { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -535,7 +519,7 @@ body:has(.lb) { overflow-x: clip; }
 .ap-member::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 45%, transparent 60%); }
 .ap-member-mark { position: absolute !important; right: -6cqi; bottom: -8cqi; width: 34cqi !important; height: 34cqi !important; opacity: 0.3; }
 .ap-chip { display: block; width: 9cqi; height: 7cqi; border-radius: 1.2cqi; background: linear-gradient(135deg, #f2d27a, #b48a2e); margin: 8cqi 0 4cqi; }
-.ap-member-no { display: block; font: 600 3cqi/1 ui-monospace, 'Consolas', monospace; letter-spacing: 0.1em; color: var(--pi); }
+.ap-member-no { display: block; font: 600 3cqi/1 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--pi); }
 .ap-member b { position: absolute; left: 4cqi; top: 4cqi; font-family: var(--fd); font-size: 3.4cqi; color: var(--pi); }
 
 /* Garments and objects drawn in SVG, with the logo laid on top */

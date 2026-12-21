@@ -130,7 +130,8 @@ function Loop({ group, title, active, near }: { group: LoopGroup; title: string;
             <figure key={s.src} data-i={i} data-full={s.src} className={`ui-card${d === 0 ? ' on' : ''}`} aria-hidden={far || undefined}
               style={{
                 transform: `translateX(${d * step}px) translateZ(${-a * 120}px) rotateY(${d === 0 ? 0 : d > 0 ? -38 : 38}deg)`,
-                zIndex: 50 - a, opacity: far ? 0 : a === 3 ? 0.6 : 1, filter: a ? `brightness(${1 - a * 0.2})` : undefined,
+                // Cards behind the front one darken and fade the further back they sit.
+                zIndex: 50 - a, opacity: far ? 0 : [1, 0.55, 0.3, 0.12][a], filter: a ? `brightness(${[1, 0.5, 0.35, 0.25][a]})` : undefined,
                 transition: jump ? 'none' : undefined, pointerEvents: far ? 'none' : undefined,
               }}>
               <img src={sharp.has(i) ? s.src : cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading={near ? 'eager' : 'lazy'}

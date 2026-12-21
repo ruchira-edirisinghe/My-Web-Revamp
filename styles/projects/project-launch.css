@@ -10,13 +10,12 @@
   --a: var(--gs-a); --b: var(--gs-b); --g: #6dff8a;
   --card: #0a0c1b; --border: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.14);
   --muted: rgba(255, 255, 255, 0.62);
-  --mono: var(--gs-mono);
+  --label: var(--gs-label);
   --epic: 'Epic Pro', Montserrat, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gut: 24px;
   --top: 110px;
   --safe-b: env(safe-area-inset-bottom, 0px);
-  overflow-x: clip;
   padding-bottom: 0;
   font-size: 15px;
   line-height: 1.65;
@@ -85,16 +84,25 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   font-size: min(clamp(52px, 10vw, 132px), calc(100cqi / (var(--gs-word, 1) * 0.82)));
   background: linear-gradient(180deg, #fff 40%, color-mix(in srgb, var(--a) 60%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.lx-intro h1 > span { white-space: nowrap; }
+.lx-intro h1 > span {
+  /* Each word paints its own gradient, with room round it: a letter whose ink
+     reaches outside its box (the Sinhala in සිhela comes from a fallback font)
+     would otherwise lose that part, as gradient text only paints inside the box. */
+  display: inline-block; white-space: nowrap; padding: 0.14em 0.18em; margin: -0.14em -0.18em;
+  background: inherit; -webkit-background-clip: text; background-clip: text;
+}
 .lx-intro > p { max-width: 640px; margin: 16px auto 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
 .lx-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .lx-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 44px; }
 .lx-facts > div {
   display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; column-gap: 12px;
-  padding: 14px 16px; border-radius: 18px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025);
+  padding: 14px 16px; border-radius: 18px; background: rgba(255, 255, 255, 0.045);
 }
 .lx-facts .lx-ic { grid-row: span 2; width: 40px; height: 40px; padding: 10px; border-radius: 12px; color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
-.lx-facts dt { font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+/* A licence shows its logo in plain white, with no tile behind it. */
+.lx-facts .lx-ic.lx-ic-lic { padding: 0; background: none; }
+.lx-lic-logo { display: block; width: 100%; height: 100%; fill: #fff; }
+.lx-facts dt { font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .lx-facts dd { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
 
 /* ═════ Sections ═════ */
@@ -102,10 +110,10 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
    reach the shared fade-in threshold, so they skip it; their parts reveal on their own. */
 .gs-page .cs-section.lx-sec { margin-bottom: 0; padding-top: clamp(80px, 11vw, 130px); scroll-margin-top: calc(var(--top) - 60px); opacity: 1; transform: none; transition: none; }
 .lx-hd { text-align: center; max-width: 760px; margin: 0 auto 40px; }
-.lx-hd small { font: 500 11px var(--mono); letter-spacing: 0.2em; color: var(--a); text-transform: uppercase; }
-.lx-hd h2 { margin-top: 10px; font-family: var(--epic); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.02; color: #fff; text-transform: uppercase; }
+.lx-hd small { font: 500 11px var(--label); letter-spacing: 0.2em; color: var(--a); text-transform: uppercase; }
+.lx-hd h2 { margin-top: 16px; font-family: var(--epic); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.02; color: #fff; text-transform: uppercase; }
 .lx-hd p { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--muted); }
-.lx-h3 { margin: 56px 0 0; font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); text-align: center; }
+.lx-h3 { margin: 56px 0 0; font: 500 11px var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); text-align: center; }
 
 /* Overview: the opening paragraphs, then one lit word by word */
 .lx-pitch { max-width: 760px; margin: 0 auto 36px; display: grid; gap: 14px; text-align: center; font-size: 16px; line-height: 1.8; color: var(--muted); }
@@ -113,7 +121,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-lit span { color: rgba(255, 255, 255, 0.18); transition: color 0.3s; }
 .lx-lit span.on { color: #fff; }
 .lx-points { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; }
-.lx-points > li { padding: 22px; border-radius: 22px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); }
+.lx-points > li { padding: 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.045); }
 .lx-points .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 14px; color: var(--t); background: color-mix(in srgb, var(--t) 12%, transparent); }
 .lx-tone-a { --t: var(--a); }
 .lx-tone-b { --t: var(--b); }
@@ -123,7 +131,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx .gs-compare + .gs-personas, .lx .gs-personas + .lx-points, .lx .gs-compare + .lx-points { margin-top: 16px; }
 .lx-quote {
   max-width: 760px; margin: 40px auto 0; padding: 22px 26px; border-radius: 20px; text-align: center;
-  border: 1px solid color-mix(in srgb, var(--a) 30%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--a) 12%, transparent), transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--a) 12%, transparent), transparent);
   font-size: 17px; line-height: 1.6; font-weight: 600; font-style: italic; color: #fff;
 }
 .lx .gs-flow { margin-bottom: 24px; justify-content: center; }
@@ -135,14 +143,14 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-fs { grid-row: 1; }
 .lx-fs article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.25; transition: opacity 0.5s; }
 .lx-fs article.on { opacity: 1; }
-.lx-fs small { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.16em; color: var(--a); }
+.lx-fs small { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--label); letter-spacing: 0.16em; color: var(--a); }
 .lx-fs small svg { width: 16px; height: 16px; }
-.lx-fs h3 { margin: 10px 0 14px; font-family: var(--epic); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; color: #fff; text-transform: uppercase; }
+.lx-fs h3 { margin: 18px 0 14px; font-family: var(--epic); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; color: #fff; text-transform: uppercase; }
 .lx-fs p { max-width: 520px; font-size: 16px; line-height: 1.8; }
 .lx .lx-mini { display: none; }
 .lx-dots { display: none; }
 .lx-pin { grid-row: 1; grid-column: 2; position: sticky; top: max(var(--top), calc(50vh - 300px)); height: 610px; display: grid; place-items: center; }
-.lx-dev-browser .lx-pin, .lx-dev-phone-wide .lx-pin { top: max(var(--top), calc(50vh - 220px)); height: 440px; }
+.lx-dev-browser .lx-pin, .lx-dev-phone-wide .lx-pin { top: max(var(--top), calc(50vh - 220px)); align-self: start; height: auto; min-height: 440px; }
 .lx-device { position: relative; }
 .lx-screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0d1024; }
 .lx-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity 0.6s; }
@@ -181,12 +189,19 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-gtabs button[aria-selected="true"] { background: var(--a); border-color: var(--a); color: #0b0d18; }
 .lx-loop-wrap[hidden], .lx-few[hidden] { display: none; }
-.lx-loop { position: relative; perspective: 1400px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* Clipped only sideways, where the cards slide off, so the front card's glow isn't cut top and bottom. */
+.lx-loop { position: relative; perspective: 1400px; overflow: hidden; overflow: clip visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .lx-loop figure {
   position: absolute; left: 50%; top: 10px; width: var(--cw); margin-left: calc(var(--cw) / -2); cursor: pointer;
   transition: transform 0.7s var(--ease), opacity 0.7s, filter 0.7s;
 }
 .lx-loop img, .lx-few img { width: 100%; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--border); box-shadow: 0 30px 60px -20px #000; }
+.lx-loop img { transition: border-color 0.7s, box-shadow 0.7s; }
+/* The screenshot in front: an accent outline and glow. */
+.lx-loop figure.on img {
+  border-color: color-mix(in srgb, var(--a) 80%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--a) 55%, transparent), 0 0 48px -6px color-mix(in srgb, var(--a) 60%, transparent), 0 30px 60px -20px #000;
+}
 .lx-o-portrait img { aspect-ratio: 9 / 19.5; }
 .lx-o-landscape img { aspect-ratio: 16 / 9; border-radius: 14px; }
 .lx-o-landscape-phone img { aspect-ratio: 19.5 / 9; border-radius: 18px; }
@@ -196,7 +211,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-fnav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .lx-fnav button:hover { border-color: var(--a); } }
 .lx-fnav p { min-width: 0; flex: 0 1 360px; text-align: center; }
-.lx-fnav b { display: block; font: 500 11px var(--mono); letter-spacing: 0.14em; color: var(--a); }
+.lx-fnav b { display: block; font: 500 11px var(--label); letter-spacing: 0.14em; color: var(--a); }
 .lx-fnav span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
 .lx-few { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .lx-few figure { cursor: pointer; }
@@ -206,33 +221,37 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 
 /* ── Pipelines: numbered cards; on phones a connected line ── */
 .lx-hd + .lx-pipe { margin-top: 0; }
-.lx-pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; counter-reset: lx-st; }
-.lx-pipe article {
-  position: relative; padding: 24px; border-radius: 22px; border: 1px solid var(--border);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), var(--card);
+.lx-pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.lx-pipe article { position: relative; padding: 22px 26px 26px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); }
+/* A step reads like a sequence: a big number, a rule running on to the next, and the step's icon. */
+.lx-step { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--a); }
+.lx-step b {
+  font: 800 44px/1 Montserrat, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--a) 78%, #fff);
 }
-.lx-pipe article::before { counter-increment: lx-st; content: counter(lx-st, decimal-leading-zero); position: absolute; right: 20px; top: 20px; font: 500 11px var(--mono); color: rgba(255, 255, 255, 0.35); }
-.lx-pipe .lx-ic { width: 42px; height: 42px; padding: 10px; border-radius: 50%; color: #0b0d18; background: linear-gradient(135deg, var(--a), var(--b)); }
-.lx-pipe .lx-ic b { font: 700 12px var(--mono); }
-.lx-pipe h3 { margin: 16px 0 8px; padding-right: 26px; font-size: 16px; font-weight: 700; color: #fff; }
+.lx-step i { flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--a) 55%, transparent), color-mix(in srgb, var(--a) 6%, transparent)); }
+.lx-step svg { flex: none; width: 20px; height: 20px; }
+.lx-pipe h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; color: #fff; }
 .lx-pipe p { font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 
 /* ═════ Tech stack: real logos, and what each one does ═════ */
 .lx-glance { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
 .lx-glance li {
   display: grid; justify-items: center; align-content: start; gap: 10px; padding: 18px 8px 14px; border-radius: 20px; text-align: center;
-  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); transition: border-color 0.3s, translate 0.4s var(--ease);
+  background: rgba(255, 255, 255, 0.045); transition: background 0.3s, translate 0.4s var(--ease);
 }
 .lx-glance span, .lx-tiles span { font-size: 12px; font-weight: 600; line-height: 1.3; color: #fff; overflow-wrap: anywhere; }
-@media (hover: hover) { .lx-glance li:hover, .lx-tiles li:hover { border-color: color-mix(in srgb, var(--a) 50%, transparent); } }
+@media (hover: hover) { .lx-glance li:hover, .lx-tiles li:hover { background: color-mix(in srgb, var(--a) 12%, transparent); } }
 .lx-logo {
   display: grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 12px; border-radius: 15px; background: #f5f6fb;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.7);
 }
 .lx-logo svg, .lx-logo img { width: 100%; height: 100%; }
 .lx-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* An odd group out at the end takes the full width rather than sitting alone in half of it. */
+.lx-stack > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lx-grp {
-  position: relative; overflow: hidden; padding: 24px; border-radius: 26px; border: 1px solid var(--border);
+  position: relative; overflow: hidden; padding: 24px; border-radius: 26px;
   background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent), transparent 55%), var(--card);
 }
 .lx-grp::after {
@@ -242,9 +261,9 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-grp header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 6px; border-bottom: 1px dashed var(--line); }
 .lx-grp header > div { min-width: 0; }
 .lx-grp header .lx-ic { width: 46px; height: 46px; padding: 11px; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
-.lx-grp header small { display: block; font: 500 10.5px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.lx-grp header small { display: block; font: 500 10.5px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
 .lx-grp header h3 { font-family: var(--epic); font-weight: 400; font-size: 21px; line-height: 1.1; color: #fff; text-transform: uppercase; }
-.lx-grp header > b { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font: 500 11px var(--mono); color: rgba(255, 255, 255, 0.6); }
+.lx-grp header > b { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font: 500 11px var(--label); color: rgba(255, 255, 255, 0.6); }
 .lx-tools > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 0; }
 .lx-tools > li + li { border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .lx-tools .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
@@ -255,11 +274,15 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-tools-compact > li { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
 .lx-tools-compact > li + li { border-top: 0; }
 .lx-tools-compact .lx-logo { width: 36px; height: 36px; padding: 8px; border-radius: 11px; }
-.lx-tools-compact h4 { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.lx-tools-compact h4 { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
 .lx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+/* Balanced rows (ToolTiles sets the tile width --tw and breaks the rows): each row centred, no lone last tile. */
+.lx-tiles.fit { display: flex; flex-wrap: wrap; justify-content: center; }
+.lx-tiles.fit li { width: var(--tw); }
+.lx-tiles.fit .lx-br { flex-basis: 100%; width: auto; height: 0; margin-bottom: -10px; padding: 0; border: 0; background: none; }
 .lx-tiles li {
   display: grid; justify-items: center; align-content: start; gap: 10px; padding: 16px 8px 12px; border-radius: 18px; text-align: center;
-  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); transition: border-color 0.3s;
+  background: rgba(255, 255, 255, 0.045); transition: background 0.3s;
 }
 .lx-counts + .lx-tiles, .lx-tiles + .lx-wins, .lx-tiles + .lx-learn { margin-top: 40px; }
 
@@ -273,7 +296,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-tabs button .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 13px; color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); transition: background 0.3s, color 0.3s; }
 .lx-tabs button > span:not(.lx-ic) { min-width: 0; }
-.lx-tabs button small { display: block; font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.lx-tabs button small { display: block; font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
 .lx-tabs button b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: rgba(255, 255, 255, 0.75); }
 .lx-tabbar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--a), var(--b)); transform: scaleX(0); transform-origin: left; }
 .lx-tabs button[aria-selected="true"] .lx-tabbar { animation: lx-fill var(--dwell, 7s) linear forwards; }
@@ -289,8 +312,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), visibility 0s 0.5s;
 }
 .lx-case.on { opacity: 1; visibility: visible; translate: none; transition: opacity 0.5s var(--ease), translate 0.5s var(--ease); }
-.lx-half { position: relative; padding: 26px 28px; border-radius: 24px; border: 1px solid var(--border); }
-.lx-half small { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.lx-half { position: relative; padding: 26px 28px; border-radius: 24px; }
+.lx-half small { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px var(--label); letter-spacing: 0.18em; text-transform: uppercase; }
 .lx-half small svg { width: 16px; height: 16px; }
 .lx-half p { margin-top: 10px; font-size: 16px; line-height: 1.75; color: #fff; }
 .lx-half-p { background: linear-gradient(160deg, color-mix(in srgb, var(--b) 13%, transparent), transparent 70%), var(--card); }
@@ -301,30 +324,38 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-join .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #0b0d18; background: linear-gradient(135deg, var(--b), var(--a)); box-shadow: 0 0 0 6px #05060d; }
 .lx-win {
   display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 14px 18px; border-radius: 16px;
-  border: 1px dashed color-mix(in srgb, var(--g) 45%, transparent); background: color-mix(in srgb, var(--g) 6%, transparent);
+  background: color-mix(in srgb, var(--g) 9%, transparent);
   font-size: 14px; font-weight: 600; color: #fff;
 }
 .lx-win svg { flex: none; width: 20px; height: 20px; color: var(--g); }
 
 /* ═════ Results ═════ */
 .lx-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 18px; text-align: center; }
+.lx-counts > div { container-type: inline-size; }
 .lx-counts b {
-  display: block; white-space: nowrap; font-family: var(--epic); font-weight: 400; font-size: clamp(40px, 5.6vw, 72px); line-height: 1;
+  /* As big as the clamp allows, but never wider than its column (--len letters):
+     gradient text only paints inside its box, so an overflowing value lost its end. */
+  display: block; white-space: nowrap; font-family: var(--epic); font-weight: 400; line-height: 1;
+  font-size: min(clamp(40px, 5.6vw, 72px), calc(100cqi / (var(--len, 3) * 0.8)));
   background: linear-gradient(135deg, #fff, var(--a)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lx-counts span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.lx-counts .lx-lic { --fig: clamp(40px, 5.6vw, 72px); }
+/* The logo stands in for a figure: as tall as the figures' letters (about 3/4 of their line). */
+.lx-counts .lx-lic .lx-lic-logo { width: auto; max-width: 100%; height: calc(var(--fig) * 0.76); margin: calc(var(--fig) * 0.12) auto; }
+.lx-counts .lx-lic strong { font-weight: 700; color: #fff; }
 .lx-wins { margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .lx-hd + .lx-wins { margin-top: 0; }
-.lx-wins li { padding: 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); font-size: 14px; line-height: 1.7; }
+.lx-wins li { padding: 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.045); font-size: 14px; line-height: 1.7; }
 .lx-wins .lx-ic { display: grid; width: 28px; height: 28px; padding: 6px; margin-bottom: 12px; border-radius: 50%; color: #0b0d18; background: var(--g); }
 .lx-learn { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .lx-learn blockquote {
-  padding: 22px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--a) 30%, transparent);
+  padding: 22px; border-radius: 20px;
   background: linear-gradient(160deg, color-mix(in srgb, var(--a) 12%, transparent), transparent);
   font-size: 15px; line-height: 1.65; font-weight: 600; color: #fff;
 }
-.lx-learn blockquote small { display: block; margin-bottom: 8px; font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--a); }
-.lx-credits { display: flex; gap: 12px; margin-top: 28px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); font-size: 13px; line-height: 1.7; color: var(--muted); }
+.lx-learn blockquote small { display: block; margin-bottom: 8px; font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--a); }
+.lx-credits { display: flex; gap: 12px; margin-top: 28px; padding: 18px 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.045); font-size: 13px; line-height: 1.7; color: var(--muted); }
 .lx-credits > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--a); }
 .lx-credits b { color: #fff; }
 .gs-page.lx > .gs-pager, .gs-page.lx > nav:not(.lx-pill), .gs-page.lx > section:not(.lx-sec) { margin-top: clamp(80px, 11vw, 130px); }
@@ -347,7 +378,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-fs::-webkit-scrollbar { display: none; }
   .lx-fs article {
     flex: none; width: min(80vw, 330px); min-height: 0; opacity: 1; justify-content: flex-start; scroll-snap-align: center;
-    padding: 12px 12px 20px; border-radius: 26px; border: 1px solid var(--border);
+    padding: 12px 12px 20px; border-radius: 26px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01)), var(--card);
   }
   .lx-dev-browser .lx-fs article, .lx-dev-phone-wide .lx-fs article { width: min(86vw, 420px); }
@@ -355,7 +386,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx .lx-dev-browser .lx-mini { height: auto; aspect-ratio: 16 / 9; }
   .lx .lx-dev-phone-wide .lx-mini { height: auto; aspect-ratio: 19.5 / 9; }
   .lx-fs small, .lx-fs h3, .lx-fs p { padding: 0 8px; }
-  .lx-fs h3 { margin: 6px 0 8px; font-size: 22px; }
+  .lx-fs h3 { margin: 14px 0 10px; font-size: 22px; line-height: 1.1; }
   .lx-fs p { font-size: 14.5px; line-height: 1.7; }
   .lx-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 12px; }
   .lx-dots button { display: grid; place-items: center; width: 22px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -369,13 +400,21 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
     background: var(--a); transform: scaleX(0); transform-origin: left; animation: lx-fill var(--dwell, 7s) linear forwards;
   }
   .lx-story.hold .lx-dots button.on::after { animation-play-state: paused; }
-  .lx-pipe { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .lx-pipe article { padding: 0 0 26px 60px; border: 0; border-radius: 0; background: none; }
-  .lx-pipe article::before { right: 0; top: 4px; }
-  .lx-pipe article::after { content: ''; position: absolute; left: 20px; top: 50px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(color-mix(in srgb, var(--a) 70%, transparent), transparent); }
-  .lx-pipe article:last-child::after { display: none; }
-  .lx-pipe .lx-ic { position: absolute; left: 0; top: 0; }
-  .lx-pipe h3 { margin: 9px 0 6px; padding-right: 30px; }
+  /* Steps and points stack as you scroll: each card sticks under the header and
+     the next one slides up over it, while the covered one sinks back and dims
+     (--cover, from lib/scripts/stack-cards.ts). Scrolling back up lifts them off. */
+  .lx-pipe, .lx-points { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lx-pipe article, .lx-points > li {
+    position: sticky; top: calc(var(--top) + var(--i, 0) * 12px);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)), #0b0e1e;
+    box-shadow: 0 -16px 32px -20px rgba(0, 0, 0, 0.9);
+    scale: calc(1 - var(--cover, 0) * 0.05); filter: brightness(calc(1 - var(--cover, 0) * 0.4)); transform-origin: 50% 0;
+  }
+  .lx-pipe article { padding: 18px 20px 22px; }
+  .lx-step { margin-bottom: 12px; }
+  .lx-step b { font-size: 36px; }
+  .lx-points > li { padding: 20px; }
   .lx-stack { grid-template-columns: minmax(0, 1fr); }
   /* Challenges: the tabs become a row of pills above the panel */
   .lx-chal { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -402,7 +441,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-intro h1 { font-size: min(clamp(44px, 15vw, 76px), calc(100cqi / (var(--gs-word, 1) * 0.82))); }
   .lx-intro > p { font-size: 16px; }
   .lx-cta { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
-  .lx-facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 30px; border-radius: 20px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); }
+  .lx-facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 30px; border-radius: 20px; background: rgba(255, 255, 255, 0.045); }
   .lx-facts > div { grid-template-columns: 36px minmax(0, 1fr); border: 0; border-radius: 0; background: none; padding: 12px 14px; }
   .lx-facts > div + div { border-top: 1px solid rgba(255, 255, 255, 0.06); }
   .lx-facts .lx-ic { width: 36px; height: 36px; padding: 9px; }
@@ -410,8 +449,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-hd p { font-size: 15px; }
   .lx-pitch { text-align: left; font-size: 15px; }
   .lx-lit { font-size: 19px; text-align: left; }
-  .lx-points { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 36px; }
-  .lx-points > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  .lx-points { margin-top: 36px; }
+  .lx-points > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
   .lx-points .lx-ic { grid-row: span 2; }
   .lx-points h3 { margin: 2px 0 6px; }
   .lx-points p { font-size: 14px; }
@@ -423,6 +462,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-glance .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
   .lx-glance span, .lx-tiles span { font-size: 11px; }
   .lx-tiles { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+  .lx-tiles.fit .lx-br { margin-bottom: -8px; }
   .lx-tiles .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
   .lx-grp { padding: 18px; border-radius: 22px; }
   .lx-grp header { gap: 12px; padding-bottom: 14px; }
@@ -436,11 +476,13 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-half { padding: 20px; border-radius: 20px; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
-  .lx-counts b { font-size: clamp(36px, 12vw, 52px); }
+  .lx-counts b { font-size: min(clamp(36px, 12vw, 52px), calc(100cqi / (var(--len, 3) * 0.8))); }
+  .lx-counts .lx-lic { --fig: clamp(36px, 12vw, 52px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .lx .lx-rv { opacity: 1; translate: none; }
+  .lx-pipe article, .lx-points > li { position: relative; top: auto; scale: none; filter: none; }
   .lx-lit span { color: #fff; }
   .lx-dots button.on::after { transform: none; }
 }

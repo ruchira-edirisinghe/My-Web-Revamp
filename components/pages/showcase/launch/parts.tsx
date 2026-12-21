@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import TechLogo, { brandKey } from '../TechLogo';
 import type { Item, Metric, StackGroup } from '../types';
+import { LicenceLogo, licenceOf } from './Licence';
 
 /*
  * The static building blocks of the project pages. The parts that move on
@@ -47,8 +48,8 @@ export function Story({ paragraphs }: { paragraphs: string[] }) {
 export function Points({ items, tone = 'b' }: { items: Item[]; tone?: 'a' | 'b' }) {
   return (
     <ul className={`lx-points lx-tone-${tone}`}>
-      {items.map((it) => (
-        <li className="lx-rv" key={it.title}>
+      {items.map((it, i) => (
+        <li className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
           <span className="lx-ic"><Icon name={it.icon ?? 'Sparkles'} /></span>
           <h3>{it.title}</h3>
           <p>{it.text}</p>
@@ -59,12 +60,21 @@ export function Points({ items, tone = 'b' }: { items: Item[]; tone?: 'a' | 'b' 
 }
 
 /** Numbered cards in a grid; on phones a connected line, one step under the other. */
+/** A step's head: its number, a rule running across the card, and its icon at the end. */
+export function StepHead({ n, icon }: { n: number; icon?: IconName }) {
+  return (
+    <div className="lx-step" aria-hidden="true">
+      <b>{String(n).padStart(2, '0')}</b><i />{icon && <Icon name={icon} />}
+    </div>
+  );
+}
+
 export function Pipeline({ items }: { items: Item[] }) {
   return (
     <div className="lx-pipe">
       {items.map((it, i) => (
-        <article className="lx-rv" key={it.title}>
-          <span className="lx-ic">{it.icon ? <Icon name={it.icon} /> : <b>{String(i + 1).padStart(2, '0')}</b>}</span>
+        <article className="lx-rv" key={it.title} style={{ '--i': i } as CSSProperties}>
+          <StepHead n={i + 1} icon={it.icon} />
           <h3>{it.title}</h3>
           <p>{it.text}</p>
         </article>
@@ -98,7 +108,15 @@ export function Counts({ items }: { items: Metric[] }) {
   return (
     <div className="lx-counts">
       {items.map((m) => (
-        <div className="lx-rv" key={m.label}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
+        /licen[cs]e/i.test(m.label) && licenceOf(m.value) ? (
+          // A licence shows its logo where the figure goes, and its name joins the label.
+          <div className="lx-rv lx-lic" key={m.label}>
+            <LicenceLogo text={m.value} tight /><span><strong>{m.value}</strong> {m.label}</span>
+          </div>
+        ) : (
+          // --len lets the CSS shrink a long value ("10,000+") to fit its column instead of cutting it.
+          <div className="lx-rv" key={m.label} style={{ '--len': Math.max(3, m.value.length) } as CSSProperties}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
+        )
       ))}
     </div>
   );
@@ -171,7 +189,7 @@ export function StackBoard({ groups }: { groups: StackGroup[] }) {
                 {g.items.map((it) => (
                   <li key={itemName(it)}>
                     <LogoTile name={itemName(it)} />
-                    <div><h4>{itemName(it)}</h4>{itemUse(it) && <p>{itemUse(it)}</p>}</div>
+                    <div><h4>{camelBreaks(itemName(it))}</h4>{itemUse(it) && <p>{itemUse(it)}</p>}</div>
                   </li>
                 ))}
               </ul>
@@ -183,11 +201,10 @@ export function StackBoard({ groups }: { groups: StackGroup[] }) {
   );
 }
 
-/** A flat list of tools (games): logo tiles with their names. */
-export function ToolTiles({ names }: { names: string[] }) {
-  return (
-    <ul className="lx-tiles">
-      {names.map((n) => <li className="lx-rv" key={n}><LogoTile name={n} /><span>{n}</span></li>)}
-    </ul>
-  );
+/** Lets a long camel-case name (InputMethodService) wrap where its words join, not mid-word. */
+function camelBreaks(name: string) {
+  const parts = name.split(/(?<=[a-z])(?=[A-Z])/);
+  return parts.length < 2 ? name : parts.map((w, i) => <Fragment key={i}>{i > 0 && <wbr />}{w}</Fragment>);
 }
+
+export { default as ToolTiles } from './ToolTiles';

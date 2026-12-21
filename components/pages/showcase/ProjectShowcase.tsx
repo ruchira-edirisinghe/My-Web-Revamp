@@ -26,13 +26,12 @@ import ChallengeTabs from './launch/ChallengeTabs';
 
 const shotCount = (groups: ShotGroup[]) => groups.reduce((n, g) => n + g.shots.length, 0);
 
-/** The device the features are shown on, from the shape of the main screenshots. */
-const deviceFor = (groups: ShotGroup[]): Device => {
-  const portrait = groups.find((g) => g.orientation === 'portrait');
-  return portrait && groups[0].orientation === 'portrait' ? 'phone' : 'browser';
-};
-/** The screens the feature story steps through: the first group's (the one the device matches). */
-const storyShots = (groups: ShotGroup[]) => groups[0]?.shots ?? [];
+/** The set the key features are shown with: the one marked `story`, or the first. */
+const storyGroup = (groups: ShotGroup[]) => groups.find((g) => g.story) ?? groups[0];
+/** The device the features are shown on, from the shape of that set's screenshots. */
+const deviceFor = (groups: ShotGroup[]): Device => (storyGroup(groups)?.orientation === 'portrait' ? 'phone' : 'browser');
+/** The screens the feature story steps through. */
+const storyShots = (groups: ShotGroup[]) => storyGroup(groups)?.shots ?? [];
 
 /* ── The three templates: what each kind of project shows, in order ──────── */
 
