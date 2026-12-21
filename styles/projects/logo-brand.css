@@ -257,7 +257,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb-swatch dl { margin: 0; padding: 12px 16px 14px; display: grid; gap: 4px; }
 .lb-swatch dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
 .lb-swatch dt { font-weight: 800; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.45); }
-.lb-swatch dd { margin: 0; font-family: ui-monospace, 'Consolas', monospace; color: #fff; }
+.lb-swatch dd { margin: 0; font-family: 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
 
 /* ── 06 Type ── */
 .lb-type { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -519,7 +519,7 @@ body:has(.lb) { overflow-x: clip; }
 .ap-member::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 45%, transparent 60%); }
 .ap-member-mark { position: absolute !important; right: -6cqi; bottom: -8cqi; width: 34cqi !important; height: 34cqi !important; opacity: 0.3; }
 .ap-chip { display: block; width: 9cqi; height: 7cqi; border-radius: 1.2cqi; background: linear-gradient(135deg, #f2d27a, #b48a2e); margin: 8cqi 0 4cqi; }
-.ap-member-no { display: block; font: 600 3cqi/1 ui-monospace, 'Consolas', monospace; letter-spacing: 0.1em; color: var(--pi); }
+.ap-member-no { display: block; font: 600 3cqi/1 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--pi); }
 .ap-member b { position: absolute; left: 4cqi; top: 4cqi; font-family: var(--fd); font-size: 3.4cqi; color: var(--pi); }
 
 /* Garments and objects drawn in SVG, with the logo laid on top */

@@ -32,7 +32,7 @@ body:has(.gs-page) footer {
   --gs-stub: linear-gradient(165deg, #0f1222 0%, #090b16 60%, #070812 100%);
   --gs-perf: rgba(255, 255, 255, 0.17);
   --gs-notch: 18px;
-  --gs-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --gs-label: 'Montserrat', sans-serif;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -72,7 +72,7 @@ body:has(.gs-page) footer {
   border: 1px dashed color-mix(in srgb, var(--gs-a) 60%, transparent);
   border-radius: 6px;
   background: color-mix(in srgb, var(--gs-a) 8%, transparent);
-  font: 500 11px var(--gs-mono);
+  font: 500 11px var(--gs-label);
   letter-spacing: 0.12em;
   color: var(--gs-a);
 }
@@ -157,7 +157,7 @@ body:has(.gs-page) footer {
 .gs-shot .ui-card-label::before {
   content: counter(gs-shot, decimal-leading-zero);
   flex: none;
-  font: 500 10.5px/1.55 var(--gs-mono);
+  font: 500 10.5px/1.55 var(--gs-label);
   color: var(--gs-a);
 }
 .gs-gallery-landscape .gs-shot .ui-card-label { margin-top: 0; }
@@ -179,7 +179,7 @@ body:has(.gs-page) footer {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 16px; padding-bottom: 12px;
   border-bottom: 1px dashed var(--gs-perf);
-  font: 500 11px var(--gs-mono);
+  font: 500 11px var(--gs-label);
   letter-spacing: 0.14em;
   color: var(--gs-a);
 }
@@ -209,7 +209,7 @@ body:has(.gs-page) footer {
 .gs-role li::before, .gs-learned li::before {
   content: counter(gs-li, decimal-leading-zero);
   position: absolute; left: 0; top: 15px;
-  font: 500 11px/1.6 var(--gs-mono);
+  font: 500 11px/1.6 var(--gs-label);
   letter-spacing: 0.08em;
   color: var(--gs-a);
 }
@@ -246,7 +246,7 @@ body:has(.gs-page) footer {
 .gs-problem, .gs-solution { font-size: 14px; line-height: 1.7; }
 .gs-problem b, .gs-solution b {
   display: block;
-  font: 500 10px var(--gs-mono);
+  font: 500 10px var(--gs-label);
   letter-spacing: 0.2em; text-transform: uppercase;
   margin-bottom: 8px;
 }
@@ -303,7 +303,7 @@ body:has(.gs-page) footer {
 .gs-page .gs-section > * + * { margin-top: 18px; }
 .gs-page .gs-section > .gs-h2 + *, .gs-page .gs-section > .gs-lede + * { margin-top: 0; }
 .gs-h3 {
-  font: 500 12px var(--gs-mono);
+  font: 500 12px var(--gs-label);
   letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--gs-muted);
   margin: 30px 0 12px !important;
@@ -332,7 +332,7 @@ body:has(.gs-page) footer {
   display: block;
   padding-bottom: 12px;
   border-bottom: 1px dashed var(--gs-perf);
-  font: 500 11px var(--gs-mono);
+  font: 500 11px var(--gs-label);
   letter-spacing: 0.2em; text-transform: uppercase;
 }
 .gs-before > b { color: #ff8fa3; }
@@ -359,7 +359,7 @@ body:has(.gs-page) footer {
   background: color-mix(in srgb, var(--gs-a) 14%, transparent);
 }
 .gs-persona h3 { font-size: 15px; color: #fff; }
-.gs-persona-role { font: 500 10.5px var(--gs-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gs-muted); margin-top: 4px; }
+.gs-persona-role { font: 500 10.5px var(--gs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gs-muted); margin-top: 4px; }
 .gs-persona-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .gs-persona-traits span {
   padding: 4px 10px; border-radius: 999px;
@@ -424,7 +424,7 @@ body:has(.gs-page) footer {
 .gs-ds-chip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .gs-ds-chip span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; transition: opacity 0.25s ease; }
 .gs-ds-chip-name { font-size: 13px; font-weight: 700; }
-.gs-ds-chip-hex { font: 600 11px ui-monospace, SFMono-Regular, Consolas, monospace; opacity: 0.8; }
+.gs-ds-chip-hex { font: 600 11px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; opacity: 0.8; }
 .gs-ds-chip:not(.on) span { opacity: 0; }
 .gs-ds-chip:not(.on):hover .gs-ds-chip-hex { opacity: 0.85; }
 
@@ -454,7 +454,7 @@ body:has(.gs-page) footer {
 }
 .gs-ds-value:hover { border-color: var(--gs-a); background: rgba(255, 255, 255, 0.05); }
 .gs-ds-value small { font-size: 10px; letter-spacing: 0.16em; color: var(--gs-muted); }
-.gs-ds-value code { font: 600 13px ui-monospace, SFMono-Regular, Consolas, monospace; color: #fff; }
+.gs-ds-value code { font: 600 13px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
 .gs-ds-value i { font-style: normal; color: var(--gs-muted); }
 /* Contrast: one quiet line - the colour on white and on black, each with its grade. */
 .gs-ds-contrast { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -568,7 +568,7 @@ body:has(.gs-page) footer {
 .gs-ds-sample:focus { border-bottom-color: var(--gs-a); }
 .gs-ds-type-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 .gs-ds-range { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; font-size: 12px; color: var(--gs-muted); }
-.gs-ds-range b { color: #fff; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.gs-ds-range b { color: #fff; font-family: 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; }
 .gs-ds-range input { flex: 1; accent-color: var(--gs-a); }
 .gs-ds-live-region { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0 !important; }
 
@@ -612,7 +612,7 @@ body:has(.gs-page) footer {
 .gs-tab {
   padding: 8px 16px;
   border: 0; border-radius: 8px;
-  font: 500 11.5px var(--gs-mono);
+  font: 500 11.5px var(--gs-label);
   letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--gs-muted);
   background: transparent;
@@ -640,7 +640,7 @@ body:has(.gs-page) footer {
 .gs-metric-label {
   margin-top: 12px; padding-top: 12px;
   border-top: 1px dashed var(--gs-perf);
-  font: 500 10.5px/1.6 var(--gs-mono);
+  font: 500 10.5px/1.6 var(--gs-label);
   letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--gs-muted);
 }
@@ -656,7 +656,7 @@ body:has(.gs-page) footer {
 .gs-stack-group h3 {
   margin-bottom: 14px; padding-bottom: 12px;
   border-bottom: 1px dashed var(--gs-perf);
-  font: 500 11px var(--gs-mono);
+  font: 500 11px var(--gs-label);
   letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--gs-muted);
 }
@@ -676,7 +676,7 @@ body:has(.gs-page) footer {
   font-size: clamp(26px, 3vw, 38px); font-weight: 400; line-height: 1;
   color: #fff;
 }
-.gs-nu-head p { font: 500 11px var(--gs-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
+.gs-nu-head p { font: 500 11px var(--gs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
 .gs-nu-head p b { font-size: 15px; font-weight: 700; color: var(--gs-a); letter-spacing: 0.04em; }
 
 .gs-nu-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; }
@@ -723,7 +723,7 @@ body:has(.gs-page) footer {
 .gs-nu-next small {
   display: inline-flex; align-items: center; gap: 8px; width: fit-content;
   padding: 5px 10px 5px 9px; border-radius: 6px;
-  font: 600 10.5px var(--gs-mono); letter-spacing: 0.18em; text-transform: uppercase;
+  font: 600 10.5px var(--gs-label); letter-spacing: 0.18em; text-transform: uppercase;
   color: #0a0b14; background: var(--nu-a);
 }
 .gs-nu-next small i { width: 6px; height: 6px; border-radius: 50%; background: #0a0b14; animation: gsNuPulse 1.8s ease-in-out infinite; }
@@ -756,7 +756,7 @@ body:has(.gs-page) footer {
 .gs-nu-prev-media { position: relative; flex: 1; min-height: 150px; overflow: hidden; }
 .gs-nu-prev-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) brightness(0.8); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease; }
 .gs-nu-prev-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-top: 2px dashed var(--gs-perf); }
-.gs-nu-prev small { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px var(--gs-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
+.gs-nu-prev small { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px var(--gs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
 .gs-nu-prev small svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
 .gs-nu-prev b { font-size: 18px; font-weight: 800; line-height: 1.2; }
 .gs-nu-prev:hover { transform: translateY(-4px); border-color: var(--nu-a); }

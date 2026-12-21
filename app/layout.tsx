@@ -13,10 +13,10 @@ import { SITE_URL } from '@/lib/site';
 // Union of every Google-Fonts family used across the original site, loaded once
 // site-wide. Faithful to the originals (which loaded subsets per page) while
 // keeping head management in one place.
-// The four faces at the end (Bungee, Fredoka, JetBrains Mono, Rubik) are the
+// The three faces at the end (Bungee, Fredoka, Rubik) are the
 // ones the .cs-ff-* type-specimen utilities in projects.css name. They were
 // never in this list, so eight case studies rendered a specimen labelled
-// "JetBrains Mono" or "Bungee" in the fallback face instead - the one place on
+// "Bungee" in the fallback face instead - the one place on
 // the site where showing the wrong font is a factual error rather than a
 // nitpick. Baloo 2 / Nunito / Nunito Sans are Whack-A-Mole's own three faces,
 // for the same reason. Marcellus SC came out: it was never applied to an
@@ -38,7 +38,6 @@ const GOOGLE_FONTS_HREF =
     'family=Nunito+Sans:wght@600;700;800',
     'family=Bungee',
     'family=Fredoka:wght@400;600',
-    'family=JetBrains+Mono:wght@400;500;700',
     'family=Rubik:wght@400;500;700',
   ].join('&') +
   '&display=swap';

@@ -10,7 +10,7 @@
   --a: var(--gs-a); --b: var(--gs-b); --g: #6dff8a;
   --card: #0a0c1b; --border: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.14);
   --muted: rgba(255, 255, 255, 0.62);
-  --mono: var(--gs-mono);
+  --label: var(--gs-label);
   --epic: 'Epic Pro', Montserrat, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gut: 24px;
@@ -102,7 +102,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 /* A licence shows its logo in plain white, with no tile behind it. */
 .lx-facts .lx-ic.lx-ic-lic { padding: 0; background: none; }
 .lx-lic-logo { display: block; width: 100%; height: 100%; fill: #fff; }
-.lx-facts dt { font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.lx-facts dt { font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .lx-facts dd { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
 
 /* ═════ Sections ═════ */
@@ -110,10 +110,10 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
    reach the shared fade-in threshold, so they skip it; their parts reveal on their own. */
 .gs-page .cs-section.lx-sec { margin-bottom: 0; padding-top: clamp(80px, 11vw, 130px); scroll-margin-top: calc(var(--top) - 60px); opacity: 1; transform: none; transition: none; }
 .lx-hd { text-align: center; max-width: 760px; margin: 0 auto 40px; }
-.lx-hd small { font: 500 11px var(--mono); letter-spacing: 0.2em; color: var(--a); text-transform: uppercase; }
+.lx-hd small { font: 500 11px var(--label); letter-spacing: 0.2em; color: var(--a); text-transform: uppercase; }
 .lx-hd h2 { margin-top: 16px; font-family: var(--epic); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.02; color: #fff; text-transform: uppercase; }
 .lx-hd p { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--muted); }
-.lx-h3 { margin: 56px 0 0; font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); text-align: center; }
+.lx-h3 { margin: 56px 0 0; font: 500 11px var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); text-align: center; }
 
 /* Overview: the opening paragraphs, then one lit word by word */
 .lx-pitch { max-width: 760px; margin: 0 auto 36px; display: grid; gap: 14px; text-align: center; font-size: 16px; line-height: 1.8; color: var(--muted); }
@@ -143,7 +143,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-fs { grid-row: 1; }
 .lx-fs article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.25; transition: opacity 0.5s; }
 .lx-fs article.on { opacity: 1; }
-.lx-fs small { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.16em; color: var(--a); }
+.lx-fs small { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--label); letter-spacing: 0.16em; color: var(--a); }
 .lx-fs small svg { width: 16px; height: 16px; }
 .lx-fs h3 { margin: 18px 0 14px; font-family: var(--epic); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; color: #fff; text-transform: uppercase; }
 .lx-fs p { max-width: 520px; font-size: 16px; line-height: 1.8; }
@@ -211,7 +211,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-fnav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .lx-fnav button:hover { border-color: var(--a); } }
 .lx-fnav p { min-width: 0; flex: 0 1 360px; text-align: center; }
-.lx-fnav b { display: block; font: 500 11px var(--mono); letter-spacing: 0.14em; color: var(--a); }
+.lx-fnav b { display: block; font: 500 11px var(--label); letter-spacing: 0.14em; color: var(--a); }
 .lx-fnav span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
 .lx-few { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .lx-few figure { cursor: pointer; }
@@ -261,9 +261,9 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-grp header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 6px; border-bottom: 1px dashed var(--line); }
 .lx-grp header > div { min-width: 0; }
 .lx-grp header .lx-ic { width: 46px; height: 46px; padding: 11px; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
-.lx-grp header small { display: block; font: 500 10.5px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.lx-grp header small { display: block; font: 500 10.5px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
 .lx-grp header h3 { font-family: var(--epic); font-weight: 400; font-size: 21px; line-height: 1.1; color: #fff; text-transform: uppercase; }
-.lx-grp header > b { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font: 500 11px var(--mono); color: rgba(255, 255, 255, 0.6); }
+.lx-grp header > b { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font: 500 11px var(--label); color: rgba(255, 255, 255, 0.6); }
 .lx-tools > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 0; }
 .lx-tools > li + li { border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .lx-tools .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
@@ -296,7 +296,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-tabs button .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 13px; color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); transition: background 0.3s, color 0.3s; }
 .lx-tabs button > span:not(.lx-ic) { min-width: 0; }
-.lx-tabs button small { display: block; font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.lx-tabs button small { display: block; font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
 .lx-tabs button b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: rgba(255, 255, 255, 0.75); }
 .lx-tabbar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--a), var(--b)); transform: scaleX(0); transform-origin: left; }
 .lx-tabs button[aria-selected="true"] .lx-tabbar { animation: lx-fill var(--dwell, 7s) linear forwards; }
@@ -313,7 +313,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-case.on { opacity: 1; visibility: visible; translate: none; transition: opacity 0.5s var(--ease), translate 0.5s var(--ease); }
 .lx-half { position: relative; padding: 26px 28px; border-radius: 24px; border: 1px solid var(--border); }
-.lx-half small { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.lx-half small { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px var(--label); letter-spacing: 0.18em; text-transform: uppercase; }
 .lx-half small svg { width: 16px; height: 16px; }
 .lx-half p { margin-top: 10px; font-size: 16px; line-height: 1.75; color: #fff; }
 .lx-half-p { background: linear-gradient(160deg, color-mix(in srgb, var(--b) 13%, transparent), transparent 70%), var(--card); }
@@ -354,7 +354,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   background: linear-gradient(160deg, color-mix(in srgb, var(--a) 12%, transparent), transparent);
   font-size: 15px; line-height: 1.65; font-weight: 600; color: #fff;
 }
-.lx-learn blockquote small { display: block; margin-bottom: 8px; font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--a); }
+.lx-learn blockquote small { display: block; margin-bottom: 8px; font: 500 10px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--a); }
 .lx-credits { display: flex; gap: 12px; margin-top: 28px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); font-size: 13px; line-height: 1.7; color: var(--muted); }
 .lx-credits > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--a); }
 .lx-credits b { color: #fff; }

@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 .lx-pill, .lx-scrim {
   --line: rgba(255, 255, 255, 0.14);
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --label: 'Montserrat', sans-serif;
   --epic: 'Epic Pro', Montserrat, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -42,10 +42,10 @@ body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events:
 .lx-ring circle { fill: none; stroke-width: 2; }
 .lx-ring-tr { stroke: rgba(255, 255, 255, 0.14); }
 .lx-ring-fl { stroke: var(--a); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
-.lx-ring b { font: 700 13px var(--mono); color: #fff; animation: lx-roll 0.5s var(--ease); }
+.lx-ring b { font: 700 13px var(--label); color: #fff; animation: lx-roll 0.5s var(--ease); }
 .lx-now-t { display: grid; min-width: 0; line-height: 1.25; animation: lx-roll 0.5s var(--ease); }
 .lx-now-t small, .lx-now-t b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.lx-now-t small { font: 500 9px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.lx-now-t small { font: 500 9px var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .lx-now-t b { font-family: var(--epic); font-weight: 400; font-size: 15px; color: #fff; text-transform: uppercase; }
 @keyframes lx-roll { from { transform: translateY(60%); opacity: 0; } }
 .lx-go {
@@ -67,7 +67,7 @@ body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events:
   transition: opacity 0.35s var(--ease), translate 0.5s var(--ease), scale 0.5s var(--ease), visibility 0s 0.5s;
 }
 .lx-pill.open .lx-sheet { opacity: 1; visibility: visible; translate: none; scale: 1; transition: opacity 0.35s var(--ease), translate 0.5s var(--ease), scale 0.5s var(--ease); }
-.lx-sheet > small { display: block; margin: 0 4px 12px; font: 500 10px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.lx-sheet > small { display: block; margin: 0 4px 12px; font: 500 10px var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .lx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .lx-chips button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
@@ -76,7 +76,7 @@ body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events:
   transition: background 0.3s, border-color 0.3s, color 0.3s, opacity 0.4s var(--ease), translate 0.5s var(--ease);
 }
 .lx-pill.open .lx-chips button { opacity: 1; translate: none; transition-delay: 0s, 0s, 0s, calc(var(--i) * 35ms + 60ms), calc(var(--i) * 35ms + 60ms); }
-.lx-chips button i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); font: 700 10.5px var(--mono); font-style: normal; color: rgba(255, 255, 255, 0.7); }
+.lx-chips button i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); font: 700 10.5px var(--label); font-style: normal; color: rgba(255, 255, 255, 0.7); }
 .lx-chips button[aria-current="true"] { background: var(--a); border-color: var(--a); color: #0b0d18; }
 .lx-chips button[aria-current="true"] i { background: rgba(11, 13, 24, 0.2); color: #0b0d18; }
 @media (hover: hover) { .lx-chips button:hover { border-color: var(--a); } }
