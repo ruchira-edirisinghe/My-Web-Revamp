@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { titleFit } from '@/lib/css';
 import { GithubMark } from '../TechLogo';
 import type { Fact, Link } from '../types';
 
@@ -55,7 +56,10 @@ export default function LaunchHero({ cover, alt, title, kicker, tagline, facts, 
       </figure>
       <div className="lx-intro">
         <span className="lx-kick"><i aria-hidden="true" />{kicker}</span>
-        <h1>{title}</h1>
+        <h1 style={titleFit(title)}>
+          {/* Each word in its own span, so a hyphenated word never breaks at its hyphen. */}
+          {title.split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span>{w}</span></Fragment>)}
+        </h1>
         <p>{tagline}</p>
         {children && <div className="lx-cta">{children}</div>}
       </div>
