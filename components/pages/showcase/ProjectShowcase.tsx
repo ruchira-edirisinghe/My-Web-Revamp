@@ -1,154 +1,67 @@
 'use client';
-import { type ReactNode, useEffect } from 'react';
-import Link from 'next/link';
 import StandardShell from '@/components/StandardShell';
-import { cssVars } from '@/lib/css';
 import { cardSrc } from '@/lib/cardSrc';
-import { initProjects } from '@/lib/scripts/projects';
-import { initCaseStudy } from '@/lib/scripts/case-study';
-import { initStackCards } from '@/lib/scripts/stack-cards';
-import type { Challenge, DesignStudy, DevProject, Item, Metric, Project, ShotGroup, WebGame } from './types';
+import type { DesignStudy, DevProject, Item, Project, ShotGroup, WebGame } from './types';
 import { PROJECTS, projectBySlug } from './data/index';
 import DesignSystem from './DesignSystem';
-import SectionRail from './SectionRail';
 import ProjectJsonLd from '@/components/ProjectJsonLd';
-import TicketHero from './TicketHero';
-import TechLogo from './TechLogo';
 import ProjectPager from './ProjectPager';
 import { Icon } from '@/components/ui/Icon';
+import LaunchPage from './launch/LaunchPage';
+import LaunchHero, { LinkButtons } from './launch/LaunchHero';
+import { type LxSection, Counts, Lessons, Pipeline, Points, StackBoard, Story, ToolTiles, Wins } from './launch/parts';
+import FeatureStory, { type Device } from './launch/FeatureStory';
+import ShotLoop from './launch/ShotLoop';
+import ChallengeTabs from './launch/ChallengeTabs';
 
 /**
  * The project pages. Three templates, one per kind of work (see types.ts),
- * built from the same parts so the whole projects section reads as one site.
- * The lightbox, device-tab switch and section reveal are the shared
- * case-study engine's, which is why the gallery uses `.ui-card`,
- * `.device-toggle` / `.device-gallery` and `#cs-modal`.
+ * built from the same launch-page parts (launch/) so the whole projects
+ * section reads as one site: the banner first, then the story, the features
+ * beside a device, the screenshots in a loop, how it is built, the stack, the
+ * challenges and what came of it. The lightbox and section reveal are the
+ * shared case-study engine's, which is why screenshots are `.ui-card`s and
+ * the page carries `#cs-modal`.
  */
-
-/* ── Building blocks ─────────────────────────────────────────────────────── */
-
-interface Sec { id: string; title: string; lede?: string; body: ReactNode }
-
-function Cards({ items, variant = 'card' }: { items: Item[]; variant?: 'card' | 'feature' | 'pillar' | 'tech' }) {
-  return (
-    <div className={`gs-grid gs-grid-${variant}`}>
-      {items.map((it) => (
-        <div className={variant === 'tech' ? 'gs-tech-card' : `gs-${variant}`} key={it.title}>
-          {it.icon && <div className="gs-feature-icon"><Icon name={it.icon} /></div>}
-          <h3>{it.title}</h3>
-          <p>{it.text}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Steps({ items }: { items: Item[] }) {
-  return (
-    <ol className="gs-loop">
-      {items.map((s, i) => (
-        <li key={s.title}>
-          <div className="gs-loop-step">{String(i + 1).padStart(2, '0')}</div>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Bullets({ items, alt }: { items: string[]; alt?: boolean }) {
-  return (
-    <ul className={alt ? 'gs-learned' : 'gs-role'}>
-      {items.map((t) => <li key={t}>{t}</li>)}
-    </ul>
-  );
-}
-
-function Metrics({ items }: { items: Metric[] }) {
-  return (
-    <div className="gs-metrics">
-      {items.map((m) => (
-        <div className="gs-metric" key={m.label}>
-          <div className="gs-metric-value">{m.value}</div>
-          <div className="gs-metric-label">{m.label}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Challenges({ items }: { items: Challenge[] }) {
-  return (
-    <div className="gs-challenges">
-      {items.map((c) => (
-        <div className="gs-challenge" key={c.problem}>
-          <div className="gs-problem"><b>Challenge</b>{c.problem}</div>
-          <div className="gs-solution"><b>Solution</b>{c.solution}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Chips({ items }: { items: string[] }) {
-  return <div className="gs-stack">{items.map((s) => <span key={s}><TechLogo name={s} />{s}</span>)}</div>;
-}
-
-function Gallery({ groups, title }: { groups: ShotGroup[]; title: string }) {
-  const tabbed = groups.length > 1;
-  const key = (g: ShotGroup, i: number) => (g.label || `g${i}`).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  return (
-    <>
-      {tabbed && (
-        <div className="device-toggle gs-tabs" role="tablist" aria-label={`${title} views`}>
-          {groups.map((g, i) => (
-            <button key={key(g, i)} type="button" role="tab" className={`device-btn gs-tab${i === 0 ? ' active' : ''}`}
-              data-device={key(g, i)} aria-selected={i === 0 ? 'true' : 'false'}>
-              {g.label}
-            </button>
-          ))}
-        </div>
-      )}
-      {groups.map((g, i) => (
-        <div key={key(g, i)} className={`gs-gallery gs-gallery-${g.orientation}${tabbed ? ' device-gallery' : ''}`}
-          data-device={tabbed ? key(g, i) : undefined} hidden={tabbed && i > 0}>
-          {g.shots.map((s) => (
-            <figure className="ui-card gs-shot" key={s.src} data-full={s.src}>
-              <img src={cardSrc(s.src)} alt={`${title} - ${s.caption}`} loading="lazy" decoding="async" />
-              <figcaption className="ui-card-label">{s.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      ))}
-    </>
-  );
-}
 
 const shotCount = (groups: ShotGroup[]) => groups.reduce((n, g) => n + g.shots.length, 0);
 
+/** The device the features are shown on, from the shape of the main screenshots. */
+const deviceFor = (groups: ShotGroup[]): Device => {
+  const portrait = groups.find((g) => g.orientation === 'portrait');
+  return portrait && groups[0].orientation === 'portrait' ? 'phone' : 'browser';
+};
+/** The screens the feature story steps through: the first group's (the one the device matches). */
+const storyShots = (groups: ShotGroup[]) => groups[0]?.shots ?? [];
+
 /* ── The three templates: what each kind of project shows, in order ──────── */
 
-function designSections(p: DesignStudy): Sec[] {
+function designSections(p: DesignStudy): LxSection[] {
   const r = p.research;
+  const outcome: Item[] = [
+    { icon: 'TrendingUp', title: 'Outcome', text: p.outcome.summary },
+    { icon: 'Mountain', title: 'Hardest part', text: p.outcome.challenge },
+    { icon: 'Lightbulb', title: 'What I learned', text: p.outcome.learned },
+    ...(p.outcome.next ? [{ icon: 'Rocket' as const, title: 'Next steps', text: p.outcome.next }] : []),
+  ];
   return [
-    { id: 'overview', title: 'The Brief', body: (
+    { id: 'overview', nav: 'Brief', kicker: 'The brief', title: 'Why it was designed', body: (
       <>
-        <div className="gs-pitch">{p.brief.map((t, i) => <p key={i}>{t}</p>)}</div>
-        <Cards variant="pillar" items={[
-          { title: 'Problem', text: p.problem.statement },
-          { title: 'Goal', text: p.problem.goal },
-          { title: 'Audience', text: p.problem.audience },
+        <Story paragraphs={p.brief} />
+        <Points items={[
+          { icon: 'TriangleAlert', title: 'Problem', text: p.problem.statement },
+          { icon: 'Target', title: 'Goal', text: p.problem.goal },
+          { icon: 'Users', title: 'Audience', text: p.problem.audience },
         ]} />
-        {p.problem.quote && <blockquote className="gs-quote">{p.problem.quote}</blockquote>}
+        {p.problem.quote && <blockquote className="lx-quote lx-rv">{p.problem.quote}</blockquote>}
       </>
     ) },
-    { id: 'research', title: 'Research & Insights', lede: r.summary, body: (
+    { id: 'research', nav: 'Research', kicker: 'Research', title: 'What I found out', lede: r.summary, body: (
       <>
         {r.compare && (
           <div className="gs-compare">
-            <div className="gs-compare-side gs-before"><b>{r.compare.before.label}</b><Bullets items={r.compare.before.items} /></div>
-            <div className="gs-compare-side gs-after"><b>{r.compare.after.label}</b><Bullets items={r.compare.after.items} alt /></div>
+            <div className="gs-compare-side gs-before"><b>{r.compare.before.label}</b><ul className="gs-role">{r.compare.before.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
+            <div className="gs-compare-side gs-after"><b>{r.compare.after.label}</b><ul className="gs-learned">{r.compare.after.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
           </div>
         )}
         {r.personas && (
@@ -165,10 +78,10 @@ function designSections(p: DesignStudy): Sec[] {
             ))}
           </div>
         )}
-        {r.insights && <Cards variant="feature" items={r.insights} />}
+        {r.insights && <Points items={r.insights} tone="a" />}
       </>
     ) },
-    { id: 'structure', title: 'Structure & Flows', lede: p.structure.note, body: (
+    { id: 'structure', nav: 'Structure', kicker: 'Structure & flows', title: 'How it fits together', lede: p.structure.note, body: (
       <>
         {p.structure.flow && (
           <div className="gs-flow">
@@ -177,85 +90,84 @@ function designSections(p: DesignStudy): Sec[] {
             ))}
           </div>
         )}
-        <Cards items={p.structure.ia} />
+        <Pipeline items={p.structure.ia} />
       </>
     ) },
-    { id: 'system', title: 'Visual Design System', lede: p.system.summary, body: (
+    { id: 'system', nav: 'System', kicker: 'Visual design system', title: 'The look, in parts', lede: p.system.summary, body: (
       <>
         <DesignSystem system={p.system} title={p.title} />
-        {p.system.notes && <Cards items={p.system.notes} />}
+        {p.system.notes && <Points items={p.system.notes} tone="a" />}
       </>
     ) },
-    { id: 'screens', title: 'Key Screens', lede: `${shotCount(p.screens)} high-fidelity screens from the final design. Tap any of them to see it full size.`,
-      body: <Gallery groups={p.screens} title={p.title} /> },
-    { id: 'interactions', title: 'Interaction Details', body: <Cards variant="feature" items={p.interactions} /> },
-    { id: 'outcome', title: 'Outcome & Reflection', body: (
+    { id: 'screens', nav: 'Screens', kicker: 'Key screens', title: 'The final design',
+      lede: `${shotCount(p.screens)} high-fidelity screens. They move on by themselves; tap the middle one to see it full size.`,
+      body: <ShotLoop groups={p.screens} title={p.title} /> },
+    { id: 'interactions', nav: 'Interactions', kicker: 'Interaction details', title: 'The small things that matter',
+      body: <FeatureStory items={p.interactions} shots={storyShots(p.screens)} device={deviceFor(p.screens)} /> },
+    { id: 'outcome', nav: 'Outcome', kicker: 'Outcome & reflection', title: 'What came of it', body: (
       <>
-        {p.outcome.metrics && <Metrics items={p.outcome.metrics} />}
-        {p.outcome.quote && <blockquote className="gs-quote">{p.outcome.quote}</blockquote>}
-        <Cards items={[
-          { icon: 'TrendingUp', title: 'Outcome', text: p.outcome.summary },
-          { icon: 'Mountain', title: 'Hardest Part', text: p.outcome.challenge },
-          { icon: 'Lightbulb', title: 'What I Learned', text: p.outcome.learned },
-          ...(p.outcome.next ? [{ icon: 'Rocket' as const, title: 'Next Steps', text: p.outcome.next }] : []),
-        ]} />
+        {p.outcome.metrics && <Counts items={p.outcome.metrics} />}
+        {p.outcome.quote && <blockquote className="lx-quote lx-rv">{p.outcome.quote}</blockquote>}
+        <Points items={outcome} tone="a" />
       </>
     ) },
   ];
 }
 
-function devSections(p: DevProject): Sec[] {
+function devSections(p: DevProject): LxSection[] {
   return [
-    { id: 'overview', title: 'Overview', body: (
+    { id: 'overview', nav: 'Overview', kicker: 'Overview', title: 'Why it exists', body: (
       <>
-        <div className="gs-pitch">{p.overview.map((t, i) => <p key={i}>{t}</p>)}</div>
-        <Cards variant="pillar" items={p.problem} />
+        <Story paragraphs={p.overview} />
+        <Points items={p.problem} />
       </>
     ) },
-    { id: 'features', title: 'Key Features', body: <Cards variant="feature" items={p.features} /> },
-    { id: 'screens', title: 'Screenshots', lede: 'Screens taken from the real product. Tap any of them to see it full size.', body: <Gallery groups={p.screens} title={p.title} /> },
-    { id: 'architecture', title: 'Architecture', lede: p.architecture.summary, body: <Cards variant="tech" items={p.architecture.parts} /> },
-    { id: 'stack', title: 'Tech Stack', body: (
-      <div className="gs-stack-groups">
-        {p.stack.map((g) => (
-          <div className="gs-stack-group" key={g.group}><h3>{g.group}</h3><Chips items={g.items} /></div>
-        ))}
-      </div>
-    ) },
-    ...(p.extras || []).map((x) => ({ id: x.id, title: x.title, lede: x.lede, body: <Cards items={x.items} /> })),
-    { id: 'challenges', title: 'Engineering Challenges', body: <Challenges items={p.challenges} /> },
-    { id: 'results', title: 'Results & Learnings', body: (
+    { id: 'features', nav: 'Features', kicker: 'Key features', title: 'What it does',
+      body: <FeatureStory items={p.features} shots={storyShots(p.screens)} device={deviceFor(p.screens)} /> },
+    { id: 'screens', nav: 'Screens', kicker: 'Screenshots', title: 'The real thing',
+      lede: 'Screens from the real product. They move on by themselves; tap the middle one to see it full size.',
+      body: <ShotLoop groups={p.screens} title={p.title} /> },
+    { id: 'architecture', nav: 'Architecture', kicker: 'Architecture', title: 'How it is built', lede: p.architecture.summary,
+      body: <Pipeline items={p.architecture.parts} /> },
+    { id: 'stack', nav: 'Tech stack', kicker: 'Tech stack', title: 'What it runs on', lede: 'Every tool in the project, grouped by the part of it they power.',
+      body: <StackBoard groups={p.stack} /> },
+    ...(p.extras || []).map((x) => ({ id: x.id, nav: x.title, kicker: x.title, title: x.title, lede: x.lede, body: <Points items={x.items} tone="a" /> })),
+    { id: 'challenges', nav: 'Challenges', kicker: 'Engineering challenges', title: 'What went wrong, and the fix',
+      body: <ChallengeTabs items={p.challenges} /> },
+    { id: 'results', nav: 'Results', kicker: 'Results & learnings', title: 'What came of it', body: (
       <>
-        {p.results.metrics && <Metrics items={p.results.metrics} />}
-        <Bullets items={p.results.points} />
-        <h3 className="gs-h3">What I learned</h3>
-        <Bullets items={p.learned} alt />
+        {p.results.metrics && <Counts items={p.results.metrics} />}
+        <Wins items={p.results.points} />
+        <h3 className="lx-h3">What I learned</h3>
+        <Lessons items={p.learned} />
       </>
     ) },
   ];
 }
 
-function gameSections(p: WebGame): Sec[] {
+function gameSections(p: WebGame): LxSection[] {
   return [
-    { id: 'overview', title: 'The Game', body: (
+    { id: 'overview', nav: 'The game', kicker: 'The game', title: 'What it is about', body: (
       <>
-        <div className="gs-pitch">{p.pitch.map((t, i) => <p key={i}>{t}</p>)}</div>
-        <Cards variant="pillar" items={p.pillars} />
+        <Story paragraphs={p.pitch} />
+        <Points items={p.pillars} />
       </>
     ) },
-    { id: 'screens', title: 'Screenshots', lede: 'These screenshots were captured straight from the game. Tap any of them to see it bigger.', body: <Gallery groups={p.screens} title={p.title} /> },
-    { id: 'loop', title: 'Core Loop', body: <Steps items={p.loop} /> },
-    { id: 'features', title: 'Key Features', body: <Cards variant="feature" items={p.features} /> },
-    { id: 'math', title: 'The Maths', lede: p.math.summary, body: <Cards variant="tech" items={p.math.items} /> },
-    { id: 'tech', title: 'Under the Hood', body: <Cards variant="tech" items={p.tech} /> },
-    { id: 'challenges', title: 'Challenges & Solutions', body: <Challenges items={p.challenges} /> },
-    { id: 'results', title: 'Results & Takeaways', body: (
+    { id: 'screens', nav: 'Screens', kicker: 'Screenshots', title: 'Straight from the game',
+      lede: 'They move on by themselves; tap the middle one to see it bigger.', body: <ShotLoop groups={p.screens} title={p.title} /> },
+    { id: 'loop', nav: 'Core loop', kicker: 'Core loop', title: 'One round, step by step', body: <Pipeline items={p.loop} /> },
+    { id: 'features', nav: 'Features', kicker: 'Key features', title: 'What makes it play well',
+      body: <FeatureStory items={p.features} shots={storyShots(p.screens)} device={deviceFor(p.screens)} /> },
+    { id: 'math', nav: 'The maths', kicker: 'The maths', title: 'Why it is fair', lede: p.math.summary, body: <Pipeline items={p.math.items} /> },
+    { id: 'tech', nav: 'Tech', kicker: 'Under the hood', title: 'How it is built', body: <Pipeline items={p.tech} /> },
+    { id: 'challenges', nav: 'Challenges', kicker: 'Challenges & solutions', title: 'What went wrong, and the fix', body: <ChallengeTabs items={p.challenges} /> },
+    { id: 'results', nav: 'Results', kicker: 'Results & takeaways', title: 'What came of it', body: (
       <>
-        {p.results.metrics && <Metrics items={p.results.metrics} />}
-        <Chips items={p.stack} />
-        <Bullets items={p.results.points} />
-        <h3 className="gs-h3">What I learned</h3>
-        <Bullets items={p.learned} alt />
+        {p.results.metrics && <Counts items={p.results.metrics} />}
+        <ToolTiles names={p.stack} />
+        <Wins items={p.results.points} />
+        <h3 className="lx-h3">What I learned</h3>
+        <Lessons items={p.learned} />
       </>
     ) },
   ];
@@ -273,67 +185,19 @@ export default function ProjectShowcase({ slug }: { slug: string }) {
     cover: cardSrc(x.cover), thumb: x.cover.replace(/\.webp$/i, '-thumb.webp'),
   }));
 
-  useEffect(() => {
-    const disposers = [initProjects(), initCaseStudy(), initStackCards()];
-    return () => disposers.forEach((d) => d && d());
-  }, []);
-
   return (
     <StandardShell active="projects" dataPage="projects"
       tagline={<>Loading <span className="tagline-name">{p.title}</span></>}>
       <ProjectJsonLd slug={p.slug} name={p.title} description={p.tagline} kind={p.kind} />
-      <main>
-        <div className={`gs-page gs-kind-${p.kind}`} style={cssVars({ '--gs-a': p.accent, '--gs-b': p.accent2 })}>
-          <Link href="/projects/development" className="back-link"><span><Icon name="ArrowLeft" /></span> Back to Projects</Link>
-
-          <TicketHero cover={p.cover} alt={`${p.title} cover`} title={p.title} kicker={p.kicker} tagline={p.tagline}
-            no={siblings.findIndex((x) => x.slug === p.slug) + 1} facts={p.facts}>
-            {p.links.map((l, i) => (
-              <a key={l.href} className={`gs-btn${i === 0 ? ' gs-btn-primary' : ''}`} href={l.href} target="_blank" rel="noopener">
-                {l.label} <Icon name="ArrowUpRight" />
-              </a>
-            ))}
-            <a className="gs-btn" href="#gs-screens">{p.kind === 'design' ? 'See the screens' : 'Screenshots'}</a>
-          </TicketHero>
-
-          <SectionRail items={sections.map(({ id, title }) => ({ id, title }))} />
-
-          {sections.map((s, i) => (
-            <section className="cs-section gs-section" id={`gs-${s.id}`} key={s.id}>
-              <h2 className="gs-h2"><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</h2>
-              {s.lede && <p className="gs-lede">{s.lede}</p>}
-              {s.body}
-            </section>
-          ))}
-
-          <ProjectPager items={siblings} slug={p.slug} label={KIND_LABEL[p.kind]}
-            listHref={`/projects/development/?type=${p.kind}`} />
-        </div>
-      </main>
-
-      <div id="cs-modal" className="cs-modal-overlay" aria-hidden="true" inert>
-        <button id="cs-modal-zoom" className="cs-modal-btn zoom-btn" aria-label="Zoom image">
-          <svg viewBox="0 0 24 24"><path d="M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg>
-        </button>
-        <button id="cs-modal-close" className="cs-modal-btn" aria-label="Close modal">
-          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
-        </button>
-        <button id="cs-modal-prev" className="cs-modal-nav-btn" aria-label="Previous image">
-          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
-        </button>
-        <button id="cs-modal-next" className="cs-modal-nav-btn" aria-label="Next image">
-          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
-        </button>
-        <div className="cs-modal-container">
-          <div className="cs-modal-content">
-            <img id="cs-modal-img" alt={`${p.title} screen`} loading="lazy" decoding="async" />
-            <div className="cs-modal-info">
-              <div id="cs-modal-counter" className="cs-modal-counter">0 / 0</div>
-              <h3 id="cs-modal-title" className="cs-modal-title"></h3>
-            </div>
-          </div>
-        </div>
-      </div>
+      <LaunchPage accent={p.accent} accent2={p.accent2} title={p.title} sections={sections} cta={p.links[0]}
+        hero={(
+          <LaunchHero cover={p.cover} alt={`${p.title} cover`} title={p.title} kicker={p.kicker} tagline={p.tagline} facts={p.facts}>
+            <LinkButtons links={p.links} />
+            <a className="lx-btn" href="#gs-screens"><Icon name="Camera" />{p.kind === 'design' ? 'See the screens' : 'Screenshots'}</a>
+          </LaunchHero>
+        )}
+        pager={<ProjectPager items={siblings} slug={p.slug} label={KIND_LABEL[p.kind]} listHref={`/projects/development/?type=${p.kind}`} />}
+      />
     </StandardShell>
   );
 }
