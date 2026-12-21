@@ -61,7 +61,7 @@
   animation: ab-ring-fill 9s linear forwards;
 }
 @keyframes ab-ring-fill { to { stroke-dashoffset: 0; } }
-.ab-cn:not(.is-in) .ab-cn-ring circle, .ab-cn:hover .ab-cn-ring circle, .ab-cn:has(:focus-visible) .ab-cn-ring circle { animation-play-state: paused; }
+.ab-cn:not(.is-in) .ab-cn-ring circle, .ab-cn:has(:focus-visible) .ab-cn-ring circle { animation-play-state: paused; }
 .ab-cn-tag {
   position: absolute; left: 50%; top: calc(100% + 18px); translate: -50% 0; white-space: nowrap; pointer-events: none;
   padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
