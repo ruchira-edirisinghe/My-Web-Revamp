@@ -630,7 +630,12 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
   .px-bar { top: calc(72px + env(safe-area-inset-top, 0px)); gap: 6px; padding: 6px; border-radius: 22px; margin-bottom: 36px; }
   .px-chips {
     flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; width: 100%; padding: 3px;
+    --fl: 0; --fr: 0;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 36px, #000 calc(100% - 36px), rgb(0 0 0 / calc(1 - var(--fr))));
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 36px, #000 calc(100% - 36px), rgb(0 0 0 / calc(1 - var(--fr))));
   }
+  .px-chips[data-more-l] { --fl: 1; }
+  .px-chips[data-more-r] { --fr: 1; }
   .px-chips::-webkit-scrollbar { display: none; }
   .px-chips-ind { top: 3px; bottom: 3px; }
   .px-chip-btn { flex: none; gap: 7px; padding: 8px 12px; }

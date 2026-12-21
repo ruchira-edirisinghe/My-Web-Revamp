@@ -258,6 +258,21 @@ export default function DevelopmentProjectsClient() {
     return () => window.removeEventListener('resize', measure);
   }, [cat]);
 
+  // When the chips scroll sideways, fade whichever edge has more chips past it.
+  useEffect(() => {
+    const strip = chipsRef.current;
+    if (!strip) return;
+    const edges = () => {
+      const more = strip.scrollWidth - strip.clientWidth;
+      strip.toggleAttribute('data-more-l', more > 1 && strip.scrollLeft > 1);
+      strip.toggleAttribute('data-more-r', more > 1 && strip.scrollLeft < more - 1);
+    };
+    edges();
+    strip.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    return () => { strip.removeEventListener('scroll', edges); window.removeEventListener('resize', edges); };
+  }, []);
+
   // Phones get a shorter placeholder so it isn't cut off.
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
