@@ -198,11 +198,4 @@ function camelBreaks(name: string) {
   return parts.length < 2 ? name : parts.map((w, i) => <Fragment key={i}>{i > 0 && <wbr />}{w}</Fragment>);
 }
 
-/** A flat list of tools (games): logo tiles with their names. */
-export function ToolTiles({ names }: { names: string[] }) {
-  return (
-    <ul className="lx-tiles">
-      {names.map((n) => <li className="lx-rv" key={n}><LogoTile name={n} /><span>{n}</span></li>)}
-    </ul>
-  );
-}
+export { default as ToolTiles } from './ToolTiles';

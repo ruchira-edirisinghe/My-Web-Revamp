@@ -272,6 +272,10 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-tools-compact .lx-logo { width: 36px; height: 36px; padding: 8px; border-radius: 11px; }
 .lx-tools-compact h4 { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
 .lx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+/* Balanced rows (ToolTiles sets the tile width --tw and breaks the rows): each row centred, no lone last tile. */
+.lx-tiles.fit { display: flex; flex-wrap: wrap; justify-content: center; }
+.lx-tiles.fit li { width: var(--tw); }
+.lx-tiles.fit .lx-br { flex-basis: 100%; width: auto; height: 0; margin-bottom: -10px; padding: 0; border: 0; background: none; }
 .lx-tiles li {
   display: grid; justify-items: center; align-content: start; gap: 10px; padding: 16px 8px 12px; border-radius: 18px; text-align: center;
   border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); transition: border-color 0.3s;
@@ -455,6 +459,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-glance .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
   .lx-glance span, .lx-tiles span { font-size: 11px; }
   .lx-tiles { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+  .lx-tiles.fit .lx-br { margin-bottom: -8px; }
   .lx-tiles .lx-logo { width: 44px; height: 44px; padding: 10px; border-radius: 13px; }
   .lx-grp { padding: 18px; border-radius: 22px; }
   .lx-grp header { gap: 12px; padding-bottom: 14px; }
