@@ -657,6 +657,8 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
     transition: color 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
   }
   .px-chip-btn.px-all { gap: 7px; padding: 0 12px 0 11px; }
+  /* The type buttons share out the strip's spare width, so they fill the row when they fit. */
+  .px-chips-more .px-chip-btn { flex: 1 0 auto; justify-content: center; }
   .px-chip-btn.on, .px-chips:not(.ready) .px-chip-btn.on {
     background: linear-gradient(180deg, color-mix(in srgb, var(--pj-a) 100%, #fff 18%), var(--pj-a));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 18px -4px color-mix(in srgb, var(--pj-a) 75%, transparent);
