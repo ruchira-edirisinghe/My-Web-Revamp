@@ -311,6 +311,10 @@ body[data-page="projects"] main.pj-page { z-index: auto; }
 .px-search-clear svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .px-search-clear:hover { color: #fff; background: color-mix(in srgb, var(--pj-a) 35%, rgba(255, 255, 255, 0.08)); transform: rotate(90deg); }
 @keyframes px-pop { from { transform: scale(0.4); opacity: 0; } }
+.px-chips-sep { display: none; }
+.px-chips-more { display: contents; }
+.px-chip-t { font: inherit; }
+
 .px-search kbd {
   flex: none;
   display: grid; place-items: center;
@@ -627,25 +631,58 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
   /* Phones and tablets: the bar stays pinned under the smaller header, in two
      compact rows - the type chips as a sideways strip, then search and layout. */
   .px-anchor { scroll-margin-top: 72px; }
-  .px-bar { top: calc(72px + env(safe-area-inset-top, 0px)); gap: 6px; padding: 6px; border-radius: 22px; margin-bottom: 36px; }
-  .px-chips {
-    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; width: 100%; padding: 3px;
-    --fl: 0; --fr: 0;
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 36px, #000 calc(100% - 36px), rgb(0 0 0 / calc(1 - var(--fr))));
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 36px, #000 calc(100% - 36px), rgb(0 0 0 / calc(1 - var(--fr))));
+  .px-bar {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    flex-direction: column; align-items: stretch; gap: 8px; padding: 8px; border-radius: 24px; margin-bottom: 36px;
   }
-  .px-chips[data-more-l] { --fl: 1; }
-  .px-chips[data-more-r] { --fr: 1; }
-  .px-chips::-webkit-scrollbar { display: none; }
-  .px-chips-ind { top: 3px; bottom: 3px; }
-  .px-chip-btn { flex: none; gap: 7px; padding: 8px 12px; }
   .px-bar-status { width: 100%; }
-  .px-tools { width: 100%; gap: 6px; }
-  .px-search { flex: 1; min-width: 0; height: 40px; padding: 0 6px 0 13px; gap: 8px; }
+  /* Row one: All stays pinned on the left. The other types scroll beside it
+     as icons, and the one picked opens up to show its name and count. */
+  .px-chips { width: 100%; align-items: center; gap: 8px; padding: 0; background: none; box-shadow: none; }
+  .px-chips-ind { display: none; }
+  .px-chips-sep { flex: none; display: block; width: 1px; height: 24px; background: rgba(255, 255, 255, 0.12); }
+  .px-chips-more {
+    position: relative; flex: 1; min-width: 0; display: flex; gap: 6px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    --fl: 0; --fr: 0;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / calc(1 - var(--fr))));
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--fl))), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / calc(1 - var(--fr))));
+  }
+  .px-chips-more::-webkit-scrollbar { display: none; }
+  .px-chips-more[data-more-l] { --fl: 1; }
+  .px-chips-more[data-more-r] { --fr: 1; }
+  .px-chip-btn {
+    flex: none; height: 40px; gap: 0; padding: 0 11px;
+    background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    transition: color 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .px-chip-btn.px-all { gap: 7px; padding: 0 12px 0 11px; }
+  .px-chip-btn.on, .px-chips:not(.ready) .px-chip-btn.on {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--pj-a) 100%, #fff 18%), var(--pj-a));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 18px -4px color-mix(in srgb, var(--pj-a) 75%, transparent);
+  }
+  .px-chips-more .px-chip-t, .px-chips-more .px-chip-btn span {
+    max-width: 0; min-width: 0; margin-left: 0; padding-inline: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: max-width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+  }
+  .px-chips-more .px-chip-btn.on .px-chip-t { max-width: 130px; margin-left: 8px; opacity: 1; }
+  .px-chips-more .px-chip-btn.on span { max-width: 44px; min-width: 22px; margin-left: 8px; padding-inline: 7px; opacity: 1; }
+  /* Row two: one field, with the layout toggle tucked in at its end. */
+  .px-tools {
+    width: 100%; gap: 0; height: 46px; padding: 3px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.25s ease;
+  }
+  .px-tools:has(input:focus) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pj-a) 65%, transparent), 0 0 0 4px color-mix(in srgb, var(--pj-a) 14%, transparent);
+  }
+  .px-search, .px-search:focus-within { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 12px; gap: 9px; background: none; box-shadow: none; }
   .px-search input, .px-search:focus-within input { width: 100%; font-size: 16px; }
   .px-search kbd { display: none; }
-  .px-view { padding: 3px; }
-  .px-view button { height: 34px; }
+  .px-view { flex: none; gap: 2px; padding: 0; background: none; box-shadow: none; }
+  .px-view button { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .px-view-label { display: none; }
   .px-chapter-head { grid-template-columns: auto minmax(0, 1fr); }
   .px-chapter-head .px-chapter-count { grid-column: 1 / -1; padding: 0; }
   .px-chapter-head-sm { grid-template-columns: minmax(0, 1fr); }
@@ -661,8 +698,6 @@ button.pc-chip:hover::before, a.pc-chip:hover::before, button.pc-chip:focus-visi
   .pc { padding: 10px 10px 18px; gap: 14px; }
   .pc-body { padding: 0 6px; }
   .pc-title { font-size: 20px; }
-  .px-view button { width: 38px; padding: 0; justify-content: center; }
-  .px-view-label { display: none; }
   .px-chapter-head, .px-chapter-head-sm { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
   .px-chapter-side { align-items: flex-start; gap: 12px; }
   .px-chapter-side .px-chapter-count { padding: 0; }
