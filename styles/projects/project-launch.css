@@ -189,12 +189,19 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 }
 .lx-gtabs button[aria-selected="true"] { background: var(--a); border-color: var(--a); color: #0b0d18; }
 .lx-loop-wrap[hidden], .lx-few[hidden] { display: none; }
-.lx-loop { position: relative; perspective: 1400px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* Clipped only sideways, where the cards slide off, so the front card's glow isn't cut top and bottom. */
+.lx-loop { position: relative; perspective: 1400px; overflow: hidden; overflow: clip visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .lx-loop figure {
   position: absolute; left: 50%; top: 10px; width: var(--cw); margin-left: calc(var(--cw) / -2); cursor: pointer;
   transition: transform 0.7s var(--ease), opacity 0.7s, filter 0.7s;
 }
 .lx-loop img, .lx-few img { width: 100%; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--border); box-shadow: 0 30px 60px -20px #000; }
+.lx-loop img { transition: border-color 0.7s, box-shadow 0.7s; }
+/* The screenshot in front: an accent outline and glow. */
+.lx-loop figure.on img {
+  border-color: color-mix(in srgb, var(--a) 80%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--a) 55%, transparent), 0 0 48px -6px color-mix(in srgb, var(--a) 60%, transparent), 0 30px 60px -20px #000;
+}
 .lx-o-portrait img { aspect-ratio: 9 / 19.5; }
 .lx-o-landscape img { aspect-ratio: 16 / 9; border-radius: 14px; }
 .lx-o-landscape-phone img { aspect-ratio: 19.5 / 9; border-radius: 18px; }
