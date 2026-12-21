@@ -85,7 +85,13 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   font-size: min(clamp(52px, 10vw, 132px), calc(100cqi / (var(--gs-word, 1) * 0.82)));
   background: linear-gradient(180deg, #fff 40%, color-mix(in srgb, var(--a) 60%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.lx-intro h1 > span { white-space: nowrap; }
+.lx-intro h1 > span {
+  /* Each word paints its own gradient, with room round it: a letter whose ink
+     reaches outside its box (the Sinhala in සිhela comes from a fallback font)
+     would otherwise lose that part, as gradient text only paints inside the box. */
+  display: inline-block; white-space: nowrap; padding: 0.14em 0.18em; margin: -0.14em -0.18em;
+  background: inherit; -webkit-background-clip: text; background-clip: text;
+}
 .lx-intro > p { max-width: 640px; margin: 16px auto 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
 .lx-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .lx-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 44px; }
