@@ -17,7 +17,7 @@
   --top: 110px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   overflow-x: clip;
-  padding-bottom: calc(100px + var(--safe-b));
+  padding-bottom: 0;
   font-size: 15px;
   line-height: 1.65;
 }
@@ -29,6 +29,15 @@
 .lx .lx-ic svg { width: 100%; height: 100%; stroke-width: 1.7; }
 .lx .lx-rv { opacity: 0; translate: 0 24px; transition: opacity 0.8s var(--ease), translate 0.8s var(--ease); }
 .lx .lx-rv.in { opacity: 1; translate: none; }
+
+/* The page ends at the "keep exploring" cards: the footer follows after one
+   gap, with no padding left over from main or the page. The section pill hides
+   before the footer comes in, so it needs no room kept for it. */
+body:has(.gs-page.lx) main { padding-bottom: 0 !important; }
+body:has(.gs-page.lx) footer { margin-top: 80px !important; }
+@media (max-width: 600px) {
+  body:has(.gs-page.lx) footer { margin-top: 40px !important; padding-top: 28px !important; padding-bottom: calc(28px + var(--safe-b, 0px)) !important; }
+}
 
 /* ── Buttons ── */
 .lx-btn {
