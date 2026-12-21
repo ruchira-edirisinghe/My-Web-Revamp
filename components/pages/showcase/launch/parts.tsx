@@ -100,9 +100,9 @@ export function Counts({ items }: { items: Metric[] }) {
     <div className="lx-counts">
       {items.map((m) => (
         /licen[cs]e/i.test(m.label) && licenceOf(m.value) ? (
-          // A licence reads as its logo and name rather than as a big number.
+          // A licence shows its logo where the figure goes, and its name joins the label.
           <div className="lx-rv lx-lic" key={m.label}>
-            <span className="lx-logo"><LicenceLogo text={m.value} /></span><b>{m.value}</b><span>{m.label}</span>
+            <LicenceLogo text={m.value} tight /><span><strong>{m.value}</strong> {m.label}</span>
           </div>
         ) : (
           // --len lets the CSS shrink a long value ("10,000+") to fit its column instead of cutting it.

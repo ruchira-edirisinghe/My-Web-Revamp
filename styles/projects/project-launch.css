@@ -325,8 +325,10 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   background: linear-gradient(135deg, #fff, var(--a)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lx-counts span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
-.lx-counts .lx-lic .lx-logo { width: 68px; height: 68px; padding: 0; margin: 0 auto 14px; background: none; box-shadow: none; }
-.lx-counts .lx-lic b { font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 26px); background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.lx-counts .lx-lic { --fig: clamp(40px, 5.6vw, 72px); }
+/* The logo stands in for a figure: as tall as the figures' letters (about 3/4 of their line). */
+.lx-counts .lx-lic .lx-lic-logo { width: auto; max-width: 100%; height: calc(var(--fig) * 0.76); margin: calc(var(--fig) * 0.12) auto; }
+.lx-counts .lx-lic strong { font-weight: 700; color: #fff; }
 .lx-wins { margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .lx-hd + .lx-wins { margin-top: 0; }
 .lx-wins li { padding: 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); font-size: 14px; line-height: 1.7; }
@@ -460,8 +462,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
   .lx-counts b { font-size: min(clamp(36px, 12vw, 52px), calc(100cqi / (var(--len, 3) * 0.8))); }
-  .lx-counts .lx-lic b { font-size: 20px; }
-  .lx-counts .lx-lic .lx-logo { width: 58px; height: 58px; }
+  .lx-counts .lx-lic { --fig: clamp(36px, 12vw, 52px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
