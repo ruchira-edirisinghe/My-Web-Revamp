@@ -16,13 +16,13 @@ const LICENCES: [RegExp, SimpleIcon, string][] = [
 /** The licence a piece of text names, if any. */
 export const licenceOf = (text: string) => LICENCES.find(([re]) => re.test(text)) ?? null;
 
-/** The licence's logo in its own colour. */
+/** The licence's logo, drawn in white. */
 export function LicenceLogo({ text }: { text: string }) {
   const l = licenceOf(text);
   if (!l) return null;
   const [, icon, name] = l;
   return (
-    <svg className="lx-lic-logo" viewBox="0 0 24 24" role="img" aria-label={name} style={{ fill: `#${icon.hex}` }}>
+    <svg className="lx-lic-logo" viewBox="0 0 24 24" role="img" aria-label={name}>
       <path d={icon.path} />
     </svg>
   );
