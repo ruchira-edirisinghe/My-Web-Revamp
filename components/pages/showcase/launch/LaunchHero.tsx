@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { titleFit } from '@/lib/css';
 import { GithubMark } from '../TechLogo';
+import { LicenceLogo, licenceOf } from './Licence';
 import type { Fact, Link } from '../types';
 
 const FACT_ICONS: [RegExp, IconName][] = [
@@ -17,6 +18,8 @@ const FACT_ICONS: [RegExp, IconName][] = [
   [/client|company|for\b/i, 'Building2'],
 ];
 const factIcon = (label: string): IconName => FACT_ICONS.find(([re]) => re.test(label))?.[1] ?? 'Info';
+/** A fact that states a licence ("Licence: Open source · MIT", "Data: … (CC BY 4.0)") shows the licence's logo. */
+const isLicence = (f: Fact) => (/licen[cs]e|data/i.test(f.label)) && !!licenceOf(f.value);
 
 /** The icon a project link gets from its label: download, source, play or "opens elsewhere". */
 export function LinkIcon({ label }: { label: string }) {
@@ -67,7 +70,11 @@ export default function LaunchHero({ cover, alt, title, kicker, tagline, facts, 
         <dl className="lx-facts">
           {facts.map((f) => (
             <div key={f.label}>
-              <span className="lx-ic"><Icon name={factIcon(f.label)} /></span>
+              {isLicence(f) ? (
+                <span className="lx-ic lx-ic-lic"><LicenceLogo text={f.value} /></span>
+              ) : (
+                <span className="lx-ic"><Icon name={factIcon(f.label)} /></span>
+              )}
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>
             </div>

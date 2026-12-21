@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import TechLogo, { brandKey } from '../TechLogo';
 import type { Item, Metric, StackGroup } from '../types';
+import { LicenceLogo, licenceOf } from './Licence';
 
 /*
  * The static building blocks of the project pages. The parts that move on
@@ -98,8 +99,15 @@ export function Counts({ items }: { items: Metric[] }) {
   return (
     <div className="lx-counts">
       {items.map((m) => (
-        // --len lets the CSS shrink a long value ("10,000+") to fit its column instead of cutting it.
-        <div className="lx-rv" key={m.label} style={{ '--len': Math.max(3, m.value.length) } as CSSProperties}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
+        /licen[cs]e/i.test(m.label) && licenceOf(m.value) ? (
+          // A licence reads as its logo and name rather than as a big number.
+          <div className="lx-rv lx-lic" key={m.label}>
+            <span className="lx-logo"><LicenceLogo text={m.value} /></span><b>{m.value}</b><span>{m.label}</span>
+          </div>
+        ) : (
+          // --len lets the CSS shrink a long value ("10,000+") to fit its column instead of cutting it.
+          <div className="lx-rv" key={m.label} style={{ '--len': Math.max(3, m.value.length) } as CSSProperties}><b data-v={m.value}>{m.value}</b><span>{m.label}</span></div>
+        )
       ))}
     </div>
   );
