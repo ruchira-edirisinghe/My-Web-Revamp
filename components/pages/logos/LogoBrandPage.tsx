@@ -106,11 +106,8 @@ export default function LogoBrandPage({ slug, photos = [] }: { slug: string; pho
           </figure>
         </header>
 
-        <nav className="lb-toc" aria-label="Chapters">
-          {CHAPTERS.map(([id, name], i) => <a key={id} href={`#${id}`}><small>{pad2(i + 1)}</small>{name}</a>)}
-        </nav>
-        {/* Once the chapter list has scrolled away, the same chapters stay one tap away in a pill at the bottom. */}
-        <SectionPill items={CHAPTERS.map(([id, nav]) => ({ id, nav }))} prefix="" after=".lb-toc" />
+        {/* Once the hero has scrolled away, the chapters stay one tap away in a pill at the bottom. */}
+        <SectionPill items={CHAPTERS.map(([id, nav]) => ({ id, nav }))} prefix="" after=".lb-hero" />
 
         {/* ── 01 Thinking ── */}
         <Chapter id="thinking" title="From idea to mark" intro={<>How the {b.name} logo was found, in four moves: from what the brand needed to say, to a symbol, to a shape, to its colour and type.</>}>
