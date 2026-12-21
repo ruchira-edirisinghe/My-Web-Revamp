@@ -16,7 +16,6 @@
   --gut: 24px;
   --top: 110px;
   --safe-b: env(safe-area-inset-bottom, 0px);
-  overflow-x: clip;
   padding-bottom: 0;
   font-size: 15px;
   line-height: 1.65;
