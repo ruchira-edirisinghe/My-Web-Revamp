@@ -17,6 +17,33 @@
   font-display: swap;
 }
 
+/* Sinhala in titles: Gemunu Libre ExtraBold (Mooniak, SIL OFL 1.1, licence in
+   /docs/GemunuLibre-OFL.txt), cut down to the Sinhala letters. It joins the
+   Epic Pro family for those letters only, so a title like සිhela gets it while
+   its Latin letters stay Epic Pro, and body text keeps the system's Sinhala
+   font. Same weight and style as the Epic Pro face, so the two always pair up. */
+@font-face {
+  font-family: 'Epic Pro';
+  src: url('/docs/gemunu-libre-sinhala-800.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0D80-0DFF, U+200C-200D, U+25CC, U+111E1-111F4;
+  size-adjust: 110%;
+}
+
+/* The same face for titles set in Montserrat (.pc-title, .gs-nu-prev b): put
+   first in their font stack, it only covers Sinhala letters. */
+@font-face {
+  font-family: 'Sinhala Title';
+  src: url('/docs/gemunu-libre-sinhala-800.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0D80-0DFF, U+200C-200D, U+25CC, U+111E1-111F4;
+  size-adjust: 110%;
+}
+
 /* Catalogie's brand title face, used only by the type specimen in that case
    study so the sample renders in the font it names rather than a stand-in.
    The demo file carries letters only - no digits or punctuation - so keep it

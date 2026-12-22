@@ -753,7 +753,7 @@ body:has(.gs-page) footer {
 .gs-nu-prev-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-top: 2px dashed var(--gs-perf); }
 .gs-nu-prev small { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px var(--gs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gs-muted); }
 .gs-nu-prev small svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
-.gs-nu-prev b { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.gs-nu-prev b { font-family: 'Sinhala Title', 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.2; }
 .gs-nu-prev:hover { transform: translateY(-4px); }
 .gs-nu-prev:hover img { transform: scale(1.06); filter: none; }
 .gs-nu-prev:hover small { color: #fff; }
