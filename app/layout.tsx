@@ -8,6 +8,8 @@ import CosmicPreloader from '@/components/cosmic/CosmicPreloader';
 import PageTransitionOverlay from '@/components/cosmic/PageTransitionOverlay';
 import SkipLink from '@/components/SkipLink';
 import PersonJsonLd from '@/components/PersonJsonLd';
+import Seasons from '@/components/Seasons';
+import { SEASON_GATE } from '@/lib/season';
 import { SITE_URL } from '@/lib/site';
 
 // Union of every Google-Fonts family used across the original site, loaded once
@@ -120,12 +122,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="darkreader-lock" />
         {/* Before first paint: which overlay covers this load (see INTRO_GATE). */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+        {/* Before first paint: which season the site is dressed for (lib/season.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: SEASON_GATE }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
         <PersonJsonLd />
       </head>
-      <body><SkipLink /><CosmicPreloader /><PageTransitionOverlay />{children}<ScrollReveal /><ExternalGuard /><Analytics /><SpeedInsights /></body>
+      <body><SkipLink /><CosmicPreloader /><PageTransitionOverlay /><Seasons />{children}<ScrollReveal /><ExternalGuard /><Analytics /><SpeedInsights /></body>
     </html>
   );
 }

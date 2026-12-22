@@ -12,6 +12,10 @@
      tap    a gentle pluck for a tap anywhere else
 
    They stay quiet: they're there to be felt more than heard.
+
+   At Halloween (<html data-season="halloween">, lib/season.ts) they turn
+   spooky: a low, wavering ghost note on hover, a falling tritone "wooo" on
+   click and a dark pluck on tap.
    ════════════════════════════════════════ */
 
 type Ctx = { ac: AudioContext; bus: GainNode; wet: GainNode };
@@ -75,6 +79,35 @@ function voice(c: Ctx, type: OscillatorType, freq: number, at: number, peak: num
   osc.stop(at + decay + 0.05);
 }
 
+/** A note with a slow vibrato that drifts down: the Halloween voice. */
+function ghost(c: Ctx, type: OscillatorType, freq: number, at: number, peak: number, decay: number, glide: number, wobble: number) {
+  const { ac } = c;
+  const osc = ac.createOscillator();
+  const lfo = ac.createOscillator();
+  const depth = ac.createGain();
+  const g = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, at);
+  osc.frequency.exponentialRampToValueAtTime(freq * glide, at + decay);
+  lfo.frequency.value = 5.5;
+  depth.gain.value = freq * wobble;
+  lfo.connect(depth);
+  depth.connect(osc.frequency);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(peak, at + Math.min(0.06, decay / 4));
+  g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+  osc.connect(g);
+  g.connect(c.bus);
+  g.connect(c.wet);
+  osc.start(at); lfo.start(at);
+  osc.stop(at + decay + 0.05); lfo.stop(at + decay + 0.05);
+}
+
+const spooky = () => typeof document !== 'undefined' && document.documentElement.getAttribute('data-season') === 'halloween';
+// D, Eb, F, Ab, A: a minor second and a tritone in there, for the unease.
+const GHOST_NOTES = [293.66, 311.13, 349.23, 415.3, 440];
+const DARK_NOTES = [146.83, 155.56, 174.61, 207.65];
+
 const pick = (a: number[], not?: number) => {
   let v = a[(Math.random() * a.length) | 0];
   if (v === not) v = a[(a.indexOf(v) + 1) % a.length];
@@ -93,6 +126,11 @@ export function sfxHover(): void {
   const c = get();
   if (!c) return;
   const t = c.ac.currentTime;
+  if (spooky()) {
+    const g = (lastNote = pick(GHOST_NOTES, lastNote));
+    ghost(c, 'sine', g, t, 0.04, 0.22, 0.94, 0.012);
+    return;
+  }
   const f = (lastNote = pick(HOVER_NOTES, lastNote));
   voice(c, 'sine', f, t, 0.035, 0.09, 1.02);
   voice(c, 'triangle', f * 2, t, 0.008, 0.05);
@@ -108,6 +146,12 @@ export function sfxClick(strong = false): void {
   if (!c) return;
   const t = c.ac.currentTime;
   const v = strong ? 0.11 : 0.08;
+  if (spooky()) {
+    ghost(c, 'sine', 440, t, v, 0.6, 0.72, 0.018);
+    ghost(c, 'triangle', 622.25, t + 0.03, v * 0.35, 0.5, 0.7, 0.02);
+    voice(c, 'sine', 98, t, v * 0.9, 0.35, 0.6);
+    return;
+  }
   voice(c, 'sine', 587.33, t, v, 0.32, 0.995);
   voice(c, 'sine', 880, t + 0.045, v * 0.8, 0.42, 0.995);
   voice(c, 'triangle', 1760, t + 0.045, v * 0.12, 0.18);
@@ -121,6 +165,12 @@ export function sfxTap(): void {
   const c = get();
   if (!c) return;
   const t = c.ac.currentTime;
+  if (spooky()) {
+    const d = pick(DARK_NOTES);
+    voice(c, 'triangle', d, t, 0.09, 0.4, 0.88);
+    ghost(c, 'sine', d * 2, t, 0.02, 0.3, 0.9, 0.015);
+    return;
+  }
   const f = pick(TAP_NOTES);
   voice(c, 'triangle', f, t, 0.06, 0.22, 0.99);
   voice(c, 'sine', f * 2, t, 0.015, 0.12);
