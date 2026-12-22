@@ -367,6 +367,9 @@ main.page.xp {
 }
 @media (max-width: 900px) {
   main.page.xp { padding-top: 140px; }
+}
+@media (max-width: 768px) {
+  main.page.xp { padding-top: var(--phone-top); }
   .xp-sec { padding-top: 96px; }
   #work.xp-sec { padding-top: 32px; }
   .xp-head { margin-bottom: 40px; }

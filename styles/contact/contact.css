@@ -692,7 +692,7 @@
       }
 
       :where(body[data-page="contact"]) main.page {
-        padding: 112px 24px 60px;
+        padding: var(--phone-top) 24px 60px;
       }
 
       :where(body[data-page="contact"]) footer {

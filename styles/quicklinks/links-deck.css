@@ -284,7 +284,7 @@ body.ql-ready .ql-rv { animation: ql-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) c
 .ql-scroll { display: none; }
 
 @media (max-width: 768px) {
-  body[data-page="links"] main.ql { padding: 108px 20px 56px; }
+  body[data-page="links"] main.ql { padding: var(--phone-top) 20px 56px; }
   .ql-avatar { width: min(156px, 43vw); }
   .ql-avatar-dash { inset: -18px; }
   .ql-sub { font-size: 9.5px; }

@@ -610,7 +610,7 @@ body:where([data-page="about"])::after {
   }
 
   :where(body[data-page="about"]) .page {
-    padding: 140px 24px 60px;
+    padding: var(--phone-top) 24px 60px;
   }
 
   :where(body[data-page="about"]) .nav-logo {
@@ -897,7 +897,7 @@ body:where([data-page="about"])::after {
 @media (max-width: 768px) {
 
   :where(body[data-page="about"]) .page {
-    padding: 140px 24px 60px;
+    padding: var(--phone-top) 24px 60px;
   }
 
   :where(body[data-page="about"]) #navbar-wrap {

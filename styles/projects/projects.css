@@ -395,6 +395,11 @@ body:where([data-page^="projects"])[data-page="projects"] main {
   display: flex;
   flex-direction: column;
 }
+/* Under the phone top bar (900px and down) the page starts just below it. */
+@media (max-width: 900px) {
+  body:where([data-page^="projects"])[data-page="projects-hub"] main,
+  body:where([data-page^="projects"])[data-page="projects"] main { padding-top: var(--phone-top); }
+}
 /* Phones: the usual 16px side gutter, so cards and titles get the width. */
 @media (max-width: 600px) {
   body:where([data-page^="projects"])[data-page="projects-hub"] main,
