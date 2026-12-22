@@ -29,6 +29,7 @@ body:has(.lx-pill.show button.lx-go) .scroll-top-btn { opacity: 0 !important; vi
   background: rgba(12, 14, 30, 0.82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+.lx-pill.no-back .lx-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
 .lx-menu { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.08); cursor: pointer; transition: background 0.3s; }
 .lx-back { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; transition: background 0.3s; }
 .lx-back svg { width: 18px; height: 18px; }
@@ -116,6 +117,7 @@ body:has(.lx-pill.show button.lx-go) .scroll-top-btn { opacity: 0 !important; vi
   /* Room for the back button on narrow phones. */
   .lx-bar { gap: 4px; }
   .lx-back, .lx-menu, .lx-go { width: 44px; height: 44px; }
+  .lx-pill.no-back :is(.lx-menu, .lx-go) { width: 48px; height: 48px; }
   .lx-now-t small { letter-spacing: 0.12em; }
   .lx-now-t b { font-size: 13.5px; }
   .lx-sheet { padding: 14px; border-radius: 24px; }
