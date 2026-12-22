@@ -330,17 +330,21 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-win svg { flex: none; width: 20px; height: 20px; color: var(--g); }
 
 /* ═════ Results ═════ */
-.lx-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 18px; text-align: center; }
-.lx-counts > div { container-type: inline-size; }
+.lx-counts { --fig: clamp(40px, 5.6vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 18px; text-align: center; }
+/* Every figure gets the same slot, one full figure tall (--fig), so the labels
+   in a row start on one line: a value shrunk to fit its column sits at the
+   slot's foot, and a licence logo fills it. A column, so the logo's room can't
+   fold into its label's top margin (block margins collapse). */
+.lx-counts > div { container-type: inline-size; display: flex; flex-direction: column; }
 .lx-counts b {
   /* As big as the clamp allows, but never wider than its column (--len letters):
      gradient text only paints inside its box, so an overflowing value lost its end. */
-  display: block; white-space: nowrap; font-family: var(--epic); font-weight: 400; line-height: 1;
-  font-size: min(clamp(40px, 5.6vw, 72px), calc(100cqi / (var(--len, 3) * 0.8)));
+  display: flex; align-items: flex-end; justify-content: center; height: var(--fig);
+  white-space: nowrap; font-family: var(--epic); font-weight: 400; line-height: 1;
+  font-size: min(var(--fig), calc(100cqi / (var(--len, 3) * 0.8)));
   background: linear-gradient(135deg, #fff, var(--a)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lx-counts span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
-.lx-counts .lx-lic { --fig: clamp(40px, 5.6vw, 72px); }
 /* The logo stands in for a figure: as tall as the figures' letters (about 3/4 of their line). */
 .lx-counts .lx-lic .lx-lic-logo { width: auto; max-width: 100%; height: calc(var(--fig) * 0.76); margin: calc(var(--fig) * 0.12) auto; }
 .lx-counts .lx-lic strong { font-weight: 700; color: #fff; }
@@ -476,8 +480,7 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-half { padding: 20px; border-radius: 20px; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
-  .lx-counts b { font-size: min(clamp(36px, 12vw, 52px), calc(100cqi / (var(--len, 3) * 0.8))); }
-  .lx-counts .lx-lic { --fig: clamp(36px, 12vw, 52px); }
+  .lx-counts { --fig: clamp(36px, 12vw, 52px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lx *, .lx *::before, .lx *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
