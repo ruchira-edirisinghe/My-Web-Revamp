@@ -77,6 +77,12 @@ body {
    Browsers without text-box keep each page's plain margin. */
 :root { --head-gap: 21px; }
 
+/* ── Phone header gap ──
+   Where the round-button top bar replaces the desktop nav, every inner page
+   starts its content this far down: the bar ends at 62px (18px inset + 44px
+   buttons), so the first line sits 34px under it. */
+:root { --phone-top: 96px; }
+
 /* ── The system pointer ──
    The page stylesheets hide it (cursor: none) for the custom cursor. That
    cursor marks <html> with .has-cursor once it's running (lib/scripts/cursor.ts);
@@ -268,6 +274,21 @@ body.page-transitioning #music-btn-desktop {
   background: linear-gradient(to bottom, #02030a 20%, rgba(2, 3, 10, 0.8) 50%, transparent 100%);
   z-index: 250;
   pointer-events: none;
+}
+/* Under the phone top bar the content starts higher, so the shade is
+   shortened to end where it does instead of dimming the first line. The bar
+   takes over at 768px, or 900px on the projects pages. */
+@media (max-width: 768px) {
+  .top-content-fade {
+    height: var(--phone-top);
+    background: linear-gradient(to bottom, #02030a 40px, rgba(2, 3, 10, 0.8) 64px, transparent 100%);
+  }
+}
+@media (max-width: 900px) {
+  body[data-page^="projects"] .top-content-fade {
+    height: var(--phone-top);
+    background: linear-gradient(to bottom, #02030a 40px, rgba(2, 3, 10, 0.8) 64px, transparent 100%);
+  }
 }
 
 /* Mobile top bar - fixed strip at top of viewport on mobile */

@@ -650,6 +650,12 @@
       gap: 0;
     }
 
+    @media (max-width: 768px) {
+      :where(body[data-page="coming-soon"]) .cs-page {
+        padding-top: var(--phone-top);
+      }
+    }
+
     /* Ambient orbs */
     :where(body[data-page="coming-soon"]) .cs-orb {
       position: fixed;

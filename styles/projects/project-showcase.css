@@ -276,8 +276,12 @@ body:has(.gs-page) footer {
   to { opacity: 1; transform: none; }
 }
 
+/* The projects pages switch to the phone top bar at 900px. */
+@media (max-width: 900px) {
+  main:has(.gs-page) { padding-top: var(--phone-top) !important; }
+}
+
 @media (max-width: 768px) {
-  main:has(.gs-page) { padding-top: 140px !important; }
   .gs-page { --gs-notch: 14px; padding: 0 16px 10px; }
   .gs-h2 { gap: 12px; }
   .gs-role, .gs-learned { padding: 2px 18px; }
