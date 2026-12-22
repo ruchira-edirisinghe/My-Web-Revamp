@@ -51,6 +51,92 @@
   from { opacity: 0.35; }
   to   { opacity: 0.8; }
 }
+/* A finer layer drifts slowly past, one tile per loop, so it never jumps. */
+.err-stars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 30px 40px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 120px 160px, rgba(190, 220, 255, 0.65), transparent),
+    radial-gradient(1.4px 1.4px at 210px 80px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 250px 230px, rgba(210, 190, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 70px 250px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 170px 20px, rgba(255, 255, 255, 0.55), transparent);
+  background-size: 280px 280px;
+  animation: errDrift 140s linear infinite;
+}
+@keyframes errDrift {
+  to { background-position: -280px 280px; }
+}
+
+/* Shooting stars: each streaks across for under a second, then waits out the
+   rest of its loop, so one crosses every few seconds. */
+.err-meteors {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.err-meteors i {
+  position: absolute;
+  width: 170px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(160, 200, 255, 0), rgba(225, 238, 255, 0.95));
+  opacity: 0;
+  transform: rotate(28deg);
+  animation: errMeteor 9s linear infinite;
+}
+.err-meteors i::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(170, 210, 255, 0.8);
+}
+.err-meteors i:nth-child(1) { top: 9%; left: 8%; animation-delay: 1.4s; }
+.err-meteors i:nth-child(2) { top: 3%; left: 54%; animation-duration: 11s; animation-delay: 4.8s; }
+.err-meteors i:nth-child(3) { top: 26%; left: 72%; animation-duration: 13s; animation-delay: 7.6s; }
+.err-meteors i:nth-child(4) { top: 18%; left: 30%; animation-duration: 15s; animation-delay: 10.2s; }
+@keyframes errMeteor {
+  0%       { opacity: 0; transform: rotate(28deg) translateX(-60px); }
+  1.5%     { opacity: 1; }
+  9%, 100% { opacity: 0; transform: rotate(28deg) translateX(560px); }
+}
+
+/* A planet's rim along the bottom edge, its atmosphere slowly breathing. */
+.err-planet {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - min(15vh, 130px));
+  z-index: 0;
+  width: max(170vw, 1400px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, #1a2866 0%, #0d1436 16%, #04060e 36%);
+  box-shadow: 0 0 0 1px rgba(140, 190, 255, 0.22), inset 0 16px 44px rgba(120, 170, 255, 0.16);
+}
+.err-planet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 -8px 60px rgba(90, 140, 255, 0.34);
+  animation: errAtmo 7s ease-in-out infinite;
+}
+@keyframes errAtmo {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
 
 /* Soft nebula glow behind the number for depth */
 .err-nebula {
@@ -103,6 +189,15 @@
   position: relative;
   max-width: 640px;
   min-width: 0;
+}
+/* The code, pill, title, words and buttons rise in one after another. */
+.err-content > * { animation: errIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.err-content > :nth-child(2) { animation-delay: 0.12s; }
+.err-content > :nth-child(3) { animation-delay: 0.22s; }
+.err-content > :nth-child(4) { animation-delay: 0.32s; }
+.err-content > :nth-child(5) { animation-delay: 0.42s; }
+@keyframes errIn {
+  from { opacity: 0; transform: translateY(18px); }
 }
 
 /* Sized by width and by height, so a short screen gets a smaller picture
@@ -222,11 +317,21 @@
   font-size: 1em;
   line-height: 0.9;
   letter-spacing: 0.02em;
-  background: linear-gradient(180deg, #eaf4ff 0%, #8cc4ff 46%, #3f7bff 100%);
+  /* A light sweeps across the digits now and then. */
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%) no-repeat,
+    linear-gradient(180deg, #eaf4ff 0%, #8cc4ff 46%, #3f7bff 100%);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 160% 0, 0 0;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 10px 46px rgba(60, 120, 255, 0.4));
+  animation: errShine 7s ease-in-out 1.4s infinite;
+}
+@keyframes errShine {
+  0%        { background-position: 160% 0, 0 0; }
+  32%, 100% { background-position: -60% 0, 0 0; }
 }
 
 /* One ellipse drawn twice: the whole of it behind the digits, and its lower
@@ -435,6 +540,7 @@
    vertical rhythm so everything fits without scrolling where it can. */
 @media (max-height: 560px) {
   .err-page { padding-top: 72px; padding-bottom: 28px; }
+  .err-planet { top: calc(100% - 36px); }
   .err-logo { top: 12px; }
   .err-logo img { height: 22px; }
   .err-pill { margin-top: 16px; }
@@ -446,6 +552,8 @@
 
 @media (max-width: 480px) {
   .err-page { padding-top: 92px; padding-bottom: 40px; }
+  /* Just the rim, below the buttons. */
+  .err-planet { top: calc(100% - 44px); }
   .err-logo { top: 16px; }
   .err-logo img { height: 22px; }
   .err-pill { font-size: 10px; letter-spacing: 0.16em; }
@@ -486,12 +594,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .err-stars,
+  .err-stars::before,
+  .err-planet::before,
   .err-art::before,
+  .err-code,
+  .err-content > *,
   .err-dot,
   .err-sat,
   .err-sat-x,
   .err-sat-y,
   .err-art-svg * { animation: none !important; }
+  .err-meteors { display: none; }
   .err-lottie { transition: none; }
   /* Parked at the front of the ring rather than frozen mid-swing. */
   .err-sat-y { transform: translateY(50%); }
