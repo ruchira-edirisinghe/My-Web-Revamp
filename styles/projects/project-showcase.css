@@ -442,13 +442,13 @@ body:has(.gs-page) footer {
   display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
   padding: 13px 16px;
   border-radius: 10px;
-  border: 1px solid var(--gs-border);
+  border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.02);
   color: #fff; font: inherit; text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.gs-ds-value:hover { border-color: var(--gs-a); background: rgba(255, 255, 255, 0.05); }
+.gs-ds-value:hover { background: rgba(255, 255, 255, 0.05); }
 .gs-ds-value small { font-size: 10px; letter-spacing: 0.16em; color: var(--gs-muted); }
 .gs-ds-value code { font: 600 13px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
 .gs-ds-value i { font-style: normal; color: var(--gs-muted); }
