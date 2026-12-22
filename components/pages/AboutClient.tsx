@@ -148,7 +148,7 @@ export default function AboutClient() {
           <SignOff className="about-signoff" />
         </main>
 
-        <SectionPill items={SECTIONS} prefix="" after=".logo-ticker-wrap" />
+        <SectionPill items={SECTIONS} prefix="" after=".logo-ticker-wrap" back={false} />
 
       {/* Extra top fade chrome specific to the About page (not part of StandardShell) */}
       <div id="nav-fade-mask"></div>

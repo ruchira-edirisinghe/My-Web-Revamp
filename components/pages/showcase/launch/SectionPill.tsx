@@ -37,10 +37,11 @@ function ctaWord(label: string): string {
  *
  * Sections are found by id: `${prefix}${id}` (project pages use `gs-`). The
  * pill shows up once the bottom of `after` (the hero's last part) is past the
- * middle of the screen.
+ * middle of the screen. `back={false}` leaves out the back button (for
+ * top-level pages, where there's nothing to go back to).
  */
-export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-facts, .lx-intro' }: {
-  items: { id: string; nav: string }[]; cta?: Link; prefix?: string; after?: string;
+export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-facts, .lx-intro', back = true }: {
+  items: { id: string; nav: string }[]; cta?: Link; prefix?: string; after?: string; back?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -100,7 +101,7 @@ export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-f
   return (
     <>
       <div className={`lx-scrim${open ? ' on' : ''}`} aria-hidden="true" />
-      <nav ref={navRef} className={`lx-pill${show ? ' show' : ''}${open ? ' open' : ''}`} aria-label="Sections on this page"
+      <nav ref={navRef} className={`lx-pill${show ? ' show' : ''}${open ? ' open' : ''}${back ? '' : ' no-back'}`} aria-label="Sections on this page"
         style={{ '--p': progress } as CSSProperties} inert={!show}>
         <div className="lx-sheet" id="lx-sheet">
           <small>Jump to a section</small>
@@ -114,7 +115,7 @@ export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-f
           </div>
         </div>
         <div className="lx-bar">
-          <button type="button" className="lx-back" aria-label="Go back" onClick={goBack}><Icon name="ArrowLeft" /></button>
+          {back && <button type="button" className="lx-back" aria-label="Go back" onClick={goBack}><Icon name="ArrowLeft" /></button>}
           <button ref={menuRef} type="button" className="lx-menu" aria-expanded={open} aria-controls="lx-sheet" onClick={() => setOpen((o) => !o)}>
             <span className="lx-bars" aria-hidden="true"><i /><i /><i /></span>
             <span className="lx-menu-t">Sections</span>
