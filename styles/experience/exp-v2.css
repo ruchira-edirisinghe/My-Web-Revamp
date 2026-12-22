@@ -60,6 +60,11 @@ main.page.xp {
 .xp-hero > :nth-child(4) { animation-delay: 0.82s; }
 .xp-hero > :nth-child(5) { animation-delay: 0.94s; }
 @keyframes xp-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* The label to title gap, see --head-gap in app/globals.css. */
+@supports (text-box: trim-both cap alphabetic) {
+  .xp-hero .xp-kicker { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  .xp-hero .xp-big { text-box: trim-start cap alphabetic; }
+}
 .xp-intro { margin-inline: auto; }
 
 .xp-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }

@@ -961,6 +961,15 @@
       animation: fadeUp 0.7s ease 0.5s forwards;
     }
 
+    /* The label to title gap, see --head-gap in app/globals.css. The text is
+       trimmed to its capitals, so the row's lines centre on them and the row
+       ends at the baseline. */
+    @supports (text-box: trim-both cap alphabetic) {
+      :where(body[data-page="coming-soon"]) .cs-eyebrow { margin-bottom: var(--head-gap); }
+      :where(body[data-page="coming-soon"]) .cs-eyebrow-txt { text-box: trim-both cap alphabetic; }
+      :where(body[data-page="coming-soon"]) .cs-headline { text-box: trim-start cap alphabetic; }
+    }
+
     :where(body[data-page="coming-soon"]) .cs-eyebrow-line {
       flex: 1;
       max-width: 55px;

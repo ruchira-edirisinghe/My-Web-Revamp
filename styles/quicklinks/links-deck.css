@@ -84,6 +84,11 @@ body.ql-ready .ql-rv { animation: ql-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) c
   font-size: clamp(48px, 13vw, 64px); line-height: 1.04;
   color: #fff;
 }
+/* The line to name gap, see --head-gap in app/globals.css. */
+@supports (text-box: trim-both cap alphabetic) {
+  .ql-sub { text-box: trim-end cap alphabetic; }
+  .ql-name { margin-top: var(--head-gap); text-box: trim-start cap alphabetic; }
+}
 .ql-status {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 20px 0 0; padding: 7px 14px 7px 12px;

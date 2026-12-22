@@ -23,6 +23,12 @@ main.ct { overflow-x: clip; }
   color: rgba(255, 255, 255, 0.92);
 }
 .ct-big { font-size: clamp(44px, 6vw, 84px); line-height: 1.2; }
+/* The label to title gap, see --head-gap in app/globals.css. Only the hero's
+   label: the same class heads the sections further down. */
+@supports (text-box: trim-both cap alphabetic) {
+  .ct-kicker:has(+ .ct-big) { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  .ct-kicker + .ct-big { text-box: trim-start cap alphabetic; }
+}
 .ct-title { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.2; }
 .ct-plain, .ct-glow { display: block; }
 /* The first line paints over the gradient line's padded box, so its descenders always show. */

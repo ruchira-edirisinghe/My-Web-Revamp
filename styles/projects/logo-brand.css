@@ -37,6 +37,13 @@ body:has(.lb) { overflow-x: clip; }
 }
 .lb-hero-copy .back-link { margin-bottom: 26px; }
 .lb-hero-copy .section-label { margin-bottom: 14px; }
+/* The label to title gap, see --head-gap in app/globals.css. Trimming to the
+   cap height evens out the brand fonts, whose capitals sit at different
+   heights in their line boxes. */
+@supports (text-box: trim-both cap alphabetic) {
+  .lb-hero-copy .section-label { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  .lb-hero-copy .lb-title { text-box: trim-start cap alphabetic; }
+}
 .lb-title {
   margin: 0 0 18px;
   font-family: var(--fd); font-weight: 700;

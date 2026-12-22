@@ -663,6 +663,12 @@ body:where([data-page="about"])::after {
   margin-bottom: 4px;
 }
 
+/* The label to title gap, see --head-gap in app/globals.css. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(body[data-page="about"]) .section-label { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  :where(body[data-page="about"]) .page-title { text-box: trim-start cap alphabetic; }
+}
+
 /* Skills grid */
 
 :where(body[data-page="about"]) .skill-tag {

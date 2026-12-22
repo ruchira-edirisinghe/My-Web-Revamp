@@ -69,6 +69,14 @@ body {
   overflow-x: clip;
 }
 
+/* ── Page heads ──
+   The space between the small label over a page's title and the title, the
+   same on every page (About's). Each page trims the label to its baseline and
+   the title to its cap height (text-box) inside an @supports block, so the gap
+   is the visible space whatever the title's font, size or line height.
+   Browsers without text-box keep each page's plain margin. */
+:root { --head-gap: 21px; }
+
 /* ── The system pointer ──
    The page stylesheets hide it (cursor: none) for the custom cursor. That
    cursor marks <html> with .has-cursor once it's running (lib/scripts/cursor.ts);
