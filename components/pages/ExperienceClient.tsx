@@ -4,6 +4,7 @@ import StandardShell from '@/components/StandardShell';
 import SignOff from '@/components/SignOff';
 import AboutVoices from '@/components/about/AboutVoices';
 import { initExperience } from '@/lib/scripts/experience';
+import SectionPill from '@/components/pages/showcase/launch/SectionPill';
 
 /* Experience - a hero with the headline numbers and jump links, then the
    work timeline (lib/scripts/experience.ts threads the glowing spine down
@@ -181,6 +182,16 @@ function Head({ kicker, title, glow, children }: { kicker: string; title: string
     </header>
   );
 }
+
+/** The page's sections, in order, for the floating section pill. */
+const SECTIONS = [
+  { id: 'work', nav: 'Work' },
+  { id: 'certs', nav: 'Certifications' },
+  { id: 'skills', nav: 'Skills' },
+  { id: 'edu', nav: 'Education' },
+  { id: 'vol', nav: 'Volunteering' },
+  { id: 'words', nav: 'Testimonials' },
+];
 
 /* Every credential, grouped by the year it was earned (newest first) as a
    row of passes: the issuer's logo on the stub, the course on the ticket.
@@ -514,6 +525,8 @@ export default function ExperienceClient() {
         {/* ══ SIGN-OFF ══ */}
         <SignOff className="xp-sec xp-rv" />
       </main>
+
+      <SectionPill items={SECTIONS} prefix="" after=".xp-hero" />
     </StandardShell>
   );
 }

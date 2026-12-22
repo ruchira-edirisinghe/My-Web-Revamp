@@ -412,3 +412,6 @@ main.page.xp {
   .xp-edu-mark::before { animation: none !important; }
   .xp-bub-in { transform: none; opacity: 1; transition: none; }
 }
+
+/* The floating section pill takes the page's cyan. */
+body[data-page="experience"] :is(.lx-pill, .lx-scrim) { --a: #5ce0ff; }
