@@ -518,7 +518,7 @@ export default function ExperienceClient() {
         <SignOff className="xp-sec xp-rv" />
       </main>
 
-      <SectionPill items={SECTIONS} prefix="" after=".xp-hero" />
+      <SectionPill items={SECTIONS} prefix="" after=".xp-hero" back={false} />
     </StandardShell>
   );
 }
