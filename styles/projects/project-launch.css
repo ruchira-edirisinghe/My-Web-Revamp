@@ -247,7 +247,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.7);
 }
 .lx-logo svg, .lx-logo img { width: 100%; height: 100%; }
-.lx-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* Groups side by side share a row height, so a short group's card isn't left shorter than its neighbour. */
+.lx-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 /* An odd group out at the end takes the full width rather than sitting alone in half of it. */
 .lx-stack > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lx-grp {
