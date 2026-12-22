@@ -196,14 +196,6 @@ main.page.xp {
 .xp-chip:hover { color: #fff; border-color: color-mix(in srgb, var(--c) 50%, transparent); }
 .xp-chip[aria-pressed='true'] { color: #05060f; background: var(--c); border-color: transparent; }
 
-.xp-legend {
-  list-style: none; margin: 0 0 38px; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 8px 18px;
-}
-.xp-legend li { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
-.xp-legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.xp-legend-n { font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.38); }
-
 .xp-years { display: flex; flex-direction: column; gap: 34px; }
 .xp-year {
   display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start;
