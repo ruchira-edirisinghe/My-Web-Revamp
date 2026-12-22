@@ -13,6 +13,18 @@ import AboutHero from '@/components/about/AboutHero';
 import CvViewer, { preloadCv } from '@/components/about/CvViewer';
 import { initAbout } from '@/lib/scripts/about';
 import { initStackComb } from '@/lib/scripts/stack-comb';
+import SectionPill from '@/components/pages/showcase/launch/SectionPill';
+
+/** The About page's sections, in order, for the floating section pill. */
+const SECTIONS = [
+  { id: 'about-hello', nav: 'Hello' },
+  { id: 'about-crafts', nav: 'What I do' },
+  { id: 'about-journey', nav: 'Story so far' },
+  { id: 'about-stack', nav: 'Tech stack' },
+  { id: 'about-github', nav: 'GitHub' },
+  { id: 'about-gaming', nav: 'Gaming' },
+  { id: 'words', nav: 'Testimonials' },
+];
 
 const CV_SRC = '/docs/Ruchira_Edirisinghe_CV.pdf';
 const CV_FILE = 'Ruchira_Edirisinghe_CV.pdf';
@@ -135,6 +147,8 @@ export default function AboutClient() {
 
           <SignOff className="about-signoff" />
         </main>
+
+        <SectionPill items={SECTIONS} prefix="" after=".logo-ticker-wrap" />
 
       {/* Extra top fade chrome specific to the About page (not part of StandardShell) */}
       <div id="nav-fade-mask"></div>

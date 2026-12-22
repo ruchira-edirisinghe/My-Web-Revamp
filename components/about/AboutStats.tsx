@@ -43,7 +43,7 @@ export default function AboutStats() {
   }, []);
 
   return (
-    <section className="ab-sec ab-stats" aria-labelledby="ab-stats-t">
+    <section id="about-journey" className="ab-sec ab-stats" aria-labelledby="ab-stats-t">
       <header className="ab-head ab-rv">
         <p className="ab-kicker">Mission log</p>
         <h2 className="ab-title" id="ab-stats-t">The story <span className="ab-glow">so far</span></h2>

@@ -210,7 +210,7 @@ export default function AboutGithub() {
     : `${fmt(total)} contributions in ${range} across ${s.active} active days.`;
 
   return (
-    <section className="ab-sec gh" aria-labelledby="ab-gh-t">
+    <section id="about-github" className="ab-sec gh" aria-labelledby="ab-gh-t">
       <header className="ab-head ab-rv">
         <p className="ab-kicker">Shipped in public</p>
         <h2 className="ab-title" id="ab-gh-t">Life on <span className="ab-glow">GitHub</span></h2>

@@ -26,7 +26,7 @@ function combLayout(count: number, cols: number) {
 
 export default function AboutStack() {
   return (
-    <section className="ab-sec ab-stack" aria-labelledby="ab-stack-t">
+    <section id="about-stack" className="ab-sec ab-stack" aria-labelledby="ab-stack-t">
       <header className="ab-head ab-rv">
         <p className="ab-kicker">What I work with</p>
         <h2 className="ab-title" id="ab-stack-t">My <span className="ab-glow">Tech Stack</span></h2>
