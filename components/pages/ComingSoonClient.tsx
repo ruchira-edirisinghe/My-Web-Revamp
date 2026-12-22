@@ -6,6 +6,7 @@ import ScrollTop from '@/components/ScrollTop';
 import { COPYRIGHT_YEAR } from '@/lib/site';
 import Preloader from '@/components/Preloader';
 import MobileMenuFocus from '@/components/MobileMenuFocus';
+import { useBodyDataPage } from '@/lib/useBodyDataPage';
 
 /**
  * Standalone "Coming Soon" page. Unlike the projects-family pages this is NOT
@@ -16,9 +17,13 @@ import MobileMenuFocus from '@/components/MobileMenuFocus';
  */
 export default function ComingSoonClient() {
   useEffect(() => initComingSoon(), []);
+  // Its stylesheet only applies under this mark (styles/comingsoon.css).
+  useBodyDataPage('coming-soon');
 
   return (
     <>
+      {/* Mark the page before the first paint on a full load (see StandardShell). */}
+      <script dangerouslySetInnerHTML={{ __html: "document.body.setAttribute('data-page','coming-soon')" }} />
       {/* Non-fixed scroll target so Next's route auto-scroll doesn't iterate the fixed chrome */}
       <div aria-hidden="true" style={{ position: 'absolute', height: 0, width: 0 }} />
       <canvas id="space-canvas" aria-hidden="true"></canvas>
