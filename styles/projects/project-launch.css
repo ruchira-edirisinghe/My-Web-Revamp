@@ -432,9 +432,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-wins { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
   .lx-wins li { position: relative; padding: 16px 0 16px 42px; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
   .lx-wins .lx-ic { position: absolute; left: 0; top: 17px; margin: 0; }
-  .lx-learn { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 18px calc(-1 * var(--gut)) 0; padding: 0 var(--gut) 6px; scroll-padding: 0 var(--gut); }
-  .lx-learn::-webkit-scrollbar { display: none; }
-  .lx-learn blockquote { flex: none; width: min(80vw, 340px); scroll-snap-align: center; }
+  /* The lessons stay put as boxes, one under another on a phone (no sideways swipe). */
+  .lx-learn { gap: 12px; margin-top: 18px; }
 }
 /* ═════ Phones ═════ */
 @media (max-width: 600px) {
