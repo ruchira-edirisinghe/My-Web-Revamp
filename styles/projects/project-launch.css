@@ -481,6 +481,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-tools-compact .lx-logo { width: 34px; height: 34px; padding: 7px; }
   .lx-half { padding: 20px; border-radius: 20px; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
+  /* The arrow moves to the right-hand corner: centred, it sat on the text of narrow cards. */
+  .lx-join { place-items: center end; padding-right: 16px; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
   .lx-counts { --fig: clamp(36px, 12vw, 52px); }
 }
