@@ -322,8 +322,9 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-half-p small { color: var(--r); }
 .lx-half-s { background: linear-gradient(160deg, color-mix(in srgb, var(--g) 12%, transparent), transparent 70%), var(--card); }
 .lx-half-s small { color: var(--g); }
-.lx-join { position: relative; z-index: 1; display: grid; place-items: center; height: 18px; }
-.lx-join .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #0b0d18; background: linear-gradient(180deg, var(--r), var(--g)); box-shadow: 0 0 0 6px #05060d; }
+.lx-join { position: relative; z-index: 1; display: grid; place-items: center; min-height: 18px; }
+/* The negative margin keeps the circle from widening the 18px gap, so it sits centred on the gap (which stretches when a sibling case is taller) instead of hanging into the fix card. */
+.lx-join .lx-ic { width: 44px; height: 44px; margin: -13px 0; padding: 11px; border-radius: 50%; color: #0b0d18; background: linear-gradient(180deg, var(--r), var(--g)); box-shadow: 0 0 0 6px #05060d; }
 .lx-win {
   display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 14px 18px; border-radius: 16px;
   background: color-mix(in srgb, var(--g) 9%, transparent);
@@ -480,6 +481,8 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
   .lx-tools-compact .lx-logo { width: 34px; height: 34px; padding: 7px; }
   .lx-half { padding: 20px; border-radius: 20px; }
   .lx-half p { font-size: 15px; line-height: 1.7; }
+  /* The arrow moves to the right-hand corner: centred, it sat on the text of narrow cards. */
+  .lx-join { place-items: center end; padding-right: 16px; }
   .lx-win { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
   .lx-counts { --fig: clamp(36px, 12vw, 52px); }
 }
