@@ -6,7 +6,7 @@ import { BentoCard, ZEN_CHANNELS } from '@/components/BentoCard';
 
 export default function AboutChannels() {
   return (
-    <section className="ab-sec ab-play" aria-labelledby="ab-play-t">
+    <section id="about-gaming" className="ab-sec ab-play" aria-labelledby="ab-play-t">
       <header className="ab-head ab-rv">
         <p className="ab-kicker">Content creator &amp; gamer</p>
         <h2 className="sr-only" id="ab-play-t">Zenitron Gaming</h2>

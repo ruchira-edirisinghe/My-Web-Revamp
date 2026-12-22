@@ -53,7 +53,7 @@ const CRAFTS = [
 export default function AboutStory() {
   return (
     <>
-      <section className="ab-sec ab-story" aria-labelledby="ab-hi">
+      <section id="about-hello" className="ab-sec ab-story" aria-labelledby="ab-hi">
         {/* An ID badge on a lanyard: the greeting, the roles and the facts.
             The clip, chip, hologram and barcode are only decoration. It
             tilts towards the pointer under a sliding holo foil and glare
@@ -122,7 +122,7 @@ export default function AboutStory() {
         </ol>
       </section>
 
-      <section className="ab-sec ab-crafts" aria-labelledby="ab-crafts-t">
+      <section id="about-crafts" className="ab-sec ab-crafts" aria-labelledby="ab-crafts-t">
         <header className="ab-head ab-rv">
           <p className="ab-kicker">What I do</p>
           <h2 className="ab-title" id="ab-crafts-t">Three crafts, <span className="ab-glow">one orbit</span></h2>

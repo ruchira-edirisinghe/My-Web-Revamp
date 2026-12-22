@@ -58,7 +58,9 @@ export default function SectionPill({ items, cta, prefix = 'gs-', after = '.lx-f
       let at = 0;
       els.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= vh * 0.45) at = i; });
       const facts = document.querySelector(after);
-      const foot = document.querySelector('footer');
+      // The site footer is the page's last <footer> (cards can have their own).
+      const foots = document.querySelectorAll('footer');
+      const foot = foots[foots.length - 1];
       setActive(at);
       setProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - vh));
       setShow(!!facts && facts.getBoundingClientRect().bottom < vh * 0.5 && (!foot || foot.getBoundingClientRect().top > vh - 24));

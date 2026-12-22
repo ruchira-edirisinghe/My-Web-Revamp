@@ -18,7 +18,7 @@
 @keyframes ab-word { from { opacity: 0; } }
 
 /* ── Shared ── */
-.ab-sec { width: min(1180px, 100%); margin: 180px auto 0; position: relative; }
+.ab-sec { width: min(1180px, 100%); margin: 180px auto 0; position: relative; scroll-margin-top: 110px; }
 .ab-kicker {
   margin: 0 0 16px;
   font-size: 10px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase;
@@ -1171,3 +1171,6 @@
   .ab-beam-dust, .ab-pod-spark, .ab-pod-twinkle { display: none; }
   .ab-ufo .ab-pod-pad { visibility: visible; transition: none; }
 }
+
+/* The floating section pill takes the page's cyan. */
+body[data-page="about"] :is(.lx-pill, .lx-scrim) { --a: #5ce0ff; }
