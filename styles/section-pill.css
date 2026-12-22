@@ -29,6 +29,25 @@ body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events:
 .lx-menu { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.08); cursor: pointer; transition: background 0.3s; }
 .lx-back { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; transition: background 0.3s; }
 .lx-back svg { width: 18px; height: 18px; }
+/* "Back" over the back button while it's pointed at or focused: a little
+   glass tag with a caret, like the pill itself. */
+.lx-back { position: relative; }
+.lx-back::before, .lx-back::after {
+  position: absolute; left: 50%; pointer-events: none; opacity: 0;
+  transition: opacity 0.2s ease, translate 0.3s var(--ease);
+}
+.lx-back::after {
+  content: 'Back'; bottom: calc(100% + 16px); translate: -50% 6px; padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  font: 700 10px var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: #fff;
+  background: rgba(12, 14, 30, 0.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8), inset 0 0 0 1px color-mix(in srgb, var(--a, #fff) 45%, rgba(255, 255, 255, 0.12));
+}
+.lx-back::before {
+  content: ''; bottom: calc(100% + 12px); width: 9px; height: 9px; translate: -50% 6px; rotate: 45deg;
+  background: rgba(12, 14, 30, 0.92); box-shadow: inset -1px -1px 0 color-mix(in srgb, var(--a, #fff) 45%, rgba(255, 255, 255, 0.12));
+}
+.lx-back:focus-visible::before, .lx-back:focus-visible::after { opacity: 1; translate: -50% 0; }
+.lx-pill.open .lx-back::before, .lx-pill.open .lx-back::after { display: none; }
 .lx-bars { display: grid; gap: 4px; width: 18px; }
 .lx-bars i { display: block; height: 1.5px; border-radius: 2px; background: #fff; transform-origin: left; transition: transform 0.45s var(--ease); }
 .lx-bars i:nth-child(2) { transform: scaleX(0.7); }
@@ -55,6 +74,7 @@ body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events:
 .lx-go svg { flex: none; width: 15px; height: 15px; }
 @media (hover: hover) {
   .lx-menu:hover, .lx-back:hover { background: rgba(255, 255, 255, 0.16); }
+  .lx-back:hover::before, .lx-back:hover::after { opacity: 1; translate: -50% 0; }
   .lx-menu:hover .lx-bars i { transform: none; }
   .lx-go:hover { background: var(--a); }
 }
