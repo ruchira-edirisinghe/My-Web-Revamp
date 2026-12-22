@@ -1,13 +1,19 @@
-    *,
-    *::before,
-    *::after {
+/* Scoped to the Contact page: every rule sits under :where(body[data-page="contact"]),
+   set by lib/useBodyDataPage.ts. Next keeps every stylesheet it has loaded,
+   so without the scope these page-wide rules (.page, footer, the nav...)
+   restyled whichever page was opened next. :where() adds no specificity.
+   New rules here need the same prefix. */
+
+    :where(html:has(> body[data-page="contact"])), :where(body[data-page="contact"]), :where(body[data-page="contact"]) *,
+    :where(html:has(> body[data-page="contact"]))::before, :where(body[data-page="contact"])::before, :where(body[data-page="contact"]) *::before,
+    :where(html:has(> body[data-page="contact"]))::after, :where(body[data-page="contact"])::after, :where(body[data-page="contact"]) *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       cursor: none;
     }
 
-    :root {
+    :where(body[data-page="contact"]) {
       --bg: #02030a;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
@@ -20,15 +26,15 @@
       --aurora-color2: rgba(79, 70, 229, 0.2);
     }
 
-    html,
-    body {
+    html:where(:has(> body[data-page="contact"])),
+    body:where([data-page="contact"]) {
       width: 100%;
       max-width: 100vw;
       min-height: 100%;
       overflow-x: clip; /* clip, not hidden: hidden makes <body> a second scroll box */
     }
 
-    body {
+    body:where([data-page="contact"]) {
       background: var(--bg);
       color: var(--white);
       font-family: 'Montserrat', sans-serif;
@@ -38,7 +44,7 @@
     }
 
     /* vignette */
-    body::after {
+    body:where([data-page="contact"])::after {
       content: '';
       position: fixed;
       inset: 0;
@@ -47,7 +53,7 @@
       background: radial-gradient(ellipse at center, transparent 30%, rgba(2, 3, 10, 0.5) 100%);
     }
 
-    #space-canvas {
+    :where(body[data-page="contact"]) #space-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -56,7 +62,7 @@
       z-index: 0;
     }
 
-    #cursor-canvas {
+    :where(body[data-page="contact"]) #cursor-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -65,7 +71,7 @@
       z-index: 100001;
     }
 
-    #cursor-dot {
+    :where(body[data-page="contact"]) #cursor-dot {
       position: fixed;
       top: 0;
       left: 0;
@@ -80,21 +86,21 @@
       will-change: transform;
     }
 
-    .tagline-name {
+    :where(body[data-page="contact"]) .tagline-name {
       color: rgba(255, 255, 255, 0.7);
     }
 
-    .tagline-br {
+    :where(body[data-page="contact"]) .tagline-br {
       display: none;
     }
 
     @media (max-width: 768px) {
-      .tagline-br {
+      :where(body[data-page="contact"]) .tagline-br {
         display: block;
       }
     }
 
-    #nav-fade-mask {
+    :where(body[data-page="contact"]) #nav-fade-mask {
       position: fixed;
       top: 0;
       left: 0;
@@ -105,7 +111,7 @@
       z-index: 299;
     }
 
-    #navbar-wrap {
+    :where(body[data-page="contact"]) #navbar-wrap {
       position: fixed;
       top: 24px;
       left: 0;
@@ -122,8 +128,8 @@
       white-space: nowrap;
     }
 
-    #navbar-wrap>a,
-    #navbar-wrap>#navbar {
+    :where(body[data-page="contact"]) #navbar-wrap>a,
+    :where(body[data-page="contact"]) #navbar-wrap>#navbar {
       pointer-events: auto;
     }
 
@@ -139,21 +145,21 @@
       }
     }
 
-    .nav-logo {
+    :where(body[data-page="contact"]) .nav-logo {
       height: 40px;
       width: auto;
       display: block;
       flex-shrink: 0;
     }
 
-    a:has(.nav-logo) {
+    :where(body[data-page="contact"]) a:has(.nav-logo) {
       display: flex;
       align-items: center;
       flex-shrink: 0;
       text-decoration: none;
     }
 
-    #navbar {
+    :where(body[data-page="contact"]) #navbar {
       display: flex;
       align-items: center;
       gap: 0;
@@ -166,13 +172,13 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    .nav-links {
+    :where(body[data-page="contact"]) .nav-links {
       display: flex;
       align-items: center;
       gap: 2px;
     }
 
-    .nav-link {
+    :where(body[data-page="contact"]) .nav-link {
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 600;
@@ -185,18 +191,18 @@
       transition: color 0.3s ease, background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-link:hover {
+    :where(body[data-page="contact"]) .nav-link:hover {
       color: #fff;
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
 
-    .nav-link.active {
+    :where(body[data-page="contact"]) .nav-link.active {
       color: #fff;
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .nav-link.active::after {
+    :where(body[data-page="contact"]) .nav-link.active::after {
       content: '';
       position: absolute;
       bottom: 5px;
@@ -208,11 +214,11 @@
       background: rgba(140, 210, 255, 0.9);
     }
 
-    .nav-link {
+    :where(body[data-page="contact"]) .nav-link {
       position: relative;
     }
 
-    .nav-divider {
+    :where(body[data-page="contact"]) .nav-divider {
       width: 1px;
       height: 22px;
       background: rgba(255, 255, 255, 0.2);
@@ -220,7 +226,7 @@
       flex-shrink: 0;
     }
 
-    .nav-cta {
+    :where(body[data-page="contact"]) .nav-cta {
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -236,19 +242,19 @@
       transition: background 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-cta:hover {
+    :where(body[data-page="contact"]) .nav-cta:hover {
       background: #fff;
       color: #0a0b14;
       transform: translateY(-1px) scale(1.05);
     }
 
-    .nav-cta.active {
+    :where(body[data-page="contact"]) .nav-cta.active {
       color: #fff;
       background: rgba(255, 255, 255, 0.14);
       pointer-events: none;
     }
 
-    .nav-cta.active::after {
+    :where(body[data-page="contact"]) .nav-cta.active::after {
       content: '';
       position: absolute;
       bottom: 5px;
@@ -260,13 +266,13 @@
       background: rgba(140, 210, 255, 0.9);
     }
 
-    #mobile-topbar,
-    #mobile-menu {
+    :where(body[data-page="contact"]) #mobile-topbar,
+    :where(body[data-page="contact"]) #mobile-menu {
       display: none;
     }
 
-    .glass-round-btn,
-    #music-btn {
+    :where(body[data-page="contact"]) .glass-round-btn,
+    :where(body[data-page="contact"]) #music-btn {
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -282,20 +288,20 @@
       transition: background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
     }
 
-    .glass-round-btn:hover,
-    #music-btn:hover {
+    :where(body[data-page="contact"]) .glass-round-btn:hover,
+    :where(body[data-page="contact"]) #music-btn:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px) scale(1.05);
     }
 
-    #menu-btn {
+    :where(body[data-page="contact"]) #menu-btn {
       position: relative;
       gap: 5px;
       flex-direction: column;
     }
 
-    #menu-btn span {
+    :where(body[data-page="contact"]) #menu-btn span {
       width: 16px;
       height: 1.7px;
       border-radius: 999px;
@@ -303,15 +309,15 @@
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    #menu-btn.is-open span:first-child {
+    :where(body[data-page="contact"]) #menu-btn.is-open span:first-child {
       transform: translateY(3.6px) rotate(45deg);
     }
 
-    #menu-btn.is-open span:last-child {
+    :where(body[data-page="contact"]) #menu-btn.is-open span:last-child {
       transform: translateY(-3.6px) rotate(-45deg);
     }
 
-    #mobile-topbar {
+    :where(body[data-page="contact"]) #mobile-topbar {
       position: fixed;
       top: 18px;
       left: 16px;
@@ -323,7 +329,7 @@
       animation: fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
     }
 
-    #music-btn-desktop {
+    :where(body[data-page="contact"]) #music-btn-desktop {
       position: fixed;
       top: 28px;
       left: 36px;
@@ -345,17 +351,17 @@
       opacity: 0;
     }
 
-    #music-btn-desktop:hover {
+    :where(body[data-page="contact"]) #music-btn-desktop:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.22);
       transform: scale(1.1);
     }
 
-    #spectrum-canvas-desktop {
+    :where(body[data-page="contact"]) #spectrum-canvas-desktop {
       display: block;
     }
 
-    #music-btn-desktop.playing {
+    :where(body[data-page="contact"]) #music-btn-desktop.playing {
       animation: musicPulse 2s ease infinite, fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s forwards;
     }
 
@@ -366,15 +372,15 @@
     }
 
     @media (max-width: 768px) {
-      #music-btn-desktop {
+      :where(body[data-page="contact"]) #music-btn-desktop {
         display: none !important;
       }
 
-      #mobile-topbar {
+      :where(body[data-page="contact"]) #mobile-topbar {
         display: flex;
       }
 
-      #mobile-topbar #music-btn {
+      :where(body[data-page="contact"]) #mobile-topbar #music-btn {
         position: static;
         top: auto;
         left: auto;
@@ -385,7 +391,7 @@
     }
 
     /* ── Click Particles ── */
-    .click-particle {
+    :where(body[data-page="contact"]) .click-particle {
       position: fixed;
       pointer-events: none;
       z-index: 99998;
@@ -407,12 +413,12 @@
     }
 
     /* ── Hover Glows for Interactive Elements ── */
-    #navbar .nav-link:hover,
-    #navbar .nav-cta:hover {
+    :where(body[data-page="contact"]) #navbar .nav-link:hover,
+    :where(body[data-page="contact"]) #navbar .nav-cta:hover {
       text-shadow: 0 0 12px rgba(140, 210, 255, 0.4);
     }
 
-    .mobile-logo-link {
+    :where(body[data-page="contact"]) .mobile-logo-link {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
@@ -422,13 +428,13 @@
       text-decoration: none;
     }
 
-    .mobile-logo {
+    :where(body[data-page="contact"]) .mobile-logo {
       height: 32px;
       width: auto;
       display: block;
     }
 
-    #mobile-menu {
+    :where(body[data-page="contact"]) #mobile-menu {
       position: fixed;
       inset: 0;
       z-index: 430;
@@ -443,12 +449,12 @@
       justify-content: center;
     }
 
-    #mobile-menu.open {
+    :where(body[data-page="contact"]) #mobile-menu.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .mobile-menu-panel {
+    :where(body[data-page="contact"]) .mobile-menu-panel {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -456,7 +462,7 @@
       padding: 20px 24px 40px;
     }
 
-    .mobile-menu-link {
+    :where(body[data-page="contact"]) .mobile-menu-link {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -470,28 +476,28 @@
       transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover {
+    :where(body[data-page="contact"]) .mobile-menu-link:hover {
       transform: translateY(-3px) scale(1.04);
     }
 
-    .mobile-menu-link.active {
+    :where(body[data-page="contact"]) .mobile-menu-link.active {
       color: #fff;
     }
 
-    .mobile-menu-title {
+    :where(body[data-page="contact"]) .mobile-menu-title {
       font-family: 'Burgundia', cursive;
       font-size: clamp(38px, 10vw, 68px);
       line-height: 1.1;
       transition: color 0.38s ease, text-shadow 0.38s ease, letter-spacing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover .mobile-menu-title {
+    :where(body[data-page="contact"]) .mobile-menu-link:hover .mobile-menu-title {
       color: #fff;
       letter-spacing: 0.07em;
       text-shadow: 0 0 16px rgba(140, 215, 255, 0.9), 0 0 40px rgba(80, 165, 255, 0.55), 0 0 80px rgba(60, 120, 255, 0.28);
     }
 
-    .mobile-menu-desc {
+    :where(body[data-page="contact"]) .mobile-menu-desc {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.2em;
@@ -500,21 +506,21 @@
       transition: color 0.38s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover .mobile-menu-desc {
+    :where(body[data-page="contact"]) .mobile-menu-link:hover .mobile-menu-desc {
       color: rgba(255, 255, 255, 0.62);
       transform: translateY(-1px);
     }
 
-    .mobile-menu-link.active .mobile-menu-title {
+    :where(body[data-page="contact"]) .mobile-menu-link.active .mobile-menu-title {
       color: #fff;
       text-shadow: 0 0 12px rgba(140, 215, 255, 0.7), 0 0 32px rgba(80, 165, 255, 0.4);
     }
 
-    .mobile-menu-link.active .mobile-menu-desc {
+    :where(body[data-page="contact"]) .mobile-menu-link.active .mobile-menu-desc {
       color: rgba(140, 210, 255, 0.65);
     }
 
-    .mobile-menu-link.active::after {
+    :where(body[data-page="contact"]) .mobile-menu-link.active::after {
       content: '';
       position: absolute;
       bottom: 4px;
@@ -526,7 +532,7 @@
       background: rgba(140, 210, 255, 0.85);
     }
 
-    #menu-close-mobile {
+    :where(body[data-page="contact"]) #menu-close-mobile {
       position: fixed;
       top: 18px;
       right: 16px;
@@ -547,7 +553,7 @@
       transition: opacity 0.4s ease, background 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    #menu-close-mobile svg {
+    :where(body[data-page="contact"]) #menu-close-mobile svg {
       width: 20px;
       height: 20px;
       fill: none;
@@ -558,17 +564,17 @@
       display: block;
     }
 
-    #menu-close-mobile.visible {
+    :where(body[data-page="contact"]) #menu-close-mobile.visible {
       display: flex;
     }
 
-    #menu-close-mobile:hover {
+    :where(body[data-page="contact"]) #menu-close-mobile:hover {
       background: rgba(255, 255, 255, 0.15);
       transform: rotate(90deg) scale(1.1);
     }
 
     /* ── MAIN ── */
-    main.page {
+    :where(body[data-page="contact"]) main.page {
       position: relative;
       z-index: 1;
       flex: 1;
@@ -588,7 +594,7 @@
       }
     }
 
-    .section-label {
+    :where(body[data-page="contact"]) .section-label {
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.32em;
@@ -600,7 +606,7 @@
       animation: fadeUp 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s forwards;
     }
 
-    .page-title {
+    :where(body[data-page="contact"]) .page-title {
       font-family: 'Burgundia', cursive;
       font-size: clamp(52px, 8vw, 84px);
       text-align: center;
@@ -613,7 +619,7 @@
     /* ══════════════════════════
        FOOTER
     ══════════════════════════ */
-    footer {
+    :where(body[data-page="contact"]) footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -625,13 +631,13 @@
       transform: translateY(20px);
     }
 
-    .social-links {
+    :where(body[data-page="contact"]) .social-links {
       display: flex;
       gap: 16px;
       align-items: center;
     }
 
-    .social-links a {
+    :where(body[data-page="contact"]) .social-links a {
       color: rgba(255, 255, 255, 0.55);
       text-decoration: none;
       display: flex;
@@ -639,18 +645,18 @@
       transition: color 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .social-links a:hover {
+    :where(body[data-page="contact"]) .social-links a:hover {
       color: #fff;
       transform: translateY(-3px) scale(1.15);
     }
 
-    .social-links svg {
+    :where(body[data-page="contact"]) .social-links svg {
       width: 20px;
       height: 20px;
       fill: currentColor;
     }
 
-    .copyright {
+    :where(body[data-page="contact"]) .copyright {
       font-size: 10px;
       letter-spacing: 0.18em;
       color: rgba(255, 255, 255, 0.4);
@@ -659,49 +665,49 @@
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
-      * {
+      :where(html:has(> body[data-page="contact"])), :where(body[data-page="contact"]), :where(body[data-page="contact"]) * {
         cursor: auto !important;
       }
 
-      a,
-      button,
-      .nav-link,
-      .nav-cta {
+      :where(body[data-page="contact"]) a,
+      :where(body[data-page="contact"]) button,
+      :where(body[data-page="contact"]) .nav-link,
+      :where(body[data-page="contact"]) .nav-cta {
         cursor: pointer !important;
       }
 
-      #cursor-dot,
-      #cursor-canvas {
+      :where(body[data-page="contact"]) #cursor-dot,
+      :where(body[data-page="contact"]) #cursor-canvas {
         display: none !important;
       }
 
-      #navbar-wrap {
+      :where(body[data-page="contact"]) #navbar-wrap {
         display: none;
       }
 
-      #mobile-topbar {
+      :where(body[data-page="contact"]) #mobile-topbar {
         display: flex;
         width: calc(100% - 32px);
         left: 16px;
       }
 
-      main.page {
+      :where(body[data-page="contact"]) main.page {
         padding: 112px 24px 60px;
       }
 
-      footer {
+      :where(body[data-page="contact"]) footer {
         padding: 16px 24px 24px;
       }
     }
 
     /* Scroll-reveal base */
-    .sr-elem {
+    :where(body[data-page="contact"]) .sr-elem {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) var(--sr-delay, 0s), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) var(--sr-delay, 0s);
     }
 
-    .sr-elem.sr-vis {
+    :where(body[data-page="contact"]) .sr-elem.sr-vis {
       opacity: 1;
       transform: translateY(0);
     }
@@ -711,15 +717,15 @@
    ════════════════════════════════════════ */
 
 /* Keyboard focus visibility */
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+:where(body[data-page="contact"]) a:focus-visible, :where(body[data-page="contact"]) button:focus-visible, :where(body[data-page="contact"]) [tabindex]:focus-visible {
   outline: 2px solid rgba(160,210,255,0.9);
   outline-offset: 3px;
 }
 
 /* Touch devices: restore native cursor, hide custom cursor layers */
 @media (hover: none), (pointer: coarse) {
-  *, *::before, *::after { cursor: auto !important; }
-  #cursor-dot, #cursor-canvas { display: none !important; }
+  :where(html:has(> body[data-page="contact"])), :where(body[data-page="contact"]), :where(body[data-page="contact"]) *, :where(html:has(> body[data-page="contact"]))::before, :where(body[data-page="contact"])::before, :where(body[data-page="contact"]) *::before, :where(html:has(> body[data-page="contact"]))::after, :where(body[data-page="contact"])::after, :where(body[data-page="contact"]) *::after { cursor: auto !important; }
+  :where(body[data-page="contact"]) #cursor-dot, :where(body[data-page="contact"]) #cursor-canvas { display: none !important; }
 }
 
 /* ════════════════════════════════════════
@@ -727,36 +733,36 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
    ════════════════════════════════════════ */
 
 /* ── Social & stream cards: press-down click feedback ── */
-.social-card:active,
-.stream-card:active {
+:where(body[data-page="contact"]) .social-card:active,
+:where(body[data-page="contact"]) .stream-card:active {
   transform: translateY(0) scale(0.98) !important;
   transition: transform 0.1s ease !important;
 }
 
 /* ── Platform cards ── */
-.platform-card:active {
+:where(body[data-page="contact"]) .platform-card:active {
   transform: translateY(0) !important;
   transition: transform 0.1s ease !important;
 }
 
 /* ── Social links ── */
-.social-links a:active {
+:where(body[data-page="contact"]) .social-links a:active {
   transform: translateY(0) scale(0.88) !important;
   transition: transform 0.08s ease !important;
 }
 
 /* ── Music button ── */
-#music-btn:active,
-#music-btn-desktop:active { transform: scale(0.88) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="contact"]) #music-btn:active,
+:where(body[data-page="contact"]) #music-btn-desktop:active { transform: scale(0.88) !important; transition: transform 0.08s ease !important; }
 
 /* ── Nav CTA ── */
-.nav-cta:active { transform: translateY(0) scale(0.96) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="contact"]) .nav-cta:active { transform: translateY(0) scale(0.96) !important; transition: transform 0.08s ease !important; }
 
 /* ── Mobile menu close ── */
-#menu-close-mobile:active { transform: rotate(90deg) scale(0.88) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="contact"]) #menu-close-mobile:active { transform: rotate(90deg) scale(0.88) !important; transition: transform 0.08s ease !important; }
 
 /* ── Add transform transition to social-card for active release smoothness ── */
-.social-card,
-.stream-card {
+:where(body[data-page="contact"]) .social-card,
+:where(body[data-page="contact"]) .stream-card {
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }

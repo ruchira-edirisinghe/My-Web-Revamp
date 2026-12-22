@@ -1,13 +1,19 @@
-*,
-*::before,
-*::after {
+/* Scoped to the About page: every rule sits under :where(body[data-page="about"]),
+   set by lib/useBodyDataPage.ts. Next keeps every stylesheet it has loaded,
+   so without the scope these page-wide rules (.page, footer, the nav...)
+   restyled whichever page was opened next. :where() adds no specificity.
+   New rules here need the same prefix. */
+
+:where(html:has(> body[data-page="about"])), :where(body[data-page="about"]), :where(body[data-page="about"]) *,
+:where(html:has(> body[data-page="about"]))::before, :where(body[data-page="about"])::before, :where(body[data-page="about"]) *::before,
+:where(html:has(> body[data-page="about"]))::after, :where(body[data-page="about"])::after, :where(body[data-page="about"]) *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   cursor: none;
 }
 
-:root {
+:where(body[data-page="about"]) {
   --bg: #02030a;
   --white: #ffffff;
   --muted: rgba(255, 255, 255, 0.72);
@@ -17,13 +23,13 @@
   --aurora-color2: rgba(79, 70, 229, 0.2);
 }
 
-html,
-body {
+html:where(:has(> body[data-page="about"])),
+body:where([data-page="about"]) {
   width: 100%;
   min-height: 100%;
 }
 
-body {
+body:where([data-page="about"]) {
   background: var(--bg);
   color: var(--white);
   font-family: 'Montserrat', sans-serif;
@@ -129,8 +135,8 @@ opacity: 0.7;
 ══════════════════════════════════════ */
 
 /* ── Canvases ── */
-#space-canvas,
-#cursor-canvas {
+:where(body[data-page="about"]) #space-canvas,
+:where(body[data-page="about"]) #cursor-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -138,16 +144,16 @@ opacity: 0.7;
   pointer-events: none;
 }
 
-#space-canvas {
+:where(body[data-page="about"]) #space-canvas {
   z-index: 0;
 }
 
-#cursor-canvas {
+:where(body[data-page="about"]) #cursor-canvas {
   z-index: 9997;
 }
 
 /* Grain */
-body::before {
+body:where([data-page="about"])::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -159,7 +165,7 @@ body::before {
 }
 
 /* Vignette */
-body::after {
+body:where([data-page="about"])::after {
   content: '';
   position: fixed;
   inset: 0;
@@ -168,12 +174,12 @@ body::after {
   background: radial-gradient(ellipse at center, transparent 30%, rgba(2, 3, 10, 0.5) 100%);
 }
 
-.tagline-br {
+:where(body[data-page="about"]) .tagline-br {
   display: none;
 }
 
 @media (max-width:768px) {
-  .tagline-br {
+  :where(body[data-page="about"]) .tagline-br {
     display: block;
   }
 }
@@ -182,7 +188,7 @@ body::after {
    FLOATING NAV BAR
 ══════════════════════════════════════ */
 /* ── Navbar wrapper (logo + pill side by side) ── */
-#navbar-wrap {
+:where(body[data-page="about"]) #navbar-wrap {
   position: fixed;
   top: 24px;
   left: 0;
@@ -202,8 +208,8 @@ body::after {
 }
 
 /* Re-enable clicking on the actual header elements */
-#navbar-wrap>a,
-#navbar-wrap>#navbar {
+:where(body[data-page="about"]) #navbar-wrap>a,
+:where(body[data-page="about"]) #navbar-wrap>#navbar {
   pointer-events: auto;
 }
 
@@ -220,7 +226,7 @@ body::after {
 }
 
 /* Logo outside the pill */
-.nav-logo {
+:where(body[data-page="about"]) .nav-logo {
   height: 40px;
   width: auto;
   display: block;
@@ -228,7 +234,7 @@ body::after {
   flex-shrink: 0;
 }
 
-a:has(.nav-logo) {
+:where(body[data-page="about"]) a:has(.nav-logo) {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -236,7 +242,7 @@ a:has(.nav-logo) {
 }
 
 /* The pill itself */
-#navbar {
+:where(body[data-page="about"]) #navbar {
   display: flex;
   align-items: center;
   gap: 0;
@@ -252,7 +258,7 @@ a:has(.nav-logo) {
 }
 
 /* Divider */
-.nav-divider {
+:where(body[data-page="about"]) .nav-divider {
   width: 1px;
   height: 22px;
   background: rgba(255, 255, 255, 0.2);
@@ -261,13 +267,13 @@ a:has(.nav-logo) {
 }
 
 /* Nav links */
-.nav-links {
+:where(body[data-page="about"]) .nav-links {
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
-.nav-link {
+:where(body[data-page="about"]) .nav-link {
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -281,18 +287,18 @@ a:has(.nav-logo) {
   transition: color 0.3s ease, background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.nav-link:hover {
+:where(body[data-page="about"]) .nav-link:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.09);
   transform: translateY(-1px);
 }
 
-.nav-link.active {
+:where(body[data-page="about"]) .nav-link.active {
   color: #fff;
   background: rgba(255, 255, 255, 0.14);
 }
 
-.nav-link.active::after {
+:where(body[data-page="about"]) .nav-link.active::after {
   content: '';
   position: absolute;
   bottom: 5px;
@@ -305,7 +311,7 @@ a:has(.nav-logo) {
 }
 
 /* Say Hi CTA */
-.nav-cta {
+:where(body[data-page="about"]) .nav-cta {
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 700;
@@ -322,7 +328,7 @@ a:has(.nav-logo) {
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.nav-cta:hover {
+:where(body[data-page="about"]) .nav-cta:hover {
   background: #ffffff;
   color: #0a0b14;
   transform: translateY(-1px) scale(1.05);
@@ -331,13 +337,13 @@ a:has(.nav-logo) {
 /* ══════════════════════════════════════
    MOBILE NAV SYSTEM
 ══════════════════════════════════════ */
-#mobile-topbar,
-#mobile-menu {
+:where(body[data-page="about"]) #mobile-topbar,
+:where(body[data-page="about"]) #mobile-menu {
   display: none;
 }
 
-.glass-round-btn,
-#music-btn {
+:where(body[data-page="about"]) .glass-round-btn,
+:where(body[data-page="about"]) #music-btn {
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -359,20 +365,20 @@ a:has(.nav-logo) {
     border-color 0.3s ease;
 }
 
-.glass-round-btn:hover,
-#music-btn:hover {
+:where(body[data-page="about"]) .glass-round-btn:hover,
+:where(body[data-page="about"]) #music-btn:hover {
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.22);
   transform: translateY(-1px) scale(1.05);
 }
 
-#menu-btn {
+:where(body[data-page="about"]) #menu-btn {
   position: relative;
   gap: 5px;
   flex-direction: column;
 }
 
-#menu-btn span {
+:where(body[data-page="about"]) #menu-btn span {
   width: 16px;
   height: 1.7px;
   border-radius: 999px;
@@ -380,15 +386,15 @@ a:has(.nav-logo) {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-#menu-btn.is-open span:first-child {
+:where(body[data-page="about"]) #menu-btn.is-open span:first-child {
   transform: translateY(3.6px) rotate(45deg);
 }
 
-#menu-btn.is-open span:last-child {
+:where(body[data-page="about"]) #menu-btn.is-open span:last-child {
   transform: translateY(-3.6px) rotate(-45deg);
 }
 
-#mobile-topbar {
+:where(body[data-page="about"]) #mobile-topbar {
   position: fixed;
   top: 18px;
   left: 16px;
@@ -400,7 +406,7 @@ a:has(.nav-logo) {
   animation: fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
 }
 
-.mobile-logo-link {
+:where(body[data-page="about"]) .mobile-logo-link {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -410,14 +416,14 @@ a:has(.nav-logo) {
   text-decoration: none;
 }
 
-.mobile-logo {
+:where(body[data-page="about"]) .mobile-logo {
   height: 32px;
   width: auto;
   display: block;
 }
 
 /* ── Mobile menu overlay - Great Vibes style matching index.html ── */
-#mobile-menu {
+:where(body[data-page="about"]) #mobile-menu {
   position: fixed;
   inset: 0;
   z-index: 430;
@@ -434,12 +440,12 @@ a:has(.nav-logo) {
   justify-content: center;
 }
 
-#mobile-menu.open {
+:where(body[data-page="about"]) #mobile-menu.open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.mobile-menu-panel {
+:where(body[data-page="about"]) .mobile-menu-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -448,7 +454,7 @@ a:has(.nav-logo) {
 }
 
 /* Menu item - Great Vibes style */
-.mobile-menu-link {
+:where(body[data-page="about"]) .mobile-menu-link {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -464,11 +470,11 @@ a:has(.nav-logo) {
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.mobile-menu-link:hover {
+:where(body[data-page="about"]) .mobile-menu-link:hover {
   transform: translateY(-3px) scale(1.04);
 }
 
-.mobile-menu-title {
+:where(body[data-page="about"]) .mobile-menu-title {
   font-family: 'Burgundia', cursive;
   font-size: clamp(38px, 10vw, 68px);
   font-weight: 400;
@@ -478,7 +484,7 @@ a:has(.nav-logo) {
   transition: color 0.38s ease, text-shadow 0.38s ease, letter-spacing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.mobile-menu-link:hover .mobile-menu-title {
+:where(body[data-page="about"]) .mobile-menu-link:hover .mobile-menu-title {
   color: #fff;
   letter-spacing: 0.07em;
   text-shadow:
@@ -487,7 +493,7 @@ a:has(.nav-logo) {
     0 0 80px rgba(60, 120, 255, 0.28);
 }
 
-.mobile-menu-desc {
+:where(body[data-page="about"]) .mobile-menu-desc {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(10px, 2.5vw, 12px);
   font-weight: 400;
@@ -498,24 +504,24 @@ a:has(.nav-logo) {
   transition: color 0.38s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.mobile-menu-link:hover .mobile-menu-desc {
+:where(body[data-page="about"]) .mobile-menu-link:hover .mobile-menu-desc {
   color: rgba(255, 255, 255, 0.62);
   transform: translateY(-1px);
 }
 
 /* Active / selected state */
-.mobile-menu-link.active .mobile-menu-title {
+:where(body[data-page="about"]) .mobile-menu-link.active .mobile-menu-title {
   color: #fff;
   text-shadow:
     0 0 12px rgba(140, 215, 255, 0.7),
     0 0 32px rgba(80, 165, 255, 0.4);
 }
 
-.mobile-menu-link.active .mobile-menu-desc {
+:where(body[data-page="about"]) .mobile-menu-link.active .mobile-menu-desc {
   color: rgba(140, 210, 255, 0.65);
 }
 
-.mobile-menu-link.active::after {
+:where(body[data-page="about"]) .mobile-menu-link.active::after {
   content: '';
   position: absolute;
   bottom: 4px;
@@ -528,7 +534,7 @@ a:has(.nav-logo) {
 }
 
 /* Close button for mobile menu */
-#menu-close-mobile {
+:where(body[data-page="about"]) #menu-close-mobile {
   position: fixed;
   top: 18px;
   right: 16px;
@@ -550,7 +556,7 @@ a:has(.nav-logo) {
   -webkit-backdrop-filter: blur(10px);
 }
 
-#menu-close-mobile svg {
+:where(body[data-page="about"]) #menu-close-mobile svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -561,18 +567,18 @@ a:has(.nav-logo) {
   display: block;
 }
 
-#menu-close-mobile.visible {
+:where(body[data-page="about"]) #menu-close-mobile.visible {
   opacity: 1;
   pointer-events: all;
 }
 
-#menu-close-mobile:hover {
+:where(body[data-page="about"]) #menu-close-mobile:hover {
   background: rgba(255, 255, 255, 0.15);
   transform: rotate(90deg) scale(1.1);
 }
 
 /* keep desktop music button */
-#music-btn {
+:where(body[data-page="about"]) #music-btn {
   position: fixed;
   top: 28px;
   left: 36px;
@@ -582,19 +588,19 @@ a:has(.nav-logo) {
 }
 
 @media (max-width: 768px) {
-  #navbar-wrap {
+  :where(body[data-page="about"]) #navbar-wrap {
     display: none;
   }
 
-  #mobile-topbar {
+  :where(body[data-page="about"]) #mobile-topbar {
     display: flex;
   }
 
-  #mobile-menu {
+  :where(body[data-page="about"]) #mobile-menu {
     display: flex;
   }
 
-  #mobile-topbar #music-btn {
+  :where(body[data-page="about"]) #mobile-topbar #music-btn {
     position: static;
     top: auto;
     left: auto;
@@ -603,15 +609,15 @@ a:has(.nav-logo) {
     flex-shrink: 0;
   }
 
-  .page {
+  :where(body[data-page="about"]) .page {
     padding: 112px 24px 60px;
   }
 
-  .nav-logo {
+  :where(body[data-page="about"]) .nav-logo {
     height: 36px;
   }
 
-  footer {
+  :where(body[data-page="about"]) footer {
     padding: 16px 24px 24px;
   }
 }
@@ -619,7 +625,7 @@ a:has(.nav-logo) {
 /* ══════════════════════════════════════
    PAGE LAYOUT
 ══════════════════════════════════════ */
-.page {
+:where(body[data-page="about"]) .page {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -633,7 +639,7 @@ a:has(.nav-logo) {
 }
 
 /* ── Section heading ── */
-.section-label {
+:where(body[data-page="about"]) .section-label {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.35em;
@@ -645,7 +651,7 @@ a:has(.nav-logo) {
   margin-bottom: 24px;
 }
 
-.page-title {
+:where(body[data-page="about"]) .page-title {
   font-family: 'Burgundia', cursive;
   font-size: clamp(52px, 7vw, 74px);
   color: var(--white);
@@ -659,7 +665,7 @@ a:has(.nav-logo) {
 
 /* Skills grid */
 
-.skill-tag {
+:where(body[data-page="about"]) .skill-tag {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50px;
@@ -672,7 +678,7 @@ a:has(.nav-logo) {
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.skill-tag:hover {
+:where(body[data-page="about"]) .skill-tag:hover {
   background: rgba(100, 180, 255, 0.12);
   border-color: rgba(100, 180, 255, 0.35);
   color: rgba(180, 220, 255, 0.95);
@@ -680,7 +686,7 @@ a:has(.nav-logo) {
 }
 
 /* ── Footer ── */
-footer {
+:where(body[data-page="about"]) footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -696,7 +702,7 @@ footer {
    NAV FADE MASK - content vanishes near nav
 ══════════════════════════════════════ */
 /* Fixed top gradient that sits above page content but below the nav */
-#nav-fade-mask {
+:where(body[data-page="about"]) #nav-fade-mask {
   position: fixed;
   top: 0;
   left: 0;
@@ -714,7 +720,7 @@ footer {
 }
 
 @media (max-width: 768px) {
-  #nav-fade-mask {
+  :where(body[data-page="about"]) #nav-fade-mask {
     height: 90px;
     /* mobile: covers topbar area */
     z-index: 440;
@@ -727,31 +733,31 @@ footer {
   }
 }
 
-.social-links {
+:where(body[data-page="about"]) .social-links {
   display: flex;
   gap: 16px;
   align-items: center;
 }
 
-.social-links a {
+:where(body[data-page="about"]) .social-links a {
   color: rgba(255, 255, 255, 0.55);
   transition: color 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   display: flex;
   align-items: center;
 }
 
-.social-links a:hover {
+:where(body[data-page="about"]) .social-links a:hover {
   color: #fff;
   transform: translateY(-3px) scale(1.15);
 }
 
-.social-links svg {
+:where(body[data-page="about"]) .social-links svg {
   width: 20px;
   height: 20px;
   fill: currentColor;
 }
 
-.copyright {
+:where(body[data-page="about"]) .copyright {
   font-size: 10px;
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.4);
@@ -759,7 +765,7 @@ footer {
 }
 
 /* ── Desktop music button ── */
-#music-btn-desktop {
+:where(body[data-page="about"]) #music-btn-desktop {
   position: fixed;
   top: 28px;
   left: 36px;
@@ -780,16 +786,16 @@ footer {
   opacity: 0;
 }
 
-#music-btn-desktop:hover {
+:where(body[data-page="about"]) #music-btn-desktop:hover {
   background: rgba(255, 255, 255, 0.15);
   transform: scale(1.1);
 }
 
-#spectrum-canvas-desktop {
+:where(body[data-page="about"]) #spectrum-canvas-desktop {
   display: block;
 }
 
-#music-btn-desktop.playing {
+:where(body[data-page="about"]) #music-btn-desktop.playing {
   animation: musicPulse 2s ease infinite, fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s forwards;
 }
 
@@ -800,7 +806,7 @@ footer {
 }
 
 @media (max-width: 768px) {
-  #music-btn-desktop {
+  :where(body[data-page="about"]) #music-btn-desktop {
     display: none !important;
   }
 }
@@ -808,7 +814,7 @@ footer {
 /* ══════════════════════════════════════
    CV MODAL
 ══════════════════════════════════════ */
-#cv-modal-overlay {
+:where(body[data-page="about"]) #cv-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 9990;
@@ -822,17 +828,17 @@ footer {
   transition: opacity 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-#cv-modal-overlay.active {
+:where(body[data-page="about"]) #cv-modal-overlay.active {
   opacity: 1;
   pointer-events: all;
 }
 
 /* ── Cursor ── */
-* {
+:where(html:has(> body[data-page="about"])), :where(body[data-page="about"]), :where(body[data-page="about"]) * {
   cursor: none !important;
 }
 
-#cursor-dot {
+:where(body[data-page="about"]) #cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
@@ -847,7 +853,7 @@ footer {
 }
 
 /* ── Click particles ── */
-.click-particle {
+:where(body[data-page="about"]) .click-particle {
   position: fixed;
   border-radius: 50%;
   pointer-events: none;
@@ -884,28 +890,28 @@ footer {
 /* ── Responsive ── */
 @media (max-width: 768px) {
 
-  .page {
+  :where(body[data-page="about"]) .page {
     padding: 120px 24px 60px;
   }
 
-  #navbar-wrap {
+  :where(body[data-page="about"]) #navbar-wrap {
     gap: 12px;
   }
 
-  #navbar {
+  :where(body[data-page="about"]) #navbar {
     padding: 4px 4px 4px 4px;
   }
 
-  .nav-link {
+  :where(body[data-page="about"]) .nav-link {
     padding: 7px 10px;
     font-size: 10px;
   }
 
-  .nav-logo {
+  :where(body[data-page="about"]) .nav-logo {
     height: 36px;
   }
 
-  footer {
+  :where(body[data-page="about"]) footer {
     padding: 16px 24px 24px;
   }
 }
@@ -919,7 +925,7 @@ footer {
 /* ── Animated arc decoration ── */
 
 /* "Download CV" - styled like an active nav-link */
-.hero-cta-primary {
+:where(body[data-page="about"]) .hero-cta-primary {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -938,12 +944,12 @@ footer {
   transition: background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.hero-cta-primary:hover {
+:where(body[data-page="about"]) .hero-cta-primary:hover {
   background: rgba(255, 255, 255, 0.22);
   transform: translateY(-1px);
 }
 
-.hero-cta-primary svg {
+:where(body[data-page="about"]) .hero-cta-primary svg {
   width: 12px;
   height: 12px;
   stroke: currentColor;
@@ -955,7 +961,7 @@ footer {
 }
 
 /* "View My Work" - styled like the nav-cta ghost */
-.hero-cta-ghost {
+:where(body[data-page="about"]) .hero-cta-ghost {
   display: inline-flex;
   align-items: center;
   color: rgba(255, 255, 255, 0.75);
@@ -972,7 +978,7 @@ footer {
   transition: background 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.hero-cta-ghost:hover {
+:where(body[data-page="about"]) .hero-cta-ghost:hover {
   background: #ffffff;
   color: #0a0b14;
   transform: translateY(-1px) scale(1.03);
@@ -983,13 +989,13 @@ footer {
 
   /* Pill: hugs content, one line, centred below text grid */
 
-  .hero-cta-ghost {
+  :where(body[data-page="about"]) .hero-cta-ghost {
     white-space: nowrap;
   }
 
   /* Comfortable tap targets for the hero buttons. */
-  .hero-cta-primary,
-  .hero-cta-ghost {
+  :where(body[data-page="about"]) .hero-cta-primary,
+  :where(body[data-page="about"]) .hero-cta-ghost {
     min-height: 44px;
     padding-top: 0;
     padding-bottom: 0;
@@ -998,7 +1004,7 @@ footer {
   }
 }
 
-.logo-ticker-wrap {
+:where(body[data-page="about"]) .logo-ticker-wrap {
   width: 100%;
   overflow: hidden;
   padding: 48px 0 0;
@@ -1017,7 +1023,7 @@ footer {
 }
 
 /* Inner: the moving container - scrolled by a Web Animation (lib/scripts/about.ts) */
-.logo-ticker-inner {
+:where(body[data-page="about"]) .logo-ticker-inner {
   display: flex;
   align-items: center;
   width: max-content;
@@ -1025,7 +1031,7 @@ footer {
 }
 
 /* Each set is a flex row of 7 logos */
-.ticker-set {
+:where(body[data-page="about"]) .ticker-set {
   display: flex;
   align-items: center;
   gap: 80px;
@@ -1033,7 +1039,7 @@ footer {
   flex-shrink: 0;
 }
 
-.ticker-logo {
+:where(body[data-page="about"]) .ticker-logo {
   height: 56px;
   width: auto;
   object-fit: contain;
@@ -1048,16 +1054,16 @@ footer {
 
 @media (max-width: 768px) {
 
-  .logo-ticker-wrap {
+  :where(body[data-page="about"]) .logo-ticker-wrap {
     padding: 32px 0 44px;
   }
 
-  .ticker-set {
+  :where(body[data-page="about"]) .ticker-set {
     gap: 52px;
     padding: 0 26px;
   }
 
-  .ticker-logo {
+  :where(body[data-page="about"]) .ticker-logo {
     height: 34px;
   }
 }
@@ -1075,7 +1081,7 @@ footer {
 ══════════════════════════════════════ */
 
 /* ── Animated particle canvas behind bio ── */
-#bio-canvas {
+:where(body[data-page="about"]) #bio-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1086,7 +1092,7 @@ footer {
 }
 
 /* ── Paragraphs ── */
-.bio-para {
+:where(body[data-page="about"]) .bio-para {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(12px, 1.15vw, 13.5px);
   font-weight: 400;
@@ -1101,7 +1107,7 @@ footer {
     transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) var(--para-delay, 0.05s);
 }
 
-.bio-para.bio-visible {
+:where(body[data-page="about"]) .bio-para.bio-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1109,7 +1115,7 @@ footer {
 @media (max-width: 768px) {
 
   /* Long centred lines at 12px were hard to read on a phone. */
-  .bio-para {
+  :where(body[data-page="about"]) .bio-para {
     font-size: 14.5px;
     line-height: 1.75;
     text-align: left;
@@ -1128,7 +1134,7 @@ footer {
    CONTENT CREATOR / GAMING SECTION
 ══════════════════════════════════════ */
 
-.platform-card::before {
+:where(body[data-page="about"]) .platform-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -1138,7 +1144,7 @@ footer {
   background: linear-gradient(90deg, transparent, var(--pc-spec, rgba(255, 255, 255, 0.18)), transparent);
 }
 
-.platform-card::after {
+:where(body[data-page="about"]) .platform-card::after {
   content: '';
   position: absolute;
   bottom: -30px;
@@ -1151,12 +1157,12 @@ footer {
   pointer-events: none;
 }
 
-.platform-card.gc-vis {
+:where(body[data-page="about"]) .platform-card.gc-vis {
   opacity: 1;
   transform: translateY(0);
 }
 
-.platform-card:hover {
+:where(body[data-page="about"]) .platform-card:hover {
   border-color: var(--pc-border, rgba(255, 255, 255, 0.3));
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5),
     0 0 32px var(--pc-glow, rgba(255, 255, 255, 0.06));
@@ -1164,7 +1170,7 @@ footer {
 }
 
 /* Platform colour themes */
-.platform-card.pc-yt {
+:where(body[data-page="about"]) .platform-card.pc-yt {
   --pc-color: #ff4444;
   --pc-glow: rgba(255, 68, 68, 0.35);
   --pc-border: rgba(255, 68, 68, 0.35);
@@ -1172,7 +1178,7 @@ footer {
   --pc-spec: rgba(255, 100, 100, 0.4);
 }
 
-.platform-card.pc-fb {
+:where(body[data-page="about"]) .platform-card.pc-fb {
   --pc-color: #4f8ef7;
   --pc-glow: rgba(80, 140, 255, 0.35);
   --pc-border: rgba(80, 140, 255, 0.32);
@@ -1180,7 +1186,7 @@ footer {
   --pc-spec: rgba(100, 160, 255, 0.4);
 }
 
-.platform-card.pc-tt {
+:where(body[data-page="about"]) .platform-card.pc-tt {
   --pc-color: #ffffff;
   --pc-glow: rgba(254, 44, 85, 0.35);
   --pc-border: rgba(254, 44, 85, 0.30);
@@ -1188,7 +1194,7 @@ footer {
   --pc-spec: rgba(254, 44, 85, 0.35);
 }
 
-.platform-card.pc-tw {
+:where(body[data-page="about"]) .platform-card.pc-tw {
   --pc-color: #9147ff;
   --pc-glow: rgba(145, 70, 255, 0.4);
   --pc-border: rgba(145, 70, 255, 0.35);
@@ -1196,7 +1202,7 @@ footer {
   --pc-spec: rgba(160, 100, 255, 0.4);
 }
 
-.platform-card.pc-kick {
+:where(body[data-page="about"]) .platform-card.pc-kick {
   --pc-color: #53fc18;
   --pc-glow: rgba(83, 252, 24, 0.35);
   --pc-border: rgba(83, 252, 24, 0.3);
@@ -1208,7 +1214,7 @@ footer {
    REDIRECTION MODAL SYSTEM
    ══════════════════════════════════════ */
 
-#modal-detail-box {
+:where(body[data-page="about"]) #modal-detail-box {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -1225,7 +1231,7 @@ footer {
 /* ══════════════════════════════════════
    CV MODAL - inline styles (moved here)
 ══════════════════════════════════════ */
-#cv-close-btn {
+:where(body[data-page="about"]) #cv-close-btn {
             position: fixed;
             top: 16px;
             right: 20px;
@@ -1255,12 +1261,12 @@ footer {
             backdrop-filter: blur(10px);
           }
 
-          #cv-close-btn.visible {
+          :where(body[data-page="about"]) #cv-close-btn.visible {
             opacity: 1;
             pointer-events: all;
           }
 
-          #cv-close-btn:hover {
+          :where(body[data-page="about"]) #cv-close-btn:hover {
             background: rgba(255, 255, 255, 0.15);
             transform: rotate(90deg) scale(1.1);
           }
@@ -1270,15 +1276,15 @@ footer {
    ════════════════════════════════════════ */
 
 /* Keyboard focus visibility */
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+:where(body[data-page="about"]) a:focus-visible, :where(body[data-page="about"]) button:focus-visible, :where(body[data-page="about"]) [tabindex]:focus-visible {
   outline: 2px solid rgba(160,210,255,0.9);
   outline-offset: 3px;
 }
 
 /* Touch devices: restore native cursor, hide custom cursor layers */
 @media (hover: none), (pointer: coarse) {
-  *, *::before, *::after { cursor: auto !important; }
-  #cursor-dot, #cursor-canvas { display: none !important; }
+  :where(html:has(> body[data-page="about"])), :where(body[data-page="about"]), :where(body[data-page="about"]) *, :where(html:has(> body[data-page="about"]))::before, :where(body[data-page="about"])::before, :where(body[data-page="about"]) *::before, :where(html:has(> body[data-page="about"]))::after, :where(body[data-page="about"])::after, :where(body[data-page="about"]) *::after { cursor: auto !important; }
+  :where(body[data-page="about"]) #cursor-dot, :where(body[data-page="about"]) #cursor-canvas { display: none !important; }
 }
 
 /* ════════════════════════════════════════
@@ -1286,27 +1292,27 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
    ════════════════════════════════════════ */
 
 /* ── Platform cards: active press ── */
-.platform-card:active {
+:where(body[data-page="about"]) .platform-card:active {
   transform: translateY(0) !important;
   transition: transform 0.1s ease !important;
 }
 
 /* ── Skill tags: subtle scale on press ── */
-.skill-tag:active { transform: scale(0.93); transition: transform 0.08s ease; }
+:where(body[data-page="about"]) .skill-tag:active { transform: scale(0.93); transition: transform 0.08s ease; }
 
 /* ── Social links: press down ── */
-.social-links a:active {
+:where(body[data-page="about"]) .social-links a:active {
   transform: translateY(0) scale(0.88) !important;
   transition: transform 0.08s ease !important;
 }
 
 /* ── Music / glass round buttons: active press ── */
-.glass-round-btn:active,
-#music-btn:active,
-#music-btn-desktop:active { transform: scale(0.88) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="about"]) .glass-round-btn:active,
+:where(body[data-page="about"]) #music-btn:active,
+:where(body[data-page="about"]) #music-btn-desktop:active { transform: scale(0.88) !important; transition: transform 0.08s ease !important; }
 
 /* ── Nav CTA: active press ── */
-.nav-cta:active { transform: translateY(0) scale(0.96) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="about"]) .nav-cta:active { transform: translateY(0) scale(0.96) !important; transition: transform 0.08s ease !important; }
 
 /* ── Mobile menu close button: active press ── */
-#menu-close-mobile:active { transform: rotate(90deg) scale(0.88) !important; transition: transform 0.08s ease !important; }
+:where(body[data-page="about"]) #menu-close-mobile:active { transform: rotate(90deg) scale(0.88) !important; transition: transform 0.08s ease !important; }
