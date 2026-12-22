@@ -53,6 +53,25 @@ html[data-season='christmas'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-
   background-image: url('/Images/seasons/santa-hat.svg');
 }
 
+/* ── New Year: confetti and a gold shimmer, a party hat ──────────────── */
+html[data-season='newyear'] :where(#navbar, .lx-bar)::before {
+  content: ''; left: 28px; right: 28px; top: -10px; height: 18px;
+  background: url('/Images/seasons/confetti.svg') 0 0 / auto 18px repeat-x;
+}
+html[data-season='newyear'] :where(#navbar, .lx-bar)::after {
+  content: ''; inset: -1px; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(110deg, transparent 35%, #ffe08a 47%, #fff6d6 50%, #ffcf4a 53%, transparent 65%) 0 0 / 300% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ssn-sweep 5s linear infinite;
+}
+html[data-season='newyear'] #navbar { border-color: rgba(255, 207, 74, 0.35); }
+html[data-season='newyear'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after {
+  --l: 0.08; --t: -0.62; --w: 0.14; aspect-ratio: 48 / 60; rotate: -14deg;
+  background-image: url('/Images/seasons/party-hat.svg');
+}
+@keyframes ssn-sweep { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html[data-season] :where(#navbar, .lx-bar)::after,
   html[data-season] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after { animation: none !important; }
