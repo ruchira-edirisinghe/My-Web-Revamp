@@ -13,8 +13,11 @@
   font-family: Montserrat, sans-serif;
 }
 :where(.lx-pill) button { font: inherit; color: inherit; }
-/* The site's back-to-top button steps out of the way while the sections are open. */
-body:has(.lx-pill.open) .scroll-top-btn { opacity: 0 !important; pointer-events: none !important; }
+/* The site's back-to-top button steps out of the way while the sections are
+   open, and while the pill is up with its own Top button (pages without a
+   project link), so there's only ever one. */
+body:has(.lx-pill.open) .scroll-top-btn,
+body:has(.lx-pill.show button.lx-go) .scroll-top-btn { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 .lx-pill .lx-menu-t, .lx-pill .lx-go-t, .lx-pill small, .lx-pill b { margin: 0; }
 .lx-pill {
   position: fixed; z-index: 90; left: 50%; bottom: calc(12px + var(--safe-b)); width: min(calc(100% - 24px), 560px);
