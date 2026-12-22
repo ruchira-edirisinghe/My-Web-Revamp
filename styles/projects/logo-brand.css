@@ -107,7 +107,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .lb-step {
   position: relative; padding: 14px 14px 22px; border-radius: 22px;
-  background: var(--lb-card); border: 1px solid var(--lb-border);
+  background: var(--lb-card); border: 1px solid transparent;
 }
 .lb-step:not(:last-child)::after {
   content: ''; position: absolute; top: 34%; right: -16px; z-index: 2;
@@ -173,7 +173,7 @@ body:has(.lb) { overflow-x: clip; }
 
 /* ── 02 Logo ── */
 .lb-versions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.lb-ver { position: relative; margin: 0; aspect-ratio: 4 / 3; padding: 14%; box-sizing: border-box; border-radius: 22px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--lb-border); }
+.lb-ver { position: relative; margin: 0; aspect-ratio: 4 / 3; padding: 14%; box-sizing: border-box; border-radius: 22px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; }
 .lb-ver.is-light { background: var(--l); }
 .lb-ver.is-dark { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--d) 70%, #2a2f48), var(--d)); }
 .lb-ver .lb-art { width: 100%; height: 100%; }
@@ -190,7 +190,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .lb-way {
   position: relative; aspect-ratio: 1; border-radius: 20px; display: flex; align-items: center; justify-content: center;
-  padding: 20%; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20%; box-sizing: border-box; border: 1px solid transparent;
 }
 .lb-way .lb-mono, .lb-way .lb-art { width: 100%; height: 100%; }
 .lb-way .lb-art.is-plate { width: auto; aspect-ratio: 1; }
@@ -206,7 +206,7 @@ body:has(.lb) { overflow-x: clip; }
     linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--lb-card);
-  border: 1px solid var(--lb-border);
+  border: 1px solid transparent;
 }
 .lb-clear { --x: clamp(22px, 5vw, 54px); position: relative; padding: var(--x); border: 1.5px dashed color-mix(in srgb, var(--g) 70%, transparent); border-radius: 6px; width: min(100%, 460px); box-sizing: border-box; }
 .lb-x {
@@ -225,7 +225,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb-grid-art svg * { fill: none; stroke: color-mix(in srgb, var(--g) 80%, #000); stroke-width: 0.8; opacity: 0.55; vector-effect: non-scaling-stroke; }
 .lb-grid-rings * { stroke-dasharray: 4 3; }
 .lb-min {
-  display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: var(--lb-card); border: 1px solid var(--lb-border);
+  display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: var(--lb-card); border: 1px solid transparent;
 }
 .lb-min h3 { font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in srgb, var(--g) 85%, #fff); margin-bottom: 18px; }
 .lb-min-row { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
@@ -241,7 +241,7 @@ body:has(.lb) { overflow-x: clip; }
 .gx-rv.is-in.lb-ratio i { animation: lb-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes lb-grow { from { transform: scaleX(0); } }
 .lb-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.lb-swatch { border-radius: 20px; overflow: hidden; background: var(--lb-card); border: 1px solid var(--lb-border); }
+.lb-swatch { border-radius: 20px; overflow: hidden; background: var(--lb-card); border: 1px solid transparent; }
 .lb-swatch-chip {
   all: unset; box-sizing: border-box; cursor: pointer; position: relative;
   display: flex; flex-direction: column; justify-content: flex-end; width: 100%; aspect-ratio: 4 / 3; padding: 16px;
@@ -261,7 +261,7 @@ body:has(.lb) { overflow-x: clip; }
 
 /* ── 06 Type ── */
 .lb-type { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.lb-face { position: relative; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: var(--lb-card); border: 1px solid var(--lb-border); overflow: hidden; }
+.lb-face { position: relative; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: var(--lb-card); border: 1px solid transparent; overflow: hidden; }
 .lb-face-role { font-size: 10.5px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: color-mix(in srgb, var(--g) 85%, #fff); }
 .lb-aa {
   position: absolute; top: -0.1em; right: 0.08em;
@@ -282,7 +282,7 @@ body:has(.lb) { overflow-x: clip; }
 
 /* ── 07 Pattern ── */
 .lb-pats { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 16 / 9; }
-.lb-pat, .lb-crop { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.08); container-type: inline-size; }
+.lb-pat, .lb-crop { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid transparent; container-type: inline-size; }
 .lb-pat { background: var(--p); }
 .lb-pats > .lb-pat:first-child { grid-row: 1 / 3; }
 .lb-pat.is-dark { background: var(--d); }
@@ -311,7 +311,7 @@ body:has(.lb) { overflow-x: clip; }
 .lb.is-illustrated .lb-crop-big { opacity: 0.9; }
 
 /* ── 08 In the world: signage scenes ── */
-.lb-world { border-radius: 24px; overflow: hidden; border: 1px solid var(--lb-border); container-type: inline-size; }
+.lb-world { border-radius: 24px; overflow: hidden; border: 1px solid transparent; container-type: inline-size; }
 .sg { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
 .sg > * { position: absolute; }
 .sg .lb-art img { max-height: 100%; }
@@ -424,7 +424,7 @@ body:has(.lb) { overflow-x: clip; }
 .sg-board-legs i { width: 2cqi; background: linear-gradient(90deg, #2c2d36, #3c3d48, #2c2d36); }
 
 /* ── 09 Stationery ── */
-.lb-desk { border-radius: 24px; overflow: hidden; border: 1px solid var(--lb-border); container-type: inline-size; background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--g) 22%, #1d2033), #0c0d17 75%); }
+.lb-desk { border-radius: 24px; overflow: hidden; border: 1px solid transparent; container-type: inline-size; background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--g) 22%, #1d2033), #0c0d17 75%); }
 .st { position: relative; aspect-ratio: 16 / 10; }
 .st > * { position: absolute; box-shadow: 0 2cqi 5cqi -1cqi rgba(0, 0, 0, 0.55); }
 .st-lines { display: flex; flex-direction: column; gap: 0.9cqi; }
@@ -459,7 +459,7 @@ body:has(.lb) { overflow-x: clip; }
   position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; container-type: inline-size;
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--g) 26%, #1a1c30), #0c0d17 78%);
-  border: 1px solid var(--lb-border);
+  border: 1px solid transparent;
 }
 .ap:nth-child(2n) .ap-stage { background: radial-gradient(circle at 50% 35%, #f3f1ec, color-mix(in srgb, var(--l) 70%, #c9c6bf) 85%); }
 .ap-name { display: block; margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lb-muted); }
@@ -561,7 +561,7 @@ body:has(.lb) { overflow-x: clip; }
 
 /* ── 11 Do's and don'ts ── */
 .lb-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.lb-rule { border-radius: 20px; overflow: hidden; background: var(--lb-card); border: 1px solid var(--lb-border); }
+.lb-rule { border-radius: 20px; overflow: hidden; background: var(--lb-card); border: 1px solid transparent; }
 .lb-rule-vis { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 18%; box-sizing: border-box; background: var(--l); overflow: hidden; }
 .lb-rule-vis .lb-art { width: 100%; height: 100%; }
 .lb-rule-name { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: #fff; }
@@ -583,12 +583,12 @@ body:has(.lb) { overflow-x: clip; }
 .lb-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: clamp(56px, 8vw, 100px); }
 .lb-page {
   display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 18px; padding: 14px;
-  border-radius: 22px; background: var(--lb-card); border: 1px solid var(--lb-border); color: inherit; text-decoration: none;
+  border-radius: 22px; background: var(--lb-card); border: 1px solid transparent; color: inherit; text-decoration: none;
   transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
 }
 .lb-page.is-next { grid-template-columns: minmax(0, 1fr) 112px; text-align: right; }
 .lb-page.is-next .lb-page-art { order: 2; }
-.lb-page:hover, .lb-page:focus-visible { transform: translateY(-4px); border-color: color-mix(in srgb, var(--g) 55%, transparent); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--g) 70%, transparent); outline: none; }
+.lb-page:hover, .lb-page:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--g) 70%, transparent); outline: none; }
 .lb-page-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 14px; box-sizing: border-box; border-radius: 14px; background: #f7f7f5; }
 .lb-page-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .lb-page-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }

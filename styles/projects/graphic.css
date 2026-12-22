@@ -47,7 +47,7 @@
   border-radius: 14px;
   overflow: hidden;
   background: #0b0d18;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
   box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.3);
   transform: translate(-50%, -50%) translateX(var(--x, 0)) rotate(var(--rot, 0deg));
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
@@ -85,7 +85,7 @@
   display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 30px;
   padding: 34px 44px 34px 30px;
   border-radius: 30px;
-  border: 1px solid var(--gx-border);
+  border: 1px solid transparent;
   background:
     radial-gradient(70% 90% at 22% 50%, color-mix(in srgb, var(--a) 14%, transparent), transparent 70%),
     linear-gradient(160deg, rgba(22, 26, 44, 0.74), rgba(10, 12, 24, 0.6));
@@ -104,7 +104,6 @@
     radial-gradient(70% 90% at 78% 50%, color-mix(in srgb, var(--a) 14%, transparent), transparent 70%),
     linear-gradient(200deg, rgba(22, 26, 44, 0.74), rgba(10, 12, 24, 0.6)); }
 .gx-col:hover, .gx-col:has(.gx-stretch:focus-visible) {
-  border-color: color-mix(in srgb, var(--a) 50%, transparent);
   box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--a) 85%, transparent);
 }
 .gx-col:hover::before { opacity: 1; left: 0; right: 0; }
@@ -288,7 +287,7 @@
 .gx-card-media {
   position: relative; display: block;
   border-radius: 18px; overflow: hidden;
-  border: 1px solid var(--gx-border);
+  border: 1px solid transparent;
   background: #0b0d18;
   transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -305,7 +304,6 @@
 }
 .gx-card-zoom svg { width: 18px; height: 18px; fill: none; stroke: var(--a); stroke-width: 1.8; stroke-linecap: round; }
 .gx-card-btn:hover .gx-card-media, .gx-card-btn:focus-visible .gx-card-media {
-  border-color: color-mix(in srgb, var(--a) 55%, transparent);
   box-shadow: 0 26px 50px -26px color-mix(in srgb, var(--a) 85%, transparent);
   transform: translateY(-5px);
 }
@@ -386,7 +384,7 @@
   display: flex; flex-direction: column;
   padding: 10px;
   border-radius: 24px;
-  border: 1px solid var(--gx-border);
+  border: 1px solid transparent;
   background:
     radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--a) 9%, transparent), transparent 70%),
     linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 45%),
@@ -395,7 +393,7 @@
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
 }
 .gx-gallery:is(.is-logos, .is-squares, .is-mixed) .gx-card-btn::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
-.gx-gallery:is(.is-logos, .is-squares, .is-mixed) .gx-card-media { border-radius: 16px; border-color: rgba(255, 255, 255, 0.06); }
+.gx-gallery:is(.is-logos, .is-squares, .is-mixed) .gx-card-media { border-radius: 16px; }
 .gx-gallery:is(.is-logos, .is-squares, .is-mixed) .gx-card-btn:is(:hover, :focus-visible) .gx-card-media { transform: none; box-shadow: none; }
 .gx-gallery:is(.is-logos, .is-squares, .is-mixed) .gx-card:is(:hover, :has(:focus-visible)) {
   transform: translateY(-6px);
@@ -425,7 +423,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 24px;
   margin: 10px 0 30px; padding: 36px 44px; /* room for the middle card's hover lift */
   border-radius: 28px;
-  border: 1px solid var(--gx-border);
+  border: 1px solid transparent;
   background:
     radial-gradient(70% 100% at 80% 50%, color-mix(in srgb, var(--a) 16%, transparent), transparent 70%),
     linear-gradient(160deg, rgba(22, 26, 44, 0.74), rgba(10, 12, 24, 0.6));
@@ -434,7 +432,6 @@
   transition: border-color 0.35s ease, box-shadow 0.4s ease, opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .gx-next:hover, .gx-next:focus-visible {
-  border-color: color-mix(in srgb, var(--a) 55%, transparent);
   box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--a) 85%, transparent);
   outline: none;
 }
@@ -705,7 +702,7 @@ body:has(.gx-lb) #cursor-dot { box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.5), 0 0 8
     margin-bottom: 20px;
     padding: 6px;
     border-radius: 18px;
-    border: 1px solid var(--gx-border);
+    border: 1px solid transparent;
     background:
       radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--a) 9%, transparent), transparent 70%),
       linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 45%),
@@ -714,7 +711,7 @@ body:has(.gx-lb) #cursor-dot { box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.5), 0 0 8
   }
   .gx-gallery.is-art .gx-card-btn { position: static; }
   .gx-gallery.is-art .gx-card-btn::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
-  .gx-gallery.is-art .gx-card-media { border-radius: 13px; border-color: rgba(255, 255, 255, 0.06); }
+  .gx-gallery.is-art .gx-card-media { border-radius: 13px; }
   .gx-gallery.is-art .gx-card-btn:is(:hover, :focus-visible) .gx-card-media { transform: none; box-shadow: none; }
   .gx-gallery.is-art .gx-card-btn:focus-visible .gx-card-media { outline: none; }
   .gx-gallery.is-art .gx-card:has(:focus-visible) { outline: 2px solid var(--a); outline-offset: 3px; }
