@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import ErrorScreen from '@/components/errors/ErrorScreen';
 import RetryButton from '@/components/errors/RetryButton';
 import { CrashArt } from '@/components/errors/artworks';
+import LottieArt from '@/components/errors/LottieArt';
 import { reloadOnChunkError } from '@/lib/chunk-reload';
 
 /**
@@ -24,7 +25,7 @@ export default function RouteError({ error, reset }: { error: Error & { digest?:
       text="Something went wrong while this page was loading. Trying again usually fixes it. If it doesn't, the homepage is a safe place to land."
       tone="server"
       secondary={<RetryButton onRetry={reset} />}
-      art={<CrashArt />}
+      art={<LottieArt name="crash" fallback={<CrashArt />} />}
     />
   );
 }

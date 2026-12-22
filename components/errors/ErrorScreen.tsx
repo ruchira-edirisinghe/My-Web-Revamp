@@ -20,11 +20,13 @@ interface ErrorScreenProps {
 }
 
 /**
- * The cosmic error screen every error page shares: starfield, the page's
- * illustration, the code with a ring and a satellite around it, a status pill,
- * the message and a Back to home button. The art sits beside the words on wide
- * and landscape screens and above them on phones (error-screen.css). Self-contained (no space-canvas engine) so it renders as a static
- * export page and when the app itself has crashed.
+ * The cosmic error screen every error page shares: a drifting starfield with
+ * shooting stars over a planet's rim, the page's animated illustration, the
+ * code with a ring and a satellite around it, a status pill, the message and
+ * a Back to home button. The art sits beside the words on wide and landscape
+ * screens and above them on phones (error-screen.css). Self-contained (no
+ * space-canvas engine) so it renders as a static export page and when the
+ * app itself has crashed.
  */
 export default function ErrorScreen({ code, label, title, text, tone = 'client', secondary, art, hardHome }: ErrorScreenProps) {
   const Home = hardHome ? 'a' : Link;
@@ -33,6 +35,13 @@ export default function ErrorScreen({ code, label, title, text, tone = 'client',
     <main className="err-page" data-tone={tone}>
       <div className="err-stars" aria-hidden="true" />
       <div className="err-nebula" aria-hidden="true" />
+      <div className="err-meteors" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="err-planet" aria-hidden="true" />
 
       <Home href="/" className="err-logo" aria-label="Ruchira Edirisinghe - home">
         <img src="/Images/logo.svg" alt="" width={1034} height={237} decoding="async" />

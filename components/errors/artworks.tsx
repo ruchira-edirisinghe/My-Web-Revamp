@@ -1,8 +1,9 @@
 import type { ReactNode, SVGProps } from 'react';
 import type { ErrorCode } from './data';
 
-// One illustration per error page, drawn as inline SVG so it stays crisp at any
-// size and costs a few KB. Shared language: navy hulls with light-blue outlines,
+// One drawn illustration per error page: the fallback for when the animated
+// one (LottieArt, public/lottie/errors/) can't load. Inline SVG, so it stays
+// crisp at any size and costs a few KB. Shared language: navy hulls with light-blue outlines,
 // the logo's cyan-to-violet neon for accents, amber for 5xx faults. Motion
 // classes (ea-*) live in error-screen.css and stop under reduced motion.
 // An animated element never carries a transform attribute of its own (CSS

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import ErrorScreen from '@/components/errors/ErrorScreen';
 import RetryButton from '@/components/errors/RetryButton';
 import { CrashArt } from '@/components/errors/artworks';
+import LottieArt from '@/components/errors/LottieArt';
 import { reloadOnChunkError } from '@/lib/chunk-reload';
 
 // The three faces the error screen uses. The root layout normally loads them,
@@ -39,7 +40,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           text="Something went wrong and the site couldn't load. It's nothing you did. Try again, or head back to the homepage for a fresh start."
           tone="server"
           secondary={<RetryButton onRetry={reset} />}
-          art={<CrashArt />}
+          art={<LottieArt name="crash" fallback={<CrashArt />} />}
           hardHome
         />
       </body>
