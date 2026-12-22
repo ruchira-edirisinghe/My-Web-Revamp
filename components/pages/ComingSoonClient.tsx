@@ -104,11 +104,9 @@ export default function ComingSoonClient() {
 
           <div className="cs-eyebrow">
             <span className="cs-eyebrow-line"></span>
-            Crafting the next chapter
+            <span className="cs-eyebrow-txt">Crafting the next chapter</span>
             <span className="cs-eyebrow-line"></span>
           </div>
-
-          <br />
 
           <h1 className="cs-headline"><span className="grad">Coming</span> Soon</h1>
           {/* <span class="cs-sub">This page is under construction</span> */}

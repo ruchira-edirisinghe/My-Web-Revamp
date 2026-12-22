@@ -435,6 +435,13 @@ body:where([data-page^="projects"]):has(.cs-wrap) { overflow-x: clip; }
   animation: fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s forwards;
 }
 
+/* The label to title gap, see --head-gap in app/globals.css. Only the label
+   right over the page title: the same class heads sections further down. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(body[data-page^="projects"]) .section-label:has(+ .page-title) { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  :where(body[data-page^="projects"]) .section-label + .page-title { text-box: trim-start cap alphabetic; }
+}
+
 :where(body[data-page^="projects"]) .bio-para {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(13px, 1.1vw, 15px);

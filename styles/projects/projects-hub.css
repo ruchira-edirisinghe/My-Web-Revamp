@@ -13,7 +13,6 @@
 .hx-hero .page-title { margin-bottom: 14px; }
 /* One-screen desktop: a tighter head leaves the panels the height. */
 @media (min-width: 1201px) {
-  .hx-hero .section-label { margin-bottom: 14px; }
   .hx-hero .page-title { font-size: clamp(56px, 5.4vw, 80px); margin-bottom: 10px; }
   .hx-hero .bio-para { max-width: 900px; }
 }

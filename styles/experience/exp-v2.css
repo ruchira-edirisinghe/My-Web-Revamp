@@ -9,7 +9,7 @@
 
 main.page.xp {
   display: block; max-width: none; width: 100%;
-  padding: 150px 0 0; overflow-x: clip;
+  padding: 140px 0 0; overflow-x: clip;
 }
 .xp-hero, .xp-sec { width: min(1180px, 92%); margin-inline: auto; }
 .xp-sec { padding-top: 130px; scroll-margin-top: 30px; }
@@ -60,6 +60,11 @@ main.page.xp {
 .xp-hero > :nth-child(4) { animation-delay: 0.82s; }
 .xp-hero > :nth-child(5) { animation-delay: 0.94s; }
 @keyframes xp-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* The label to title gap, see --head-gap in app/globals.css. */
+@supports (text-box: trim-both cap alphabetic) {
+  .xp-hero .xp-kicker { margin-bottom: var(--head-gap); text-box: trim-end cap alphabetic; }
+  .xp-hero .xp-big { text-box: trim-start cap alphabetic; }
+}
 .xp-intro { margin-inline: auto; }
 
 .xp-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
@@ -361,7 +366,7 @@ main.page.xp {
   .xp-plain, .xp-glow { white-space: nowrap; }
 }
 @media (max-width: 900px) {
-  main.page.xp { padding-top: 120px; }
+  main.page.xp { padding-top: 140px; }
   .xp-sec { padding-top: 96px; }
   #work.xp-sec { padding-top: 32px; }
   .xp-head { margin-bottom: 40px; }
