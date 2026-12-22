@@ -72,6 +72,31 @@ html[data-season='newyear'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-lo
 }
 @keyframes ssn-sweep { from { background-position: 100% 0; } to { background-position: -200% 0; } }
 
+/* ── Avurudu: gok kola fringe, a warm edge, the koha on the logo ─────── */
+html[data-season='avurudu'] #navbar { border-color: rgba(255, 170, 80, 0.4); }
+html[data-season='avurudu'] :where(#navbar, .lx-bar)::after {
+  content: ''; left: 34px; right: 34px; top: calc(100% - 2px); height: 20px; transform-origin: 50% 0;
+  background: url('/Images/seasons/gokkola.svg') 0 0 / auto 20px space;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  animation: ssn-flutter 3.2s ease-in-out infinite alternate;
+}
+/* The bottom pill wears it along its top edge, standing up. */
+html[data-season='avurudu'] .lx-bar::after { top: auto; bottom: calc(100% - 2px); transform-origin: 50% 50%; scale: 1 -1; }
+html[data-season='avurudu'] .lx-bar { box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 170, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+html[data-season='avurudu'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after {
+  --l: 0.33; --t: -0.66; --w: 0.27; aspect-ratio: 80 / 48;
+  background-image: url('/Images/seasons/koha.svg');
+  transform-origin: 30% 90%; animation: ssn-hop 6s ease-in-out infinite;
+}
+@keyframes ssn-flutter { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
+@keyframes ssn-hop {
+  0%, 70%, 100% { transform: none; }
+  74% { transform: translateY(-14%) rotate(-6deg); }
+  78% { transform: none; }
+  84% { transform: rotate(8deg); }
+  88% { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-season] :where(#navbar, .lx-bar)::after,
   html[data-season] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after { animation: none !important; }
