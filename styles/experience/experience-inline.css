@@ -1,4 +1,10 @@
-    :root {
+/* Scoped to the Experience page: every rule sits under :where(body[data-page="experience"]),
+   set by lib/useBodyDataPage.ts. Next keeps every stylesheet it has loaded,
+   so without the scope these page-wide rules (.page, footer, the nav...)
+   restyled whichever page was opened next. :where() adds no specificity.
+   New rules here need the same prefix. */
+
+    :where(body[data-page="experience"]) {
       --aurora-color1: rgba(168, 85, 247, 0.2);
       --aurora-color2: rgba(79, 70, 229, 0.2);
     }
@@ -7,14 +13,14 @@
        EXPERIENCE PAGE - ADDITIONAL STYLES
     -------------------------------------- */
 
-    .timeline {
+    :where(body[data-page="experience"]) .timeline {
       position: relative;
       padding-left: 0;
     }
 
     @media (max-width: 900px) {
 
-      .timeline::before {
+      :where(body[data-page="experience"]) .timeline::before {
         left: 20px;
       }
     }
@@ -32,7 +38,7 @@
       }
     }
 
-    #cursor-canvas {
+    :where(body[data-page="experience"]) #cursor-canvas {
       z-index: 30000 !important;
     }
 

@@ -1,12 +1,18 @@
-    *,
-    *::before,
-    *::after {
+/* Scoped to the Coming Soon page: every rule sits under :where(body[data-page="coming-soon"]),
+   set by lib/useBodyDataPage.ts. Next keeps every stylesheet it has loaded,
+   so without the scope these page-wide rules (.page, footer, the nav...)
+   restyled whichever page was opened next. :where() adds no specificity.
+   New rules here need the same prefix. */
+
+    :where(html:has(> body[data-page="coming-soon"])), :where(body[data-page="coming-soon"]), :where(body[data-page="coming-soon"]) *,
+    :where(html:has(> body[data-page="coming-soon"]))::before, :where(body[data-page="coming-soon"])::before, :where(body[data-page="coming-soon"]) *::before,
+    :where(html:has(> body[data-page="coming-soon"]))::after, :where(body[data-page="coming-soon"])::after, :where(body[data-page="coming-soon"]) *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    :root {
+    :where(body[data-page="coming-soon"]) {
       --bg: #02030a;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
@@ -14,13 +20,13 @@
       --glass-border: rgba(255, 255, 255, 0.14);
     }
 
-    html,
-    body {
+    html:where(:has(> body[data-page="coming-soon"])),
+    body:where([data-page="coming-soon"]) {
       width: 100%;
       min-height: 100%;
     }
 
-    body {
+    body:where([data-page="coming-soon"]) {
       background: var(--bg);
       color: var(--white);
       font-family: 'Montserrat', sans-serif;
@@ -31,7 +37,7 @@
       cursor: none;
     }
 
-    body::before {
+    body:where([data-page="coming-soon"])::before {
       content: '';
       position: fixed;
       inset: 0;
@@ -42,7 +48,7 @@
       background-size: 200px 200px;
     }
 
-    body::after {
+    body:where([data-page="coming-soon"])::after {
       content: '';
       position: fixed;
       inset: 0;
@@ -51,8 +57,8 @@
       background: radial-gradient(ellipse at center, transparent 30%, rgba(2, 3, 10, 0.5) 100%);
     }
 
-    #space-canvas,
-    #cursor-canvas {
+    :where(body[data-page="coming-soon"]) #space-canvas,
+    :where(body[data-page="coming-soon"]) #cursor-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -60,15 +66,15 @@
       pointer-events: none;
     }
 
-    #space-canvas {
+    :where(body[data-page="coming-soon"]) #space-canvas {
       z-index: 0;
     }
 
-    #cursor-canvas {
+    :where(body[data-page="coming-soon"]) #cursor-canvas {
       z-index: 9997;
     }
 
-    #cursor-dot {
+    :where(body[data-page="coming-soon"]) #cursor-dot {
       position: fixed;
       top: 0;
       left: 0;
@@ -82,7 +88,7 @@
       transition: opacity 0.4s ease;
     }
 
-    .click-particle {
+    :where(body[data-page="coming-soon"]) .click-particle {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
@@ -103,7 +109,7 @@
       }
     }
 
-    :root {
+    :where(body[data-page="coming-soon"]) {
       --bg: #02030a;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
@@ -113,21 +119,21 @@
       --aurora-color2: rgba(79, 70, 229, 0.2);
     }
 
-    .tagline-name {
+    :where(body[data-page="coming-soon"]) .tagline-name {
       color: rgba(255, 255, 255, 0.7);
     }
 
-    .tagline-br {
+    :where(body[data-page="coming-soon"]) .tagline-br {
       display: none;
     }
 
     @media(max-width:768px) {
-      .tagline-br {
+      :where(body[data-page="coming-soon"]) .tagline-br {
         display: block;
       }
     }
 
-    #nav-fade-mask {
+    :where(body[data-page="coming-soon"]) #nav-fade-mask {
       position: fixed;
       top: 0;
       left: 0;
@@ -139,7 +145,7 @@
     }
 
     @media(max-width:768px) {
-      #nav-fade-mask {
+      :where(body[data-page="coming-soon"]) #nav-fade-mask {
         height: 90px;
         z-index: 440;
         background: linear-gradient(to bottom, rgba(2, 3, 10, 1) 0%, rgba(2, 3, 10, 0.90) 50%, rgba(2, 3, 10, 0.45) 78%, rgba(2, 3, 10, 0) 100%);
@@ -147,7 +153,7 @@
     }
 
     /* Desktop navigation */
-    #navbar-wrap {
+    :where(body[data-page="coming-soon"]) #navbar-wrap {
       position: fixed;
       top: 24px;
       left: 0;
@@ -164,8 +170,8 @@
       white-space: nowrap;
     }
 
-    #navbar-wrap>a,
-    #navbar-wrap>#navbar {
+    :where(body[data-page="coming-soon"]) #navbar-wrap>a,
+    :where(body[data-page="coming-soon"]) #navbar-wrap>#navbar {
       pointer-events: auto;
     }
 
@@ -181,21 +187,21 @@
       }
     }
 
-    .nav-logo {
+    :where(body[data-page="coming-soon"]) .nav-logo {
       height: 40px;
       width: auto;
       display: block;
       flex-shrink: 0;
     }
 
-    a:has(.nav-logo) {
+    :where(body[data-page="coming-soon"]) a:has(.nav-logo) {
       display: flex;
       align-items: center;
       flex-shrink: 0;
       text-decoration: none;
     }
 
-    #navbar {
+    :where(body[data-page="coming-soon"]) #navbar {
       display: flex;
       align-items: center;
       gap: 0;
@@ -208,7 +214,7 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    .nav-divider {
+    :where(body[data-page="coming-soon"]) .nav-divider {
       width: 1px;
       height: 22px;
       background: rgba(255, 255, 255, 0.2);
@@ -216,13 +222,13 @@
       flex-shrink: 0;
     }
 
-    .nav-links {
+    :where(body[data-page="coming-soon"]) .nav-links {
       display: flex;
       align-items: center;
       gap: 2px;
     }
 
-    .nav-link {
+    :where(body[data-page="coming-soon"]) .nav-link {
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 600;
@@ -236,18 +242,18 @@
       transition: color 0.3s ease, background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-link:hover {
+    :where(body[data-page="coming-soon"]) .nav-link:hover {
       color: #fff;
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
 
-    .nav-link.active {
+    :where(body[data-page="coming-soon"]) .nav-link.active {
       color: #fff;
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .nav-link.active::after {
+    :where(body[data-page="coming-soon"]) .nav-link.active::after {
       content: '';
       position: absolute;
       bottom: 5px;
@@ -259,7 +265,7 @@
       background: rgba(140, 210, 255, 0.9);
     }
 
-    .nav-cta {
+    :where(body[data-page="coming-soon"]) .nav-cta {
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -274,14 +280,14 @@
       transition: background 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-cta:hover {
+    :where(body[data-page="coming-soon"]) .nav-cta:hover {
       background: #ffffff;
       color: #0a0b14;
       transform: translateY(-1px) scale(1.05);
     }
 
     /* Music button (Desktop) */
-    #music-btn-desktop {
+    :where(body[data-page="coming-soon"]) #music-btn-desktop {
       position: fixed;
       top: 28px;
       left: 36px;
@@ -303,16 +309,16 @@
       cursor: none;
     }
 
-    #music-btn-desktop:hover {
+    :where(body[data-page="coming-soon"]) #music-btn-desktop:hover {
       background: rgba(255, 255, 255, 0.15);
       transform: scale(1.1);
     }
 
-    #spectrum-canvas-desktop {
+    :where(body[data-page="coming-soon"]) #spectrum-canvas-desktop {
       display: block;
     }
 
-    #music-btn-desktop.playing {
+    :where(body[data-page="coming-soon"]) #music-btn-desktop.playing {
       animation: musicPulse 2s ease infinite, fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s forwards;
     }
 
@@ -323,19 +329,19 @@
     }
 
     @media(max-width:768px) {
-      #music-btn-desktop {
+      :where(body[data-page="coming-soon"]) #music-btn-desktop {
         display: none !important;
       }
     }
 
     /* Mobile navigation */
-    #mobile-topbar,
-    #mobile-menu {
+    :where(body[data-page="coming-soon"]) #mobile-topbar,
+    :where(body[data-page="coming-soon"]) #mobile-menu {
       display: none;
     }
 
-    .glass-round-btn,
-    #music-btn {
+    :where(body[data-page="coming-soon"]) .glass-round-btn,
+    :where(body[data-page="coming-soon"]) #music-btn {
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -351,20 +357,20 @@
       transition: background 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
     }
 
-    .glass-round-btn:hover,
-    #music-btn:hover {
+    :where(body[data-page="coming-soon"]) .glass-round-btn:hover,
+    :where(body[data-page="coming-soon"]) #music-btn:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px) scale(1.05);
     }
 
-    #menu-btn {
+    :where(body[data-page="coming-soon"]) #menu-btn {
       position: relative;
       gap: 5px;
       flex-direction: column;
     }
 
-    #menu-btn span {
+    :where(body[data-page="coming-soon"]) #menu-btn span {
       width: 16px;
       height: 1.7px;
       border-radius: 999px;
@@ -372,15 +378,15 @@
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    #menu-btn.is-open span:first-child {
+    :where(body[data-page="coming-soon"]) #menu-btn.is-open span:first-child {
       transform: translateY(3.6px) rotate(45deg);
     }
 
-    #menu-btn.is-open span:last-child {
+    :where(body[data-page="coming-soon"]) #menu-btn.is-open span:last-child {
       transform: translateY(-3.6px) rotate(-45deg);
     }
 
-    #mobile-topbar {
+    :where(body[data-page="coming-soon"]) #mobile-topbar {
       position: fixed;
       top: 18px;
       left: 16px;
@@ -392,7 +398,7 @@
       animation: fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
     }
 
-    .mobile-logo-link {
+    :where(body[data-page="coming-soon"]) .mobile-logo-link {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
@@ -402,13 +408,13 @@
       text-decoration: none;
     }
 
-    .mobile-logo {
+    :where(body[data-page="coming-soon"]) .mobile-logo {
       height: 32px;
       width: auto;
       display: block;
     }
 
-    #mobile-menu {
+    :where(body[data-page="coming-soon"]) #mobile-menu {
       position: fixed;
       inset: 0;
       z-index: 430;
@@ -423,12 +429,12 @@
       justify-content: center;
     }
 
-    #mobile-menu.open {
+    :where(body[data-page="coming-soon"]) #mobile-menu.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .mobile-menu-panel {
+    :where(body[data-page="coming-soon"]) .mobile-menu-panel {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -436,7 +442,7 @@
       padding: 20px 24px 40px;
     }
 
-    .mobile-menu-link {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -452,11 +458,11 @@
       transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link:hover {
       transform: translateY(-3px) scale(1.04);
     }
 
-    .mobile-menu-title {
+    :where(body[data-page="coming-soon"]) .mobile-menu-title {
       font-family: 'Burgundia', cursive;
       font-size: clamp(38px, 10vw, 68px);
       font-weight: 400;
@@ -466,13 +472,13 @@
       transition: color 0.38s ease, text-shadow 0.38s ease, letter-spacing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover .mobile-menu-title {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link:hover .mobile-menu-title {
       color: #fff;
       letter-spacing: 0.07em;
       text-shadow: 0 0 16px rgba(140, 215, 255, 0.9), 0 0 40px rgba(80, 165, 255, 0.55), 0 0 80px rgba(60, 120, 255, 0.28);
     }
 
-    .mobile-menu-desc {
+    :where(body[data-page="coming-soon"]) .mobile-menu-desc {
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(10px, 2.5vw, 12px);
       font-weight: 400;
@@ -483,21 +489,21 @@
       transition: color 0.38s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mobile-menu-link:hover .mobile-menu-desc {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link:hover .mobile-menu-desc {
       color: rgba(255, 255, 255, 0.62);
       transform: translateY(-1px);
     }
 
-    .mobile-menu-link.active .mobile-menu-title {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link.active .mobile-menu-title {
       color: #fff;
       text-shadow: 0 0 12px rgba(140, 215, 255, 0.7), 0 0 32px rgba(80, 165, 255, 0.4);
     }
 
-    .mobile-menu-link.active .mobile-menu-desc {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link.active .mobile-menu-desc {
       color: rgba(140, 210, 255, 0.65);
     }
 
-    .mobile-menu-link.active::after {
+    :where(body[data-page="coming-soon"]) .mobile-menu-link.active::after {
       content: '';
       position: absolute;
       bottom: 4px;
@@ -509,7 +515,7 @@
       background: rgba(140, 210, 255, 0.85);
     }
 
-    #menu-close-mobile {
+    :where(body[data-page="coming-soon"]) #menu-close-mobile {
       position: fixed;
       top: 18px;
       right: 16px;
@@ -532,7 +538,7 @@
       cursor: none;
     }
 
-    #menu-close-mobile svg {
+    :where(body[data-page="coming-soon"]) #menu-close-mobile svg {
       width: 20px;
       height: 20px;
       fill: none;
@@ -543,32 +549,32 @@
       display: block;
     }
 
-    #menu-close-mobile.visible {
+    :where(body[data-page="coming-soon"]) #menu-close-mobile.visible {
       opacity: 1;
       pointer-events: all;
     }
 
-    #menu-close-mobile:hover {
+    :where(body[data-page="coming-soon"]) #menu-close-mobile:hover {
       background: rgba(255, 255, 255, 0.15);
       transform: rotate(90deg) scale(1.1);
     }
 
     @media(max-width:768px) {
-      #navbar-wrap {
+      :where(body[data-page="coming-soon"]) #navbar-wrap {
         display: none;
       }
 
-      #mobile-topbar {
+      :where(body[data-page="coming-soon"]) #mobile-topbar {
         display: flex;
       }
 
-      #mobile-menu {
+      :where(body[data-page="coming-soon"]) #mobile-menu {
         display: flex;
       }
     }
 
     /* ── Footer ── */
-    footer {
+    :where(body[data-page="coming-soon"]) footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -580,31 +586,31 @@
       transform: translateY(20px);
     }
 
-    .social-links {
+    :where(body[data-page="coming-soon"]) .social-links {
       display: flex;
       gap: 16px;
       align-items: center;
     }
 
-    .social-links a {
+    :where(body[data-page="coming-soon"]) .social-links a {
       color: rgba(255, 255, 255, 0.55);
       transition: color 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       display: flex;
       align-items: center;
     }
 
-    .social-links a:hover {
+    :where(body[data-page="coming-soon"]) .social-links a:hover {
       color: #fff;
       transform: translateY(-3px) scale(1.15);
     }
 
-    .social-links svg {
+    :where(body[data-page="coming-soon"]) .social-links svg {
       width: 20px;
       height: 20px;
       fill: currentColor;
     }
 
-    .copyright {
+    :where(body[data-page="coming-soon"]) .copyright {
       font-size: 10px;
       letter-spacing: 0.18em;
       color: rgba(255, 255, 255, 0.4);
@@ -612,7 +618,7 @@
     }
 
     @media (max-width: 768px) {
-      footer {
+      :where(body[data-page="coming-soon"]) footer {
         padding: 16px 24px 24px;
       }
     }
@@ -632,7 +638,7 @@
     /* ══════════════════════════════════
        COMING SOON - OPEN LAYOUT
     ══════════════════════════════════ */
-    .cs-page {
+    :where(body[data-page="coming-soon"]) .cs-page {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -645,7 +651,7 @@
     }
 
     /* Ambient orbs */
-    .cs-orb {
+    :where(body[data-page="coming-soon"]) .cs-orb {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
@@ -653,7 +659,7 @@
       z-index: 1;
     }
 
-    .cs-orb-a {
+    :where(body[data-page="coming-soon"]) .cs-orb-a {
       width: clamp(320px, 48vw, 640px);
       height: clamp(320px, 48vw, 640px);
       background: radial-gradient(ellipse, rgba(100, 30, 240, 0.18) 0%, transparent 70%);
@@ -662,7 +668,7 @@
       animation: orbA 18s ease-in-out infinite;
     }
 
-    .cs-orb-b {
+    :where(body[data-page="coming-soon"]) .cs-orb-b {
       width: clamp(260px, 38vw, 520px);
       height: clamp(260px, 38vw, 520px);
       background: radial-gradient(ellipse, rgba(30, 120, 255, 0.14) 0%, transparent 70%);
@@ -671,7 +677,7 @@
       animation: orbB 22s ease-in-out infinite;
     }
 
-    .cs-orb-c {
+    :where(body[data-page="coming-soon"]) .cs-orb-c {
       width: clamp(180px, 24vw, 300px);
       height: clamp(180px, 24vw, 300px);
       background: radial-gradient(ellipse, rgba(200, 80, 255, 0.13) 0%, transparent 70%);
@@ -720,7 +726,7 @@
     }
 
     /* Scan line */
-    .cs-scan {
+    :where(body[data-page="coming-soon"]) .cs-scan {
       position: fixed;
       top: -1px;
       left: 0;
@@ -744,7 +750,7 @@
     }
 
     /* Corner brackets */
-    .cs-corner {
+    :where(body[data-page="coming-soon"]) .cs-corner {
       position: fixed;
       width: 44px;
       height: 44px;
@@ -753,28 +759,28 @@
       opacity: 0.32;
     }
 
-    .cs-corner-tl {
+    :where(body[data-page="coming-soon"]) .cs-corner-tl {
       top: 22px;
       left: 22px;
       border-top: 1px solid rgba(140, 80, 255, 0.7);
       border-left: 1px solid rgba(140, 80, 255, 0.7);
     }
 
-    .cs-corner-tr {
+    :where(body[data-page="coming-soon"]) .cs-corner-tr {
       top: 22px;
       right: 22px;
       border-top: 1px solid rgba(80, 180, 255, 0.6);
       border-right: 1px solid rgba(80, 180, 255, 0.6);
     }
 
-    .cs-corner-bl {
+    :where(body[data-page="coming-soon"]) .cs-corner-bl {
       bottom: 22px;
       left: 22px;
       border-bottom: 1px solid rgba(140, 80, 255, 0.5);
       border-left: 1px solid rgba(140, 80, 255, 0.5);
     }
 
-    .cs-corner-br {
+    :where(body[data-page="coming-soon"]) .cs-corner-br {
       bottom: 22px;
       right: 22px;
       border-bottom: 1px solid rgba(80, 180, 255, 0.5);
@@ -782,7 +788,7 @@
     }
 
     /* Orbit rings */
-    .cs-rings {
+    :where(body[data-page="coming-soon"]) .cs-rings {
       position: fixed;
       top: 50%;
       left: 50%;
@@ -791,7 +797,7 @@
       z-index: 1;
     }
 
-    .cs-ring {
+    :where(body[data-page="coming-soon"]) .cs-ring {
       position: absolute;
       border-radius: 50%;
       border: 1px solid rgba(140, 80, 255, 0.07);
@@ -800,27 +806,27 @@
       transform: translate(-50%, -50%);
     }
 
-    .cs-ring-1 {
+    :where(body[data-page="coming-soon"]) .cs-ring-1 {
       width: 500px;
       height: 500px;
       animation: rSpin 40s linear infinite;
     }
 
-    .cs-ring-2 {
+    :where(body[data-page="coming-soon"]) .cs-ring-2 {
       width: 720px;
       height: 720px;
       border-color: rgba(80, 160, 255, 0.05);
       animation: rSpin 60s linear reverse infinite;
     }
 
-    .cs-ring-3 {
+    :where(body[data-page="coming-soon"]) .cs-ring-3 {
       width: 980px;
       height: 980px;
       border-color: rgba(140, 80, 255, 0.035);
       animation: rSpin 80s linear infinite;
     }
 
-    .cs-ring-1::before {
+    :where(body[data-page="coming-soon"]) .cs-ring-1::before {
       content: '';
       position: absolute;
       width: 6px;
@@ -833,7 +839,7 @@
       transform: translateY(-50%);
     }
 
-    .cs-ring-2::after {
+    :where(body[data-page="coming-soon"]) .cs-ring-2::after {
       content: '';
       position: absolute;
       width: 4px;
@@ -857,27 +863,27 @@
     }
 
     @media(max-width:600px) {
-      .cs-ring-1 {
+      :where(body[data-page="coming-soon"]) .cs-ring-1 {
         width: 300px;
         height: 300px;
       }
 
-      .cs-ring-2 {
+      :where(body[data-page="coming-soon"]) .cs-ring-2 {
         width: 480px;
         height: 480px;
       }
 
-      .cs-ring-3 {
+      :where(body[data-page="coming-soon"]) .cs-ring-3 {
         display: none;
       }
 
-      .cs-corner {
+      :where(body[data-page="coming-soon"]) .cs-corner {
         width: 28px;
         height: 28px;
       }
     }
 
-    #cs-constellation {
+    :where(body[data-page="coming-soon"]) #cs-constellation {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -887,7 +893,7 @@
       opacity: 0.5;
     }
 
-    .cs-home-btn {
+    :where(body[data-page="coming-soon"]) .cs-home-btn {
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -911,7 +917,7 @@
       cursor: none;
     }
 
-    .cs-home-btn:hover {
+    :where(body[data-page="coming-soon"]) .cs-home-btn:hover {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(140, 180, 255, 0.28);
       color: rgba(220, 235, 255, 0.85);
@@ -919,19 +925,19 @@
       box-shadow: 0 8px 28px rgba(80, 140, 255, 0.12);
     }
 
-    .cs-home-btn svg {
+    :where(body[data-page="coming-soon"]) .cs-home-btn svg {
       width: 13px;
       height: 13px;
       flex-shrink: 0;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cs-home-btn:hover svg {
+    :where(body[data-page="coming-soon"]) .cs-home-btn:hover svg {
       transform: translateX(-3px);
     }
 
     /* ── OPEN HERO - no card ── */
-    .cs-hero {
+    :where(body[data-page="coming-soon"]) .cs-hero {
       position: relative;
       text-align: center;
       width: 100%;
@@ -939,7 +945,7 @@
     }
 
     /* eyebrow */
-    .cs-eyebrow {
+    :where(body[data-page="coming-soon"]) .cs-eyebrow {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -955,19 +961,19 @@
       animation: fadeUp 0.7s ease 0.5s forwards;
     }
 
-    .cs-eyebrow-line {
+    :where(body[data-page="coming-soon"]) .cs-eyebrow-line {
       flex: 1;
       max-width: 55px;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(140, 180, 255, 0.3));
     }
 
-    .cs-eyebrow-line:last-child {
+    :where(body[data-page="coming-soon"]) .cs-eyebrow-line:last-child {
       background: linear-gradient(270deg, transparent, rgba(140, 180, 255, 0.3));
     }
 
     /* headline */
-    .cs-headline {
+    :where(body[data-page="coming-soon"]) .cs-headline {
       font-family: 'Burgundia', cursive;
       font-size: clamp(46px, 8.5vw, 96px);
       line-height: 1;
@@ -978,7 +984,7 @@
       animation: fadeUp 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s forwards;
     }
 
-    .cs-headline .grad {
+    :where(body[data-page="coming-soon"]) .cs-headline .grad {
       /* Gradient text only paints inside its box, and Burgundia's swashes reach
          past it: pad the box out (and pull the layout back) so none are cut. */
       display: inline-block;
@@ -992,7 +998,7 @@
     }
 
     /* sub */
-    .cs-sub {
+    :where(body[data-page="coming-soon"]) .cs-sub {
       font-family: 'Cinzel Decorative', serif;
       font-size: clamp(7.5px, 0.85vw, 9.5px);
       font-weight: 400;
@@ -1006,7 +1012,7 @@
     }
 
     /* thin rule */
-    .cs-rule {
+    :where(body[data-page="coming-soon"]) .cs-rule {
       width: clamp(80px, 16vw, 160px);
       height: 1px;
       margin: 28px auto;
@@ -1016,7 +1022,7 @@
     }
 
     /* body text */
-    .cs-body {
+    :where(body[data-page="coming-soon"]) .cs-body {
       font-family: 'montserrat', serif;
       font-size: clamp(12px, 1.7vw, 18px);
       font-weight: 400;
@@ -1029,7 +1035,7 @@
     }
 
     /* ── COUNTDOWN - floating boxes, no outer card ── */
-    .cs-countdown {
+    :where(body[data-page="coming-soon"]) .cs-countdown {
       display: flex;
       gap: clamp(8px, 2vw, 18px);
       justify-content: center;
@@ -1038,14 +1044,14 @@
       animation: fadeUp 0.8s ease 1s forwards;
     }
 
-    .cs-cd-unit {
+    :where(body[data-page="coming-soon"]) .cs-cd-unit {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 9px;
     }
 
-    .cs-cd-box {
+    :where(body[data-page="coming-soon"]) .cs-cd-box {
       position: relative;
       width: clamp(60px, 9vw, 82px);
       height: clamp(60px, 9vw, 82px);
@@ -1060,20 +1066,20 @@
       transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cs-cd-unit:hover .cs-cd-box {
+    :where(body[data-page="coming-soon"]) .cs-cd-unit:hover .cs-cd-box {
       border-color: rgba(160, 100, 255, 0.28);
       box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4), 0 0 28px rgba(140, 60, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transform: translateY(-5px);
     }
 
-    .cs-cd-box::before {
+    :where(body[data-page="coming-soon"]) .cs-cd-box::before {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(160deg, rgba(120, 50, 255, 0.08) 0%, rgba(60, 120, 255, 0.05) 100%);
     }
 
-    .cs-cd-box::after {
+    :where(body[data-page="coming-soon"]) .cs-cd-box::after {
       content: '';
       position: absolute;
       top: 0;
@@ -1083,7 +1089,7 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
     }
 
-    .cs-cd-num {
+    :where(body[data-page="coming-soon"]) .cs-cd-num {
       font-family: 'Epic Pro', sans-serif;
       font-size: clamp(24px, 4vw, 38px);
       font-weight: 400;
@@ -1095,11 +1101,11 @@
       transition: text-shadow 0.35s;
     }
 
-    .cs-cd-unit:hover .cs-cd-num {
+    :where(body[data-page="coming-soon"]) .cs-cd-unit:hover .cs-cd-num {
       text-shadow: 0 0 30px rgba(200, 120, 255, 0.75), 0 0 60px rgba(100, 200, 255, 0.3);
     }
 
-    .cs-cd-lbl {
+    :where(body[data-page="coming-soon"]) .cs-cd-lbl {
       font-family: 'Cinzel Decorative', serif;
       font-size: clamp(5.5px, 0.7vw, 7px);
       font-weight: 400;
@@ -1109,7 +1115,7 @@
     }
 
     /* blinking separators */
-    .cs-cd-sep {
+    :where(body[data-page="coming-soon"]) .cs-cd-sep {
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -1118,7 +1124,7 @@
       padding-bottom: 22px;
     }
 
-    .cs-cd-dot {
+    :where(body[data-page="coming-soon"]) .cs-cd-dot {
       width: 3.5px;
       height: 3.5px;
       border-radius: 50%;
@@ -1126,7 +1132,7 @@
       animation: dotBlink 1.8s ease-in-out infinite;
     }
 
-    .cs-cd-dot:last-child {
+    :where(body[data-page="coming-soon"]) .cs-cd-dot:last-child {
       animation-delay: 0.25s;
     }
 
@@ -1154,12 +1160,12 @@
       }
     }
 
-    .cs-cd-num.flip {
+    :where(body[data-page="coming-soon"]) .cs-cd-num.flip {
       animation: numFlip 0.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
     }
 
     /* ── BOTTOM ROW: notify + progress ── */
-    .cs-bottom {
+    :where(body[data-page="coming-soon"]) .cs-bottom {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1172,14 +1178,14 @@
     }
 
     /* Notify */
-    .cs-notify {
+    :where(body[data-page="coming-soon"]) .cs-notify {
       display: flex;
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
-    .cs-notify-input {
+    :where(body[data-page="coming-soon"]) .cs-notify-input {
       padding: 12px 18px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1195,16 +1201,16 @@
       cursor: none;
     }
 
-    .cs-notify-input::placeholder {
+    :where(body[data-page="coming-soon"]) .cs-notify-input::placeholder {
       color: rgba(255, 255, 255, 0.2);
     }
 
-    .cs-notify-input:focus {
+    :where(body[data-page="coming-soon"]) .cs-notify-input:focus {
       border-color: rgba(140, 80, 255, 0.45);
       box-shadow: 0 0 20px rgba(140, 80, 255, 0.1);
     }
 
-    .cs-notify-btn {
+    :where(body[data-page="coming-soon"]) .cs-notify-btn {
       padding: 12px 22px;
       background: linear-gradient(135deg, rgba(126, 48, 255, 0.82) 0%, rgba(92, 33, 212, 0.9) 100%);
       border: 1px solid rgba(180, 110, 255, 0.3);
@@ -1221,24 +1227,24 @@
       transition: background 0.3s, box-shadow 0.3s, transform 0.25s;
     }
 
-    .cs-notify-btn::before {
+    :where(body[data-page="coming-soon"]) .cs-notify-btn::before {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
     }
 
-    .cs-notify-btn:hover {
+    :where(body[data-page="coming-soon"]) .cs-notify-btn:hover {
       background: linear-gradient(135deg, rgba(155, 76, 255, 0.95) 0%, rgba(112, 48, 238, 1) 100%);
       box-shadow: 0 0 30px rgba(140, 60, 255, 0.38), 0 6px 18px rgba(140, 60, 255, 0.15);
       transform: translateY(-2px);
     }
 
-    .cs-notify-btn:active {
+    :where(body[data-page="coming-soon"]) .cs-notify-btn:active {
       transform: translateY(0);
     }
 
-    .cs-success {
+    :where(body[data-page="coming-soon"]) .cs-success {
       display: none;
       font-size: 9px;
       font-weight: 700;
@@ -1249,18 +1255,18 @@
     }
 
     /* Progress bar */
-    .cs-progress-wrap {
+    :where(body[data-page="coming-soon"]) .cs-progress-wrap {
       width: 100%;
     }
 
-    .cs-progress-label {
+    :where(body[data-page="coming-soon"]) .cs-progress-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 9px;
     }
 
-    .cs-progress-text {
+    :where(body[data-page="coming-soon"]) .cs-progress-text {
       font-family: 'Montserrat', sans-serif;
       font-size: 7.5px;
       font-weight: 600;
@@ -1269,13 +1275,13 @@
       color: rgba(255, 255, 255, 0.22);
     }
 
-    .cs-progress-pct {
+    :where(body[data-page="coming-soon"]) .cs-progress-pct {
       font-family: 'Epic Pro', sans-serif;
       font-size: 12px;
       color: rgba(170, 120, 255, 0.65);
     }
 
-    .cs-progress-track {
+    :where(body[data-page="coming-soon"]) .cs-progress-track {
       width: 100%;
       height: 1.5px;
       background: rgba(255, 255, 255, 0.06);
@@ -1284,7 +1290,7 @@
       position: relative;
     }
 
-    .cs-progress-fill {
+    :where(body[data-page="coming-soon"]) .cs-progress-fill {
       height: 100%;
       width: 70%;
       background: linear-gradient(90deg, rgba(120, 50, 255, 0.75), rgba(80, 180, 255, 0.8));
@@ -1293,7 +1299,7 @@
       position: relative;
     }
 
-    .cs-progress-fill::after {
+    :where(body[data-page="coming-soon"]) .cs-progress-fill::after {
       content: '';
       position: absolute;
       right: -1px;
@@ -1307,7 +1313,7 @@
     }
 
     /* Tags */
-    .cs-tags {
+    :where(body[data-page="coming-soon"]) .cs-tags {
       display: flex;
       gap: 7px;
       justify-content: center;
@@ -1316,7 +1322,7 @@
       animation: fadeUp 0.8s ease 1.2s forwards;
     }
 
-    .cs-tag {
+    :where(body[data-page="coming-soon"]) .cs-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1333,7 +1339,7 @@
       transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cs-tag::before {
+    :where(body[data-page="coming-soon"]) .cs-tag::before {
       content: '';
       width: 3.5px;
       height: 3.5px;
@@ -1343,56 +1349,56 @@
       transition: opacity 0.3s;
     }
 
-    .cs-tag:hover {
+    :where(body[data-page="coming-soon"]) .cs-tag:hover {
       color: rgba(195, 148, 255, 0.85);
       border-color: rgba(145, 85, 255, 0.28);
       background: rgba(130, 70, 255, 0.06);
       transform: translateY(-2px);
     }
 
-    .cs-tag:hover::before {
+    :where(body[data-page="coming-soon"]) .cs-tag:hover::before {
       opacity: 1;
     }
 
     @media(max-width:600px) {
-      .cs-notify {
+      :where(body[data-page="coming-soon"]) .cs-notify {
         flex-direction: column;
         align-items: center;
       }
 
-      .cs-notify-input,
-      .cs-notify-btn {
+      :where(body[data-page="coming-soon"]) .cs-notify-input,
+      :where(body[data-page="coming-soon"]) .cs-notify-btn {
         width: 88%;
       }
 
-      .cs-cd-sep {
+      :where(body[data-page="coming-soon"]) .cs-cd-sep {
         display: none;
       }
 
-      .cs-bottom {
+      :where(body[data-page="coming-soon"]) .cs-bottom {
         max-width: 90vw;
       }
 
       /* The desktop sizes scale with the viewport and bottomed out at 5-8px
          on a phone; hold every label at a readable floor. */
-      .cs-home-btn { font-size: 11px; min-height: 40px; }
-      .cs-eyebrow { font-size: 10.5px; letter-spacing: 0.24em; }
-      .cs-body { font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, 0.55); padding: 0 8px; }
-      .cs-cd-lbl { font-size: 9.5px; letter-spacing: 0.14em; }
-      .cs-notify-btn { font-size: 11px; }
-      .cs-progress-text, .cs-tag { font-size: 10.5px; }
-      .cs-success { font-size: 11px; }
+      :where(body[data-page="coming-soon"]) .cs-home-btn { font-size: 11px; min-height: 40px; }
+      :where(body[data-page="coming-soon"]) .cs-eyebrow { font-size: 10.5px; letter-spacing: 0.24em; }
+      :where(body[data-page="coming-soon"]) .cs-body { font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, 0.55); padding: 0 8px; }
+      :where(body[data-page="coming-soon"]) .cs-cd-lbl { font-size: 9.5px; letter-spacing: 0.14em; }
+      :where(body[data-page="coming-soon"]) .cs-notify-btn { font-size: 11px; }
+      :where(body[data-page="coming-soon"]) .cs-progress-text, :where(body[data-page="coming-soon"]) .cs-tag { font-size: 10.5px; }
+      :where(body[data-page="coming-soon"]) .cs-success { font-size: 11px; }
     }
 
     /* ── QA polish: focus visibility & touch cursor ── */
-    a:focus-visible, button:focus-visible { outline: 2px solid rgba(160,210,255,0.9); outline-offset: 3px; }
+    :where(body[data-page="coming-soon"]) a:focus-visible, :where(body[data-page="coming-soon"]) button:focus-visible { outline: 2px solid rgba(160,210,255,0.9); outline-offset: 3px; }
     @media (hover: none), (pointer: coarse) {
-      *, *::before, *::after { cursor: auto !important; }
-      #cursor-dot, #cursor-canvas { display: none !important; }
+      :where(html:has(> body[data-page="coming-soon"])), :where(body[data-page="coming-soon"]), :where(body[data-page="coming-soon"]) *, :where(html:has(> body[data-page="coming-soon"]))::before, :where(body[data-page="coming-soon"])::before, :where(body[data-page="coming-soon"]) *::before, :where(html:has(> body[data-page="coming-soon"]))::after, :where(body[data-page="coming-soon"])::after, :where(body[data-page="coming-soon"]) *::after { cursor: auto !important; }
+      :where(body[data-page="coming-soon"]) #cursor-dot, :where(body[data-page="coming-soon"]) #cursor-canvas { display: none !important; }
     }
 
     /* ── Micro-interaction polish ── */
-    .cs-notify-btn:active {
+    :where(body[data-page="coming-soon"]) .cs-notify-btn:active {
       transform: translateY(0) scale(0.97);
       transition: transform 0.08s ease !important;
     }
