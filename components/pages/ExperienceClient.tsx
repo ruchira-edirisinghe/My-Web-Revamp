@@ -189,14 +189,6 @@ function Certs() {
   const years = Array.from(new Set(CERTS.map((c) => c.year))).sort((a, b) => Number(b) - Number(a));
   return (
     <>
-      <ul className="xp-legend xp-rv" aria-label="Subjects">
-        {CAT_ORDER.map((k) => (
-          <li key={k} style={{ '--c': CAT_COLOR[k] } as Css}>
-            <span className="xp-legend-dot" aria-hidden="true" />{k}
-            <span className="xp-legend-n">{CERTS.filter((c) => c.cat === k).length}</span>
-          </li>
-        ))}
-      </ul>
       <div className="xp-years">
         {years.map((y) => {
           const items = CERTS.filter((c) => c.year === y)
