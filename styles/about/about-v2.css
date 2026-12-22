@@ -555,12 +555,11 @@
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 11px 13px; border-radius: 14px; text-align: left;
   font-size: 13px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.92);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
   opacity: 0; transform: translateY(12px);
   /* Each tile comes in, left to right, as the scan line reaches them. */
   transition: opacity 0.5s ease calc(1.3s + var(--i) * 0.14s), transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) calc(1.3s + var(--i) * 0.14s), box-shadow 0.3s;
 }
-.ab-fact:hover { box-shadow: inset 0 0 0 1px rgba(92, 224, 255, 0.35), 0 0 22px rgba(92, 224, 255, 0.12); }
+.ab-fact:hover { box-shadow: 0 0 22px rgba(92, 224, 255, 0.12); }
 .is-in .ab-fact { opacity: 1; transform: none; }
 .ab-fact svg {
   width: 28px; height: 28px; flex: none; padding: 6px; border-radius: 8px;
@@ -640,10 +639,10 @@
   /* No backdrop blur: over the moving starfield it had to be redrawn every
      frame for a difference a slightly denser fill already makes. */
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 60%), rgba(10, 12, 26, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   transition: var(--ab-in), transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.4s;
 }
-.ab-craft.is-in:hover { transform: translateY(-8px); border-color: color-mix(in srgb, var(--c) 30%, transparent); }
+.ab-craft.is-in:hover { transform: translateY(-8px); }
 .ab-craft-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 34px; }
 .ab-craft-ico { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; }
 .ab-craft-ico svg {
@@ -898,10 +897,9 @@
   display: flex; flex-direction: column;
   padding: 28px 26px 22px; border-radius: 28px; overflow: hidden;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 60%), rgba(10, 12, 26, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   transition: var(--ab-in), border-color 0.4s;
 }
-.ts-card:hover, .ts-card:focus-within { border-color: color-mix(in srgb, var(--c) 30%, transparent); }
 .ts-card:focus-within > .ab-spot-fx { opacity: 1; }
 .ts-card:focus-within::after { opacity: 1; animation-play-state: running; }
 .ts-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }

@@ -53,7 +53,7 @@
   position: relative; isolation: isolate; overflow: hidden;
   flex: 1 1 0; min-width: 0;
   border-radius: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
   background: #0b0c16;
   color: #fff; text-decoration: none;
   contain: layout paint;
@@ -146,7 +146,7 @@
 .hx-cta-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── Chosen panel (hover or keyboard focus) ── */
-.hx-panel:hover, .hx-panel:focus-visible { flex-grow: 1.65; border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.hx-panel:hover, .hx-panel:focus-visible { flex-grow: 1.65; }
 .hx-panel:hover .hx-img, .hx-panel:focus-visible .hx-img { transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0) scale(1.1); }
 .hx-panel:hover .hx-glow { opacity: 1; }
 .hx-panel:hover .hx-more, .hx-panel:focus-visible .hx-more { grid-template-rows: 1fr; opacity: 1; transform: none; transition-delay: 0.1s; }

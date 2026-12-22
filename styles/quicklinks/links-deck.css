@@ -205,7 +205,7 @@ body.ql-ready .ql-rv { animation: ql-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) c
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
   padding: 14px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   background:
     radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%),
     rgba(255, 255, 255, 0.03);
@@ -230,7 +230,6 @@ body.ql-ready .ql-rv { animation: ql-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) c
   .ql-btn:hover { transform: translateY(-3px) scale(1.03); }
   .ql-btn-outline:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); }
   .ql-portal:hover .ql-portal-go { transform: translateX(3px) scale(1.06); }
-  .ql-tile:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
   .ql-tile:hover .ql-go { color: var(--c); transform: translate(2px, -2px); }
 }
 
