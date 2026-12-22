@@ -1,0 +1,34 @@
+Error page animations
+
+Animations by Abdul Latif (animoox) on LottieFiles, used under the Lottie
+Simple License (FL 9.13.21): https://lottiefiles.com/page/license
+These files, as changed here, stay under that licence.
+
+Changes: numbers rounded to three decimals and match names dropped to save
+size; 503.json also drops its light-blue backdrop layer so it sits on the
+dark page.
+
+400.json   Cute astronaut looking star with telescope
+           https://lottiefiles.com/free-animation/cute-astronaut-looking-star-with-telescope-6XvVwmstDe
+401.json   Cute astronaut operating laptop
+           https://lottiefiles.com/free-animation/cute-astronaut-operating-laptop-rxBJyz07Vw
+403.json   Nice astronaut holds flag with alien
+           https://lottiefiles.com/free-animation/nice-astronaut-holds-flag-with-alien-6RELNm0cMa
+404.json   Cute astronaut flying in space_ animation
+           https://lottiefiles.com/free-animation/cute-astronaut-flying-in-space-animation-kVAm9vtVTf
+408.json   Astronaut listening to music with headphones
+           https://lottiefiles.com/free-animation/astronaut-listening-to-music-with-headphones-I4Vut5xFWD
+410.json   Nice astronaut fishermen star in space
+           https://lottiefiles.com/free-animation/nice-astronaut-fishermen-star-in-space-qEMqtDSZla
+429.json   Cute Mascot astronaut in Rocket
+           https://lottiefiles.com/free-animation/cute-mascot-astronaut-in-rocket-5nS5dRpqNk
+500.json   Cute astronaut floating with rocket on space cartoon
+           https://lottiefiles.com/free-animation/cute-astronaut-floating-with-rocket-on-space-cartoon-G0aLL5f0Et
+502.json   Cute astronaut read book on planet cartoon
+           https://lottiefiles.com/free-animation/cute-astronaut-read-book-on-planet-cartoon-0QWsdHMOIV
+503.json   Nice astronaut start with rocket
+           https://lottiefiles.com/free-animation/nice-astronaut-start-with-rocket-xB1aPZAX5m
+504.json   Cute astronaut in space mug cartoon
+           https://lottiefiles.com/free-animation/cute-astronaut-in-space-mug-cartoon-44WuQc3a6Y
+crash.json Nice astronaut sits on the moon with Planet
+           https://lottiefiles.com/free-animation/nice-astronaut-sits-on-the-moon-with-planet-7xXUrQEP5Q
