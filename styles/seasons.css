@@ -97,6 +97,36 @@ html[data-season='avurudu'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-lo
   88% { transform: none; }
 }
 
+/* ── Halloween: webs, a spider, an orange glow, a witch's hat ────────── */
+html[data-season='halloween'] #navbar {
+  border-color: rgba(255, 138, 31, 0.42);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 26px rgba(255, 138, 31, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-season='halloween'] .lx-bar { box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 138, 31, 0.14), inset 0 0 0 1px rgba(255, 138, 31, 0.35); }
+html[data-season='halloween'] :where(#navbar, .lx-bar)::before {
+  content: ''; left: -5px; top: -5px; width: 44px; height: 44px;
+  background: url('/Images/seasons/cobweb.svg') 0 0 / contain no-repeat;
+}
+html[data-season='halloween'] .lx-bar::before { left: auto; right: -5px; scale: -1 1; }
+html[data-season='halloween'] #navbar::after {
+  content: ''; right: 70px; top: calc(100% - 1px); width: 18px; height: 33px; transform-origin: 50% 0;
+  background: url('/Images/seasons/spider.svg') center top / contain no-repeat;
+  animation: ssn-dangle 5s ease-in-out infinite;
+}
+html[data-season='halloween'] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after {
+  --l: 0.03; --t: -0.7; --w: 0.22; aspect-ratio: 72 / 64; rotate: -14deg;
+  background-image: url('/Images/seasons/witch-hat.svg');
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 6px rgba(255, 138, 31, 0.35));
+}
+@keyframes ssn-dangle { 0%, 100% { transform: scaleY(0.75) rotate(4deg); } 50% { transform: scaleY(1.15) rotate(-4deg); } }
+
+/* The site's gradient words and accents go orange, purple and slime green. */
+html[data-season='halloween'] :is(.ab-glow, .ct-glow, .xp-glow, .so-glow) {
+  background-image: linear-gradient(110deg, #ff8a1f 0%, #c45cff 45%, #8dff5c 80%, #ff8a1f 100%);
+}
+html[data-season='halloween'] body :is(.lx-pill, .lx-scrim) { --a: #ff8a1f; }
+html[data-season='halloween'] ::selection { background: rgba(255, 138, 31, 0.45); color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   html[data-season] :where(#navbar, .lx-bar)::after,
   html[data-season] :where(#navbar-wrap > a:has(> .nav-logo), .mobile-logo-link)::after { animation: none !important; }
