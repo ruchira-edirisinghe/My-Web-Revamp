@@ -275,6 +275,21 @@ body.page-transitioning #music-btn-desktop {
   z-index: 250;
   pointer-events: none;
 }
+/* Under the phone top bar the content starts higher, so the shade is
+   shortened to end where it does instead of dimming the first line. The bar
+   takes over at 768px, or 900px on the projects pages. */
+@media (max-width: 768px) {
+  .top-content-fade {
+    height: var(--phone-top);
+    background: linear-gradient(to bottom, #02030a 40px, rgba(2, 3, 10, 0.8) 64px, transparent 100%);
+  }
+}
+@media (max-width: 900px) {
+  body[data-page^="projects"] .top-content-fade {
+    height: var(--phone-top);
+    background: linear-gradient(to bottom, #02030a 40px, rgba(2, 3, 10, 0.8) 64px, transparent 100%);
+  }
+}
 
 /* Mobile top bar - fixed strip at top of viewport on mobile */
 #mobile-topbar {
