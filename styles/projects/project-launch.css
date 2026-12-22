@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .gs-page.lx {
-  --a: var(--gs-a); --b: var(--gs-b); --g: #6dff8a;
+  --a: var(--gs-a); --b: var(--gs-b); --g: #6dff8a; --r: #ff5c6c;
   --card: #0a0c1b; --border: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.14);
   --muted: rgba(255, 255, 255, 0.62);
   --label: var(--gs-label);
@@ -317,12 +317,13 @@ body:has(.gs-page.lx) footer { margin-top: 80px !important; }
 .lx-half small { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px var(--label); letter-spacing: 0.18em; text-transform: uppercase; }
 .lx-half small svg { width: 16px; height: 16px; }
 .lx-half p { margin-top: 10px; font-size: 16px; line-height: 1.75; color: #fff; }
-.lx-half-p { background: linear-gradient(160deg, color-mix(in srgb, var(--b) 13%, transparent), transparent 70%), var(--card); }
-.lx-half-p small { color: var(--b); }
-.lx-half-s { background: linear-gradient(160deg, color-mix(in srgb, var(--a) 16%, transparent), transparent 70%), var(--card); }
-.lx-half-s small { color: color-mix(in srgb, var(--a) 70%, #fff); }
+/* The problem reads red and the fix green on every project, whatever its accent. */
+.lx-half-p { background: linear-gradient(160deg, color-mix(in srgb, var(--r) 14%, transparent), transparent 70%), var(--card); }
+.lx-half-p small { color: var(--r); }
+.lx-half-s { background: linear-gradient(160deg, color-mix(in srgb, var(--g) 12%, transparent), transparent 70%), var(--card); }
+.lx-half-s small { color: var(--g); }
 .lx-join { position: relative; z-index: 1; display: grid; place-items: center; height: 18px; }
-.lx-join .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #0b0d18; background: linear-gradient(135deg, var(--b), var(--a)); box-shadow: 0 0 0 6px #05060d; }
+.lx-join .lx-ic { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #0b0d18; background: linear-gradient(180deg, var(--r), var(--g)); box-shadow: 0 0 0 6px #05060d; }
 .lx-win {
   display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 14px 18px; border-radius: 16px;
   background: color-mix(in srgb, var(--g) 9%, transparent);
