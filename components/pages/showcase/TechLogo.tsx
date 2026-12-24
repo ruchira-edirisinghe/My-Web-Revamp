@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import {
   siBlender, siDotnet, siUnity, siWebgl,
   type SimpleIcon,
-  siAndroid, siBetterauth, siCaddy, siCss, siDependabot, siDjango, siDocker, siDrizzle, siEsbuild, siExpress, siFigma, siFirebase,
+  siAndroid, siBetterauth, siCaddy, siCloudflareworkers, siCss, siDependabot, siDjango, siDocker, siDrizzle, siEsbuild, siExpress, siFigma, siFirebase,
   siFramer, siGit, siGithub, siGithubactions, siHtml5, siJavascript, siJetpackcompose, siJunit5,
   siKotlin, siMaterialdesign, siNextdotjs, siNodedotjs, siNumpy, siObsstudio, siOpenapiinitiative, siPandas,
   siPostgresql, siPwa, siPython, siReact, siScikitlearn, siSqlite, siSvg, siTailwindcss, siThreedotjs, siTypescript,
   siVercel, siVite, siVitest, siZod,
   siBiome, siCmake, siCreativecommons, siDiscord, siGooglegemini, siGoogleplay, siGradle, siJson, siKick, siMacos, siNetlify, siNpm,
-  siOpenjdk, siOpenstreetmap, siRust, siTailscale, siTiktok, siTwitch,
+  siOpenjdk, siOpenstreetmap, siRust, siTailscale, siTauri, siTiktok, siTwitch,
 } from 'simple-icons';
 
 /** Marks Simple Icons has since dropped, from its 7.x set (CC0). */
@@ -116,6 +116,8 @@ const BRANDS: [RegExp, SimpleIcon][] = [
   [/\bjson\b/i, siJson],
   [/^tld$/i, siPython],
   [/^rust$/i, siRust],
+  [/tauri/i, siTauri],
+  [/cloudflare/i, siCloudflareworkers],
   [/tailscale/i, siTailscale],
   [/twitch/i, siTwitch],
   [/\bkick\b/i, siKick],

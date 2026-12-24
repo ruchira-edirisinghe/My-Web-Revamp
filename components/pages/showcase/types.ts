@@ -21,6 +21,8 @@ export interface Item {
   icon?: IconName; title: string; text: string;
   /** Screenshot shown with this item in the feature story (a full-size path from the gallery). */
   shot?: string;
+  /** The part of a tall screenshot the phone cards show, when it isn't the top (a pop-up sits at the bottom). */
+  shotAt?: 'center' | 'bottom';
 }
 export interface Metric { value: string; label: string }
 export interface Shot { src: string; caption: string }

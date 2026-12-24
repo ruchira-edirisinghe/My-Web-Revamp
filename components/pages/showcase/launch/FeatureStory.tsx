@@ -127,7 +127,7 @@ export default function FeatureStory({ items, shots, device }: { items: Item[]; 
             <small>{it.icon && <Icon name={it.icon} />}{pad(i + 1)} / {pad(items.length)}</small>
             <h3>{it.title}</h3>
             <p>{it.text}</p>
-            <img className="lx-mini" src={cardSrc(srcs[i])} alt="" loading="lazy" decoding="async" />
+            <img className="lx-mini" src={cardSrc(srcs[i])} alt="" loading="lazy" decoding="async" style={it.shotAt && { objectPosition: it.shotAt }} />
           </article>
         ))}
       </div>
