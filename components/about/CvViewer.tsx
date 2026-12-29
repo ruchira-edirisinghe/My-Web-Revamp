@@ -17,7 +17,7 @@ interface PageLink { href: string; label: string; x: number; y: number; w: numbe
 interface PageInfo { w: number; h: number; links: PageLink[] }
 
 // Links that point at this portfolio stay on whichever copy of it is open.
-const SITE_HOSTS = ['ruchiraedirisinghe.vercel.app'];
+const SITE_HOSTS = ['ruchiraedirisinghe.com', 'ruchiraedirisinghe.vercel.app'];
 const ZOOMS = [1, 1.25, 1.5, 2, 2.5];
 const MAX_CANVAS = 4096;
 
